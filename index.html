@@ -1,1384 +1,883 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PODOLOGA NA CIDADE DE SAMAMBAIA | SANTA PODOLOGA</title>
+    <title>Licensed Master Electrician in the GTA | JFLM Business Solutions — 24/7 Emergency</title>
     <meta name="description"
-        content="Especialistas em podologia infantil e geriátrica em Samambaia. Tratamentos sem dor para unhas encravadas e micoses. Agende sua avaliação agora!">
+        content="JFLM Business Solutions — Licensed Master Electrician serving the Greater Toronto Area. Residential & Commercial electrical services, 24/7 Emergency Support. Licensed and Insured (ECRA/ESA #7016448).">
     <meta name="robots" content="index,follow,max-image-preview:large">
-    <link rel="canonical" href="https://santapodologa.com.br/">
-    <link rel="alternate" hreflang="pt-BR" href="https://santapodologa.com.br/">
+    <link rel="canonical" href="https://jflmbusiness.ca/">
+    <link rel="alternate" hreflang="en" href="https://jflmbusiness.ca/">
+    <link rel="alternate" hreflang="pt" href="https://jflmbusiness.ca/?lang=pt">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/public/images/logo-santa-podologa.png">
-    <link rel="shortcut icon" href="/public/images/logo-santa-podologa.png" type="image/png">
+    <link rel="icon" type="image/jpeg" href="/public/images/logomarca-jflm-preta-quadrada.jpeg">
+    <link rel="shortcut icon" href="/public/images/logomarca-jflm-preta-quadrada.jpeg" type="image/jpeg">
 
-    <meta property="og:title" content="PODOLOGA NA CIDADE DE SAMAMBAIA | SANTA PODOLOGA">
+    <meta property="og:title" content="JFLM Business Solutions | Licensed Master Electrician — GTA">
     <meta property="og:description"
-        content="Tratamentos especializados, sem dor e com o acolhimento que você e sua família merecem em Samambaia.">
-    <meta property="og:image" content="https://santapodologa.com.br/public/images/logo-santa-podologa.png">
-    <meta property="og:url" content="https://santapodologa.com.br/">
+        content="25 years of high-level electrical engineering, now available for your home, business, or industry across the GTA. 24/7 Emergency. Licensed and Insured.">
+    <meta property="og:image" content="https://jflmbusiness.ca/public/images/logomarca-jflm-preta-quadrada.jpeg">
+    <meta property="og:url" content="https://jflmbusiness.ca/">
     <meta property="og:type" content="website">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PODOLOGA NA CIDADE DE SAMAMBAIA | SANTA PODOLOGA">
+    <meta name="twitter:title" content="JFLM Business Solutions | Licensed Master Electrician — GTA">
     <meta name="twitter:description"
-        content="Especialistas em podologia infantil e geriátrica em Samambaia. Tratamentos sem dor para unhas encravadas e micoses. Agende sua avaliação!">
-    <meta name="twitter:image" content="https://santapodologa.com.br/public/images/logo-santa-podologa.png">
+        content="Residential, Commercial & Industrial electrical services across the Greater Toronto Area. 24/7 Emergency Support. Licensed and Insured.">
+    <meta name="twitter:image" content="https://jflmbusiness.ca/public/images/logomarca-jflm-preta-quadrada.jpeg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Outfit:wght@400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- NOTE: Tailwind via CDN for development. Migrate to build + purge in Phase C2 (performance). -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Archivo', 'sans-serif'],
                     },
                     colors: {
-                        primary: '#008E8F', // Azul Esverdeado
-                        primaryDark: '#006d6e',
-                        secondary: '#008E8F',
-                        secondaryDark: '#006d6e',
-                        accent: '#050505', // Destaque / Fundo Rodapé Final
-                        bgLight: '#fefefe', // Background
+                        primary: '#D60808',
+                        primaryDark: '#820405',
+                        dark: '#0D0D0D',
+                        darkSoft: '#161616',
+                        bgAlt: '#F4F5F7',
+                        textMain: '#1A1A1A',
+                        textSoft: '#5A5F66',
+                        success: '#1E9E5A',
+                    },
+                    backgroundImage: {
+                        'red-gradient': 'linear-gradient(135deg, #820405 0%, #D60808 100%)',
+                        'dark-gradient': 'linear-gradient(180deg, #0D0D0D 0%, #161616 100%)',
                     },
                     boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(0, 142, 143, 0.15)',
-                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
-                        'centered-primary': '0 0 50px -5px var(--tw-shadow-color)',
+                        'card': '0 4px 16px -4px rgba(0,0,0,0.10)',
+                        'red': '0 8px 30px -8px rgba(214,8,8,0.45)',
                     },
-                    borderRadius: {
-                        'blob': '60% 40% 30% 70% / 60% 30% 70% 40%',
-                    }
-                }
-            }
+                },
+            },
         }
     </script>
 
     <style>
-        /* Efeito de Cursor Piscando */
-        .typing-effect::after {
-            content: '|';
-            animation: blink 1s step-start infinite;
-            color: #008E8F;
-            margin-left: 2px;
-        }
-
-        @keyframes blink {
-            50% {
-                opacity: 0;
-            }
-        }
-
-        /* Efeito Border Flow */
-        @keyframes border-rotate {
-            from {
-                --angle: 0deg;
-            }
-
-            to {
-                --angle: 360deg;
-            }
-        }
-
-        @property --angle {
-            syntax: '<angle>';
-            initial-value: 0deg;
-            inherits: false;
-        }
-
-        .img-border-flow {
-            position: relative;
-            z-index: 0;
-            margin: 5px;
-        }
-
-        .img-border-flow::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            inset: -4px;
-            animation: border-rotate 6s linear infinite;
-            border-radius: 1.2rem;
-            background: conic-gradient(from var(--angle), transparent 20%, #008E8F, #ffffff, #008E8F, transparent 80%);
-        }
-
-        .img-border-flow::after {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            inset: 0;
-            background: #ffffff;
-            border-radius: 1rem;
-        }
-
-        /* Animações Customizadas */
-        .fade-up-element {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-
-        .fade-up-element.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .blob-bg {
-            position: absolute;
-            z-index: -1;
-            filter: blur(60px);
-            opacity: 0.6;
-        }
-
-        /* Smooth Accordion */
-        .faq-content {
-            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-        }
-
-        .faq-content.open {
-            opacity: 1;
-        }
-
-        /* Oculta scrollbar no carrossel mobile */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Ajuste do Bounce Mobile */
-        @keyframes bounce-subtle-mobile {
-
-            0%,
-            100% {
-                transform: translateY(10%);
-                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
-            }
-
-            50% {
-                transform: translateY(-10%);
-                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
-            }
-        }
-
-        .animate-bounce-subtle-mobile {
-            animation: bounce-subtle-mobile 3s infinite;
-        }
-
-        /* Efeito Shimmer/Shine para Botões */
-        @keyframes shine {
-            0% {
-                transform: translateX(-100%) skewX(-25deg);
-            }
-
-            100% {
-                transform: translateX(200%) skewX(-25deg);
-            }
-        }
-
-        .btn-shine {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-shine::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
-            animation: shine 3s infinite;
-        }
+        body { font-family: 'Inter', sans-serif; color: #1A1A1A; }
+        h1,h2,h3,h4,.font-heading { font-family: 'Archivo', sans-serif; }
+        .hl { color: #D60808; }
+        .section-anchor { scroll-margin-top: 88px; }
+        [data-i18n-hidden] { display: none; }
     </style>
 </head>
 
-<body class="bg-bgLight text-slate-600 antialiased selection:bg-primary selection:text-white">
+<body class="bg-white antialiased">
 
-    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 transition-all duration-300"
-        id="navbar">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="flex items-center gap-2 group">
-                <img src="/public/images/logo-santa-podologa.png" alt="Santa Podóloga Logo"
-                    class="w-10 h-10 object-contain">
-                <span
-                    class="font-heading font-bold text-xl text-accent tracking-tight group-hover:text-primary transition-colors">
-                    Santa<span class="text-primary">Podóloga</span>
-                </span>
+    <!-- ============================================================= -->
+    <!-- HEADER (fixed) -->
+    <!-- ============================================================= -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-dark/95 backdrop-blur text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 h-[72px] flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#top" class="flex items-center shrink-0">
+                <img src="/public/images/logomarca-jflm-preta-horizontal.jpeg" alt="JFLM Business Solutions — Licensed Electrician GTA"
+                    class="h-10 w-auto hidden sm:block rounded-sm">
+                <img src="/public/images/logomarca-jflm-preta-quadrada.jpeg" alt="JFLM Business Solutions"
+                    class="h-10 w-auto sm:hidden rounded-sm">
             </a>
 
-            <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
-                <a href="#hero-section" class="hover:text-primary transition-colors">Início</a>
-                <a href="#nossas-especialidades" class="hover:text-primary transition-colors">Serviços</a>
-                <a href="#equipe-clinica" class="hover:text-primary transition-colors">Equipe</a>
-                <a href="#faq" class="hover:text-primary transition-colors">Dúvidas</a>
-                <a href="#localizacao" class="hover:text-primary transition-colors">Localização</a>
-            </div>
+            <!-- Anchor menu -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-white/80">
+                <a href="#services" class="hover:text-white transition" data-i18n="nav.services">Services</a>
+                <a href="#why" class="hover:text-white transition" data-i18n="nav.why">Why Us</a>
+                <a href="#esa" class="hover:text-white transition" data-i18n="nav.esa">ESA Corrections</a>
+                <a href="#emergency" class="hover:text-white transition" data-i18n="nav.emergency">Emergency 24/7</a>
+                <a href="#reviews" class="hover:text-white transition" data-i18n="nav.reviews">Reviews</a>
+                <a href="#contact" class="hover:text-white transition" data-i18n="nav.contact">Contact</a>
+            </nav>
 
-            <div class="flex items-center gap-4">
-                <a href="https://api.whatsapp.com/send?phone=5561993708321&text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es"
-                    target="_blank"
-                    class="hidden md:flex items-center gap-2 bg-primary hover:bg-primaryDark text-white px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-lg shadow-primary/30 transform hover:scale-105">
-                    Agendar Avaliação
+            <!-- Right: lang + phone + CTA -->
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center text-xs font-semibold rounded-full overflow-hidden border border-white/25">
+                    <button data-lang="en" class="lang-btn px-2.5 py-1 bg-primary text-white">EN</button>
+                    <button data-lang="pt" class="lang-btn px-2.5 py-1 text-white/70">PT</button>
+                </div>
+                <a href="tel:+16479813334" class="hidden md:flex items-center gap-2 text-sm font-bold">
+                    <i class="fa-solid fa-phone text-primary"></i>
+                    <span>(647) 981-3334</span>
+                    <span class="text-[10px] bg-primary px-1.5 py-0.5 rounded font-bold">24/7</span>
                 </a>
-                <button id="mobile-menu-btn" aria-label="Abrir menu principal"
-                    class="lg:hidden text-2xl text-accent focus:outline-none">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
+                <a href="#contact"
+                    class="bg-red-gradient hover:shadow-red text-white text-sm font-bold px-4 py-2 rounded-md transition whitespace-nowrap"
+                    data-i18n="cta.quote">Get a Free Quote</a>
             </div>
         </div>
+    </header>
 
-        <div id="mobile-menu"
-            class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-100 shadow-xl lg:hidden flex-col p-6 gap-4">
-            <a href="#hero-section" class="block font-medium hover:text-primary">Início</a>
-            <a href="#nossas-especialidades" class="block font-medium hover:text-primary">Serviços</a>
-            <a href="#equipe-clinica" class="block font-medium hover:text-primary">Equipe</a>
-            <a href="#faq" class="block font-medium hover:text-primary">Dúvidas</a>
-            <a href="#localizacao" class="block font-medium hover:text-primary">Localização</a>
-            <a href="https://api.whatsapp.com/send?phone=5561993708321&text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es"
-                target="_blank" class="block text-center bg-primary text-white py-3 rounded-xl font-bold">
-                Agendar Avaliação
-            </a>
+    <span id="top"></span>
+
+    <!-- ============================================================= -->
+    <!-- 1. HERO -->
+    <!-- ============================================================= -->
+    <section class="relative bg-dark text-white pt-[72px] overflow-hidden">
+        <!-- background -->
+        <div class="absolute inset-0">
+            <!-- [[PROJECT-PHOTOS]] placeholder: replace with real large-scale project image -->
+            <img src="/public/images/logomarca-jflm-preta-quadrada.jpeg" alt=""
+                class="w-full h-full object-cover opacity-10">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/95 to-dark/70"></div>
         </div>
-    </nav>
 
-    <section id="hero-section" class="relative pt-32 pb-0 lg:pt-40 lg:pb-32 overflow-hidden">
-        <div class="blob-bg w-96 h-96 bg-primary/20 rounded-full top-0 left-[-100px]"></div>
-        <div class="blob-bg w-80 h-80 bg-emerald-100/50 rounded-full bottom-0 right-[-50px]"></div>
+        <div class="relative max-w-7xl mx-auto px-4 lg:px-6 py-20 lg:py-28">
+            <div class="max-w-3xl">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white/10 px-3 py-1.5 rounded-full mb-6">
+                    <i class="fa-solid fa-bolt text-primary"></i>
+                    <span data-i18n="hero.badge">Master Electrician · Licensed & Insured · GTA</span>
+                </p>
 
-        <div class="container mx-auto px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-y-0 lg:gap-12 items-center">
-                <div class="max-w-xl fade-up-element pb-12 lg:pb-0">
-                    <div
-                        class="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
-                        <i class="fa-solid fa-star text-primary"></i> Clínica Referência em Podologia
-                    </div>
-                    <h1 class="font-heading text-4xl lg:text-6xl font-bold text-accent leading-[1.1] mb-6 typing-title min-h-[160px] md:min-h-[200px] lg:min-h-[240px]"
-                        data-alternate='Cuide de você que dos seus <span class="text-primary">pés cuido eu!</span>'>
-                        Pés saudáveis e sem dor: o cuidado que <span class="text-primary">você e sua família
-                            merecem.</span>
-                    </h1>
-                    <p class="text-lg text-slate-500 mb-8 leading-relaxed">
-                        Clínica especializada em saúde dos Pés - Tratamentos para Idosos, Crianças, Gestantes e Adultos
-                        em geral.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="https://api.whatsapp.com/send?phone=5561993708321&text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es"
-                            target="_blank"
-                            class="w-fit mx-auto sm:mx-0 flex items-center justify-center gap-2 bg-primary hover:bg-primaryDark text-white px-6 py-3.5 md:px-8 md:py-4 rounded-2xl font-bold md:text-lg text-sm transition-all shadow-lg shadow-primary/30 transform hover:-translate-y-1 btn-shine">
-                            Quero agendar meu atendimento
-                        </a>
-                    </div>
-                </div>
+                <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6">
+                    <span data-i18n="hero.h1a">25 Years of High-Level Electrical Engineering — Now Available for Your </span><span class="hl" data-i18n="hero.h1b">Home, Business, or Industry</span><span data-i18n="hero.h1c">.</span>
+                </h1>
 
-                <div class="relative fade-up-element delay-200 -mx-6 lg:mx-0">
-                    <div
-                        class="relative z-10 lg:rounded-[2.5rem] overflow-hidden shadow-2xl shadow-primary/10 transition-transform duration-500">
-                        <img src="/public/images/capa-santa-podologa.png" width="800" height="600"
-                            alt="Profissional realizando tratamento de podologia humanizado"
-                            class="w-full h-auto lg:object-cover lg:aspect-[4/3]">
-                    </div>
+                <p class="text-lg text-white/80 mb-8 max-w-2xl" data-i18n="hero.sub">
+                    JFLM is led by a Master Electrician with 25 years of experience on large-scale and critical infrastructure projects. We bring that same standard to every residential, commercial, and industrial job across the Greater Toronto Area — done to code, fully inspected, and completely safe. Available 24/7 when you need us most.
+                </p>
 
-                    <div
-                        class="absolute bottom-1 inset-x-0 flex justify-center lg:inset-x-auto lg:-bottom-6 lg:-left-6 z-20 pointer-events-none">
-                        <div class="bg-white p-2.5 lg:p-4 rounded-2xl shadow-xl flex items-center gap-3 lg:gap-4 animate-bounce-subtle-mobile lg:animate-bounce pointer-events-auto"
-                            style="animation-duration: 3s;">
-                            <div
-                                class="w-9 h-9 lg:w-12 lg:h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-lg lg:text-2xl">
-                                <i class="fa-solid fa-check-circle"></i>
-                            </div>
-                            <div>
-                                <p class="text-[10px] lg:text-xs text-slate-400 font-bold uppercase">Avaliação</p>
-                                <div class="flex text-yellow-400 text-[10px] lg:text-sm">
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                </div>
-                                <p class="font-bold text-accent text-xs lg:text-sm">99% de Satisfação</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="autoridade" class="bg-white border-y border-slate-100 py-12">
-        <div class="container mx-auto px-6">
-            <div
-                class="flex flex-wrap md:flex-nowrap justify-center items-center gap-8 md:gap-24 fade-up-element w-full">
-                <div class="text-center w-[45%] md:w-auto">
-                    <h3 class="font-heading text-4xl font-bold text-primary mb-2 count-up" data-target="3000"
-                        data-prefix="+" data-suffix="">0</h3>
-                    <p class="text-slate-500 font-medium uppercase tracking-wider text-xs md:text-sm">Atendimentos
-                        Realizados</p>
-                </div>
-                <div class="hidden md:block w-px h-16 bg-slate-200"></div>
-                <div class="text-center w-[45%] md:w-auto">
-                    <h3 class="font-heading text-4xl font-bold text-primary mb-2 count-up" data-target="0"
-                        data-prefix="" data-suffix="%" data-start="99">99</h3>
-                    <p class="text-slate-500 font-medium uppercase tracking-wider text-xs md:text-sm">De Reclamações</p>
-                </div>
-                <div class="hidden md:block w-px h-16 bg-slate-200"></div>
-                <div class="text-center hidden md:block">
-                    <h3 class="font-heading text-4xl font-bold text-primary mb-2 count-up" data-target="100"
-                        data-prefix="" data-suffix="%">0</h3>
-                    <p class="text-slate-500 font-medium uppercase tracking-wider text-sm">De Satisfação</p>
-                </div>
-            </div>
-
-            <div class="mt-16 text-center max-w-2xl mx-auto fade-up-element">
-                <h3 class="font-heading text-2xl md:text-3xl font-bold text-accent mb-8 typing-title">Alguns dos nossos
-                    Resultados</h3>
-            </div>
-
-            <div id="results-carousel"
-                class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 md:grid md:grid-cols-2 lg:grid-cols-4 md:pb-0 md:gap-8 no-scrollbar scroll-smooth">
-                <div
-                    class="min-w-[85%] md:min-w-0 bg-white rounded-3xl shadow-card overflow-hidden snap-center fade-up-element group">
-                    <div class="relative h-64 overflow-hidden">
-                        <div class="absolute inset-0 bg-accent/20 group-hover:bg-transparent transition-all z-10"></div>
-                        <img src="/public/images/procedimentos.png" width="500" height="400"
-                            alt="Procedimentos Podologia" loading="lazy"
-                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-                <div
-                    class="min-w-[85%] md:min-w-0 bg-white rounded-3xl shadow-card overflow-hidden snap-center fade-up-element delay-100 group">
-                    <div class="relative h-64 overflow-hidden">
-                        <div
-                            class="absolute inset-0 bg-accent/20 md:bg-accent/40 group-hover:bg-transparent transition-all z-10">
-                        </div>
-                        <div
-                            class="hidden md:flex absolute inset-0 items-center justify-center p-4 z-20 group-hover:opacity-0 transition-opacity duration-500 text-center pointer-events-none">
-                            <span
-                                class="bg-primary/90 text-white font-bold text-sm px-4 py-2 rounded-xl backdrop-blur-sm">Passe
-                                o mouse para visualizar o<br>Antes e Depois</span>
-                        </div>
-                        <img src="/public/images/antes-depois-1.png" width="500" height="400"
-                            alt="Antes e Depois Podologia 1" loading="lazy"
-                            class="w-full h-full object-cover transform group-hover:scale-105 md:blur-md md:group-hover:blur-none transition-all duration-500">
-                    </div>
-                </div>
-                <div
-                    class="min-w-[85%] md:min-w-0 bg-white rounded-3xl shadow-card overflow-hidden snap-center fade-up-element delay-200 group">
-                    <div class="relative h-64 overflow-hidden">
-                        <div
-                            class="absolute inset-0 bg-accent/20 md:bg-accent/40 group-hover:bg-transparent transition-all z-10">
-                        </div>
-                        <div
-                            class="hidden md:flex absolute inset-0 items-center justify-center p-4 z-20 group-hover:opacity-0 transition-opacity duration-500 text-center pointer-events-none">
-                            <span
-                                class="bg-primary/90 text-white font-bold text-sm px-4 py-2 rounded-xl backdrop-blur-sm">Passe
-                                o mouse para visualizar o<br>Antes e Depois</span>
-                        </div>
-                        <img src="/public/images/antes-depois-2.png" width="500" height="400"
-                            alt="Antes e Depois Podologia 2" loading="lazy"
-                            class="w-full h-full object-cover transform group-hover:scale-105 md:blur-md md:group-hover:blur-none transition-all duration-500">
-                    </div>
-                </div>
-                <div
-                    class="min-w-[85%] md:min-w-0 bg-white rounded-3xl shadow-card overflow-hidden snap-center fade-up-element delay-300 group">
-                    <div class="relative h-64 overflow-hidden">
-                        <div
-                            class="absolute inset-0 bg-accent/20 md:bg-accent/40 group-hover:bg-transparent transition-all z-10">
-                        </div>
-                        <div
-                            class="hidden md:flex absolute inset-0 items-center justify-center p-4 z-20 group-hover:opacity-0 transition-opacity duration-500 text-center pointer-events-none">
-                            <span
-                                class="bg-primary/90 text-white font-bold text-sm px-4 py-2 rounded-xl backdrop-blur-sm">Passe
-                                o mouse para visualizar o<br>Antes e Depois</span>
-                        </div>
-                        <!-- Imagem Mobile! -->
-                        <img src="/public/images/antes-depois-3-mobile.png" width="500" height="400"
-                            alt="Antes e Depois Podologia 3 Mobile" loading="lazy"
-                            class="md:hidden w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
-                        <!-- Imagem Desktop/Tablet -->
-                        <img src="/public/images/antes-depois-3-desktop.png" width="500" height="400"
-                            alt="Antes e Depois Podologia 3 Desktop" loading="lazy"
-                            class="hidden md:block w-full h-full object-cover transform group-hover:scale-105 md:blur-md md:group-hover:blur-none transition-all duration-500">
-                    </div>
-                </div>
-                <!-- Nova imagem apenas para mobile -->
-                <div
-                    class="md:hidden min-w-[85%] bg-white rounded-3xl shadow-card overflow-hidden snap-center fade-up-element delay-400 group">
-                    <div class="relative h-64 overflow-hidden">
-                        <div class="absolute inset-0 bg-accent/20 group-hover:bg-transparent transition-all z-10"></div>
-                        <img src="/public/images/antes-depois-4.png" width="500" height="400"
-                            alt="Antes e Depois Podologia 4" loading="lazy"
-                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Controles de navegação mobile para resultados -->
-            <div class="md:hidden flex flex-col items-center mt-2">
-                <p class="text-primary text-xs font-bold uppercase tracking-wider mb-4">Clique na seta para ver mais</p>
-                <div class="flex justify-center gap-6">
-                    <button id="prev-result" aria-label="Resultado anterior"
-                        class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary focus:outline-none border border-slate-100 hover:bg-slate-50 transition-all active:scale-95">
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-                    <button id="next-result" aria-label="Próximo resultado"
-                        class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary focus:outline-none border border-slate-100 hover:bg-slate-50 transition-all active:scale-95">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="nossas-especialidades" class="py-16 bg-bgLight">
-        <div class="container mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16 fade-up-element">
-                <h2 class="font-heading text-3xl md:text-4xl font-bold text-accent mb-4 typing-title">Nossas
-                    Especialidades</h2>
-                <p class="text-slate-500 text-lg">Soluções completas para a saúde dos seus pés, com tratamentos
-                    modernos, sem dor e focados no seu bem-estar.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div
-                    class="bg-white p-8 rounded-3xl shadow-centered-primary shadow-primary/50 border border-slate-100 hover:shadow-2xl hover:shadow-primary/80 transition-all duration-300 hover:-translate-y-2 fade-up-element flex flex-col h-full">
-                    <div
-                        class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-2xl mb-6">
-                        <i class="fa-solid fa-shoe-prints"></i>
-                    </div>
-                    <h3 class="font-heading text-2xl font-bold text-accent mb-4">Unha Encravada</h3>
-                    <p class="text-primary font-medium text-sm mb-4">(Tratamento de Onicocriptose)</p>
-                    <ul class="text-slate-500 text-sm space-y-3 mb-8 flex-grow">
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i> Alívio
-                            imediato da dor e do desconforto ao caminhar.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i>
-                            Tratamento especializado para unhas com pus ou inflamadas.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i> Correção
-                            de unhas com "carne crescida" nos cantos.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i>
-                            Procedimentos indolores para casos agudos e crônicos.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i>
-                            Orientação para evitar que a unha volte a encravar.</li>
-                    </ul>
-                    <a href="https://api.whatsapp.com/send?phone=5561993708321&text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20atendimento%20relacionado%20a%20*Unha%20Encravada*"
-                        target="_blank"
-                        class="block text-center w-full bg-primary hover:bg-primaryDark text-white py-3 rounded-xl font-bold transition-colors">
-                        Quero tratar este problema
+                <div class="flex flex-col sm:flex-row gap-3 mb-8">
+                    <a href="#contact"
+                        class="bg-red-gradient hover:shadow-red text-white font-bold px-6 py-3.5 rounded-md text-center transition"
+                        data-i18n="hero.ctaPrimary">Get a Free Quote</a>
+                    <a href="tel:+16479813334"
+                        class="border border-white/40 hover:bg-white/10 text-white font-bold px-6 py-3.5 rounded-md text-center transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        <span data-i18n="hero.ctaSecondary">Call 24/7 — (647) 981-3334</span>
                     </a>
                 </div>
 
-                <div
-                    class="bg-white p-8 rounded-3xl shadow-centered-primary shadow-primary/50 border border-slate-100 hover:shadow-2xl hover:shadow-primary/80 transition-all duration-300 hover:-translate-y-2 fade-up-element delay-100 flex flex-col h-full">
-                    <div
-                        class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-2xl mb-6">
-                        <i class="fa-solid fa-person-cane"></i>
-                    </div>
-                    <h3 class="font-heading text-2xl font-bold text-accent mb-4">Cuidados para Idosos</h3>
-                    <p class="text-primary font-medium text-sm mb-4">(Podogeriatria)</p>
-                    <ul class="text-slate-500 text-sm space-y-3 mb-8 flex-grow">
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i> Corte
-                            seguro de unhas grossas e endurecidas, difíceis de cuidar em casa.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i>
-                            Tratamento especializado e preventivo para o Pé Diabético.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i> Remoção
-                            de calos, calosidades e rachaduras dolorosas no calcanhar.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i> Combate a
-                            fungos e micoses que deixam as unhas amareladas.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i> Mais
-                            mobilidade e conforto para o dia a dia do vovô e da vovó.</li>
-                    </ul>
-                    <a href="https://api.whatsapp.com/send?phone=5561993708321&text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20atendimento%20para%20*p%C3%A9s%20de%20Idosos*"
-                        target="_blank"
-                        class="block text-center w-full bg-primary hover:bg-primaryDark text-white py-3 rounded-xl font-bold transition-colors">
-                        Quero tratar este problema
-                    </a>
-                </div>
-
-                <div
-                    class="bg-white p-8 rounded-3xl shadow-centered-primary shadow-primary/50 border border-slate-100 hover:shadow-2xl hover:shadow-primary/80 transition-all duration-300 hover:-translate-y-2 fade-up-element delay-200 flex flex-col h-full">
-                    <div
-                        class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-2xl mb-6">
-                        <i class="fa-solid fa-baby"></i>
-                    </div>
-                    <h3 class="font-heading text-2xl font-bold text-accent mb-4">Podologia Infantil</h3>
-                    <p class="text-primary font-medium text-sm mb-4">(Podopediatria)</p>
-                    <ul class="text-slate-500 text-sm space-y-3 mb-8 flex-grow">
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i>
-                            Tratamento de unha encravada em bebês e crianças com técnica suave.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i>
-                            Atendimento lúdico e paciente para um procedimento sem traumas.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i>
-                            Tratamento de "olho de peixe" (verruga plantar) de forma eficaz.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i> Corte
-                            preventivo para garantir o crescimento saudável das unhas.</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary mt-1"></i> Ambiente
-                            acolhedor para que o pequeno perca o medo do tratamento.</li>
-                    </ul>
-                    <a href="https://api.whatsapp.com/send?phone=5561993708321&text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20atendimento%20para%20*Podologia%20Infantil*"
-                        target="_blank"
-                        class="block text-center w-full bg-primary hover:bg-primaryDark text-white py-3 rounded-xl font-bold transition-colors">
-                        Quero tratar este problema
-                    </a>
-                </div>
-            </div>
-
-            <div class="mt-12 flex justify-center fade-up-element delay-300">
-                <a href="https://api.whatsapp.com/send?phone=5561993708321&text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20atendimentos%20realizados"
-                    target="_blank"
-                    class="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-3 md:px-10 md:py-5 rounded-2xl font-bold text-sm md:text-lg transition-all shadow-lg shadow-green-500/30 transform hover:-translate-y-1 btn-shine text-center">
-                    <i class="fa-brands fa-whatsapp text-xl md:text-2xl"></i>
-                    Quero tratar um problema específico
-                </a>
+                <p class="text-xs uppercase tracking-wide text-white/60 font-heading font-semibold" data-i18n="hero.trustline">
+                    Master Electrician (ME #6011198) · ECRA/ESA Licensed #7016448 · Fully Insured · 1,500+ jobs completed
+                </p>
             </div>
         </div>
     </section>
 
-    <section id="educativa-section" class="py-16 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col lg:flex-row items-center gap-12">
-                <div class="lg:w-1/2 fade-up-element">
-                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-accent mb-6 typing-title">Por que
-                        escolher uma Podóloga?</h2>
-                    <p class="text-slate-600 text-lg mb-6 leading-relaxed">
-                        Muitas pessoas confundem o trabalho de uma pedicure comum com o de um podólogo, mas a grande
-                        diferença está na sua <strong>saúde</strong>.
-                        <br> <br>Enquanto a pedicure foca na <strong>estética e beleza</strong> das
-                        unhas, a Santa Podóloga é uma clínica de saúde dedicada a <strong>prevenir e
-                            tratar</strong> as causas reais das suas dores nos pés, não apenas a parte estética.
-                    </p>
-                    <h4 class="font-bold text-accent text-xl mb-4">O que resolvemos o que a manicure comum não consegue:
-                    </h4>
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-microscope text-primary text-xl mt-1"></i>
-                            <p class="text-slate-600"><strong class="text-accent">Diagnóstico Preciso:</strong> Não
-                                apenas cortamos as unhas; analisamos a saúde da pele e da estrutura da unha para
-                                identificar problemas antes que eles piorem.</p>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-kit-medical text-primary text-xl mt-1"></i>
-                            <p class="text-slate-600"><strong class="text-accent">Tratamento de Problemas:</strong>
-                                Utilizamos instrumentos de precisão para tratar micoses, calosidades e unhas inflamadas
-                                de forma definitiva, e não apenas paliativa.</p>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-shield-virus text-primary text-xl mt-1"></i>
-                            <p class="text-slate-600"><strong class="text-accent">Segurança e Higiêne:</strong>
-                                Garantimos proteção total contra fungos e bactérias através de um rigoroso processo de
-                                esterilização.</p>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="lg:w-1/2 w-full fade-up-element delay-200">
-                    <div class="bg-bgLight p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
-                        <div class="overflow-hidden -mx-8 -mt-8 mb-8 lg:mx-0 lg:mt-0 rounded-t-[2.5rem] lg:rounded-2xl">
-                            <img src="/public/images/clinica-santa-podologa.png" width="800" height="400"
-                                alt="Higiene e cuidado" loading="lazy" class="w-full h-auto">
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="flex items-start gap-3">
-                                <div
-                                    class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                                    <i class="fa-solid fa-star"></i>
-                                </div>
-                                <div>
-                                    <h5 class="font-bold text-accent">Confiança Total</h5>
-                                    <p class="text-sm text-slate-500">Zero taxa de reclamações.</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div
-                                    class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                                    <i class="fa-solid fa-hands-holding-child"></i>
-                                </div>
-                                <div>
-                                    <h5 class="font-bold text-accent">Atendimento Humanizado</h5>
-                                    <p class="text-sm text-slate-500">Cuidado individualizado.</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div
-                                    class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                                    <i class="fa-solid fa-shield-halved"></i>
-                                </div>
-                                <div>
-                                    <h5 class="font-bold text-accent">Higienização Rigorosa</h5>
-                                    <p class="text-sm text-slate-500">Esterilização padrão hospitalar.</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div
-                                    class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                                    <i class="fa-solid fa-user-graduate"></i>
-                                </div>
-                                <div>
-                                    <h5 class="font-bold text-accent">Especialistas de Verdade</h5>
-                                    <p class="text-sm text-slate-500">Experientes em casos complexos.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- ============================================================= -->
+    <!-- 2. TRUST BAR -->
+    <!-- ============================================================= -->
+    <section class="bg-bgAlt border-y border-black/5">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-5
+                    grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-sm">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-shield-halved text-primary text-lg"></i>
+                <span><strong class="font-heading">Master Electrician</strong><br><span class="text-textSoft text-xs">ME #6011198</span></span>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-certificate text-primary text-lg"></i>
+                <span><strong class="font-heading" data-i18n="trust.licensed">ECRA/ESA Licensed</strong><br><span class="text-textSoft text-xs">#7016448</span></span>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-building-shield text-primary text-lg"></i>
+                <span><strong class="font-heading" data-i18n="trust.pillars">Residential · Commercial · Industrial</strong></span>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-clock text-primary text-lg"></i>
+                <span><strong class="font-heading" data-i18n="trust.emergency">24/7 Emergency</strong><br><span class="text-textSoft text-xs" data-i18n="trust.emergencySub">We actually answer</span></span>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bolt text-primary text-lg"></i>
+                <span><strong class="font-heading" data-i18n="trust.jobs">1,500+ jobs</strong><br><span class="text-textSoft text-xs" data-i18n="trust.jobsSub">25 years · across the GTA</span></span>
             </div>
         </div>
     </section>
 
-    <section id="equipe-clinica" class="py-16 bg-primary/5">
-        <div class="container mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16 fade-up-element">
-                <span class="text-primary font-bold text-sm uppercase tracking-wider">Equipe</span>
-                <h2 class="font-heading text-3xl md:text-4xl font-bold text-accent mt-2 mb-4 typing-title">Conheça
-                    Nossos Especialistas</h2>
-                <p class="text-primary text-lg">Nossa equipe é composta de especialistas em <strong>Saúde Geriátrica,
-                        Prevenção, Podologia Infantil e casos complexos.</strong></p>
+    <!-- ============================================================= -->
+    <!-- 3-B. LARGE-SCALE PROJECTS BAR  ([[CLIENTS-PROJECTS]] — Level B copy) -->
+    <!-- ============================================================= -->
+    <section class="bg-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-6 flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+            <i class="fa-solid fa-city text-primary text-2xl shrink-0"></i>
+            <p class="text-sm text-white/80" data-i18n="projects.text">
+                <!-- [[CLIENTS-PROJECTS]] — Level B (no names until Jason confirms). Upgrade to Level A (logos/names) when authorized. -->
+                A standard built on large-scale projects — public transit, telecommunications, and technology — now at the service of your property.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. THE PROBLEM -->
+    <!-- ============================================================= -->
+    <section class="bg-dark text-white section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+            <div class="max-w-3xl">
+                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-5" data-i18n="problem.title">
+                    The Electrical Problem You Don't See — Until It's Too Late</h2>
+                <p class="text-white/80 mb-4" data-i18n="problem.p1">
+                    Most electrical failures don't warn you. A loose connection, an overloaded panel, or an out-of-code installation can go unnoticed for months — until they turn into a fire, a loss, or a failed ESA inspection.</p>
+                <p class="text-white/80 mb-8">
+                    <span data-i18n="problem.p2a">And the worst part isn't always the problem itself. It's finding out, too late, that whoever did the work wasn't licensed — and that this can </span><strong class="hl" data-i18n="problem.p2b">void your insurance</strong><span data-i18n="problem.p2c"> and leave you with the entire bill.</span></p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-10">
+                <div class="flex items-center gap-3 bg-white/5 rounded-lg p-4"><i class="fa-solid fa-bolt text-primary"></i><span data-i18n="problem.s1">Breakers that trip frequently</span></div>
+                <div class="flex items-center gap-3 bg-white/5 rounded-lg p-4"><i class="fa-solid fa-lightbulb text-primary"></i><span data-i18n="problem.s2">Lights that flicker for no reason</span></div>
+                <div class="flex items-center gap-3 bg-white/5 rounded-lg p-4"><i class="fa-solid fa-plug-circle-exclamation text-primary"></i><span data-i18n="problem.s3">Hot outlets, scorch marks, or a burning smell</span></div>
+                <div class="flex items-center gap-3 bg-white/5 rounded-lg p-4"><i class="fa-solid fa-house-crack text-primary"></i><span data-i18n="problem.s4">Old wiring (knob-and-tube or aluminum)</span></div>
+                <div class="flex items-center gap-3 bg-white/5 rounded-lg p-4"><i class="fa-solid fa-file-circle-exclamation text-primary"></i><span data-i18n="problem.s5">An ESA defect notice in hand</span></div>
+                <div class="flex items-center gap-3 bg-white/5 rounded-lg p-4"><i class="fa-solid fa-car-battery text-primary"></i><span data-i18n="problem.s6">A panel that can't handle new equipment or an EV charger</span></div>
+            </div>
 
-                <div
-                    class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-card transition-all duration-300 hover:-translate-y-1 fade-up-element">
-                    <div class="w-52 h-52 mx-auto mb-6 relative img-border-flow rounded-2xl">
-                        <img src="/public/images/especialista-santa.jpeg" width="208" height="208" alt="Santa de Matos"
-                            loading="lazy" class="relative w-full h-full object-cover rounded-2xl shadow-inner z-10">
-                    </div>
-                    <div class="text-center mb-6">
-                        <h3 class="font-heading font-bold text-2xl text-accent">Santa de Matos</h3>
+            <p class="text-lg font-heading font-semibold mb-6" data-i18n="problem.bridge">
+                Each of these signs has a cause — and a solution done the right way. That's exactly where JFLM comes in.</p>
+            <a href="#contact" class="inline-block bg-red-gradient hover:shadow-red text-white font-bold px-6 py-3.5 rounded-md transition" data-i18n="problem.cta">Book an Assessment</a>
+        </div>
+    </section>
 
-                        <p class="text-slate-500 text-sm leading-relaxed">A fundadora que traz o nome e a essência da
-                            clínica. Santa dedica sua experiência a devolver a mobilidade e o conforto, especialmente
-                            para o público da terceira idade.</p>
-                    </div>
-                    <ul class="text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-4">
-                        <li><i class="fa-solid fa-check text-primary mr-2"></i> <strong>Geriatria:</strong> Especialista
-                            na saúde dos pés dos idosos.</li>
-                        <li><i class="fa-solid fa-check text-primary mr-2"></i> <strong>Podoprofilaxia:</strong> Limpeza
-                            profunda e prevenção.</li>
-                        <li><i class="fa-solid fa-check text-primary mr-2"></i> Tratamento de
-                            <strong>Onicofose</strong>.
-                        </li>
-                        <li><i class="fa-solid fa-check text-primary mr-2"></i> Saúde e estética clínica das unhas.</li>
-                    </ul>
+    <!-- ============================================================= -->
+    <!-- 5. THE SOLUTION -->
+    <!-- ============================================================= -->
+    <section class="bg-white section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+            <div class="max-w-3xl mb-10">
+                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="solution.title">
+                    A Master Electrician on Every Detail — From Plan to Inspection</h2>
+                <p class="text-primary font-heading font-semibold text-lg mb-6" data-i18n="solution.subtitle">
+                    From residential to industrial, with the same standard as someone who has worked on large-scale projects.</p>
+                <p class="text-textSoft mb-4" data-i18n="solution.p1">
+                    JFLM is led by a Master Electrician with 25 years of experience — the highest level of electrical certification in Ontario. The same rigour applied to large-scale and critical infrastructure projects is what goes into your home, your business, or your industry.</p>
+                <p class="text-textSoft" data-i18n="solution.p2">
+                    We don't improvise and we don't cut corners. Every job is done within the Ontario Electrical Safety Code, with ESA notification when required and the inspection that protects your property and your insurance.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="border border-black/10 rounded-xl p-6 shadow-card">
+                    <i class="fa-solid fa-clipboard-check text-success text-2xl mb-3"></i>
+                    <h3 class="font-heading font-bold text-lg mb-2" data-i18n="solution.c1t">Done to Code</h3>
+                    <p class="text-sm text-textSoft" data-i18n="solution.c1d">Every job follows the Ontario Electrical Safety Code and passes ESA inspection where applicable.</p>
                 </div>
-
-                <div
-                    class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-card transition-all duration-300 hover:-translate-y-1 fade-up-element delay-100">
-                    <div class="w-52 h-52 mx-auto mb-6 relative img-border-flow rounded-2xl">
-                        <img src="/public/images/especialista-uanna.jpeg" width="208" height="208" alt="Uanna Reis"
-                            loading="lazy" class="relative w-full h-full object-cover rounded-2xl shadow-inner z-10">
-                    </div>
-                    <div class="text-center mb-6">
-                        <h3 class="font-heading font-bold text-2xl text-accent">Uanna Reis</h3>
-
-                        <p class="text-slate-500 text-sm leading-relaxed">Com um olhar atento e mãos delicadas, Uanna é
-                            referência no tratamento de quem precisa de cuidado redobrado, garantindo segurança e alívio
-                            imediato.</p>
-                    </div>
-                    <ul class="text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-4">
-                        <li><i class="fa-solid fa-check text-primary mr-2"></i> Cuidado avançado para <strong>Pés
-                                Diabéticos</strong>.</li>
-                        <li><i class="fa-solid fa-check text-primary mr-2"></i> <strong>Podopediatria:</strong>
-                            Especialista em bebês e crianças.</li>
-                        <li><i class="fa-solid fa-check text-primary mr-2"></i> Tratamento de unha encravada
-                            (Onicocriptose).</li>
-                        <li><i class="fa-solid fa-check text-primary mr-2"></i> Remoção de verruga plantar (Olho de
-                            peixe).</li>
-                    </ul>
+                <div class="border border-black/10 rounded-xl p-6 shadow-card">
+                    <i class="fa-solid fa-shield-halved text-primary text-2xl mb-3"></i>
+                    <h3 class="font-heading font-bold text-lg mb-2" data-i18n="solution.c2t">Licensed & Insured</h3>
+                    <p class="text-sm text-textSoft" data-i18n="solution.c2d">Master Electrician (ME #6011198) and ECRA/ESA licensed contractor (#7016448). Your insurance stays protected.</p>
                 </div>
+                <div class="border border-black/10 rounded-xl p-6 shadow-card">
+                    <i class="fa-solid fa-handshake-angle text-primary text-2xl mb-3"></i>
+                    <h3 class="font-heading font-bold text-lg mb-2" data-i18n="solution.c3t">No Surprises, No Mess</h3>
+                    <p class="text-sm text-textSoft" data-i18n="solution.c3d">Clear quote, deadlines met, clean finish, and an explanation of what was done.</p>
+                </div>
+            </div>
 
+            <p class="text-lg font-heading font-semibold mt-10 text-dark" data-i18n="solution.closing">
+                The result is simple: you call, we handle it, and it's done the right way — to last.</p>
+            <a href="#contact" class="inline-block mt-6 bg-red-gradient hover:shadow-red text-white font-bold px-6 py-3.5 rounded-md transition" data-i18n="cta.quote2">Get a Free Quote</a>
+        </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. SERVICES (3 pillars) -->
+    <!-- ============================================================= -->
+    <section id="services" class="bg-bgAlt section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+            <div class="max-w-3xl mb-8">
+                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="services.title">
+                    Everything Your Property Needs — From a Pot Light to an Industrial System</h2>
+                <p class="text-textSoft text-lg" data-i18n="services.subtitle">
+                    Residential, commercial, and industrial. One Master Electrician, from start to finish.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8">
+                <button class="pillar-tab px-5 py-2.5 rounded-md font-heading font-bold text-sm bg-primary text-white" data-pillar="res" data-i18n="services.tabRes">Residential</button>
+                <button class="pillar-tab px-5 py-2.5 rounded-md font-heading font-bold text-sm bg-white text-dark border border-black/10" data-pillar="com" data-i18n="services.tabCom">Commercial</button>
+                <button class="pillar-tab px-5 py-2.5 rounded-md font-heading font-bold text-sm bg-white text-dark border border-black/10" data-pillar="ind" data-i18n="services.tabInd">Industrial</button>
+            </div>
+
+            <!-- Residential -->
+            <div class="pillar-panel" data-panel="res">
+                <p class="text-textSoft mb-5 font-medium" data-i18n="services.resIntro">More safety, more value, and more comfort for your home — done to code.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-gauge-high text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.panel.t">Electrical Panel Upgrades</h3><p class="text-sm text-textSoft" data-i18n="svc.panel.d">Your old panel limits your home and is a hazard. We upgrade to 200A safely and with inspection.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-charging-station text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.ev.t">EV Charger Installation</h3><p class="text-sm text-textSoft" data-i18n="svc.ev.d">Certified installation, including checking whether your panel can handle the load.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-house-signal text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.rewire.t">Rewiring & Repairs</h3><p class="text-sm text-textSoft" data-i18n="svc.rewire.d">Old wiring is a fire and insurance risk. We replace it with complete safety.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-lightbulb text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.light.t">Lighting, Pot Lights & Automation</h3><p class="text-sm text-textSoft" data-i18n="svc.light.d">Flawless finish and the right lighting to add value to your property.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-plug-circle-bolt text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.gen.t">Generators (Backup Power)</h3><p class="text-sm text-textSoft" data-i18n="svc.gen.d">Your home never stops. Generator with automatic transfer switch, installed to code.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-fire-extinguisher text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.safety.t">Safety & Compliance</h3><p class="text-sm text-textSoft" data-i18n="svc.safety.d">GFCI/AFCI, smoke and CO detectors, surge protection. The invisible essentials.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-trowel-bricks text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.reno.t">Renovations & Additions</h3><p class="text-sm text-textSoft" data-i18n="svc.reno.d">Basement, hot tub, pool, outdoor lighting — wiring ready for your renovation.</p></div>
+                </div>
+            </div>
+
+            <!-- Commercial -->
+            <div class="pillar-panel hidden" data-panel="com">
+                <p class="text-textSoft mb-5 font-medium" data-i18n="services.comIntro">Your operation can't stop. Robust, fast, code-compliant electrical solutions for your business.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-store text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.compower.t">Commercial Power & Lighting</h3><p class="text-sm text-textSoft" data-i18n="svc.compower.d">Power distribution, LED retrofit, and emergency lighting for your location.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-temperature-half text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.maint.t">Preventative Maintenance</h3><p class="text-sm text-textSoft" data-i18n="svc.maint.d">Thermographic inspection and testing that prevent the breakdown before it stops your business.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-clock-rotate-left text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.emerg.t">24/7 Emergency Service</h3><p class="text-sm text-textSoft" data-i18n="svc.emerg.d">Power outage, short, or after-hours failure? We answer — for real, any time.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-video text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.data.t">Network & Security Cameras</h3><p class="text-sm text-textSoft" data-i18n="svc.data.d">Structured cabling and CCTV to protect and connect your operation.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-charging-station text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.comev.t">EV Chargers for Business</h3><p class="text-sm text-textSoft" data-i18n="svc.comev.d">Charging stations for fleets, customers, or staff, installed to code.</p></div>
+                </div>
+            </div>
+
+            <!-- Industrial -->
+            <div class="pillar-panel hidden" data-panel="ind">
+                <p class="text-textSoft mb-5 font-medium" data-i18n="services.indIntro">The standard of someone who has worked on large-scale projects and critical infrastructure.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-industry text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.dist.t">Power Distribution (1 & 3-Phase)</h3><p class="text-sm text-textSoft" data-i18n="svc.dist.d">Design and installation of power systems for industry and large-scale projects.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-microchip text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.plc.t">Industrial Automation (PLC)</h3><p class="text-sm text-textSoft" data-i18n="svc.plc.d">PLC programming and machine wiring — engineering few electricians do.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-bolt-lightning text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.switch.t">Switchboards & Transformers</h3><p class="text-sm text-textSoft" data-i18n="svc.switch.d">Service, testing, and maintenance of switchboards and transformers.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-helmet-safety text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.newconst.t">New Construction</h3><p class="text-sm text-textSoft" data-i18n="svc.newconst.d">Complete electrical infrastructure for new builds, from design to energization.</p></div>
+                    <div class="bg-white rounded-xl p-5 shadow-card"><i class="fa-solid fa-solar-panel text-primary text-xl mb-3"></i><h3 class="font-heading font-bold mb-1" data-i18n="svc.solar.t">Solar Energy (Solar PV)</h3><p class="text-sm text-textSoft" data-i18n="svc.solar.d">Photovoltaic systems to reduce energy costs in the long run.</p></div>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <a href="#contact" class="inline-block border border-primary text-primary hover:bg-primary hover:text-white font-bold px-6 py-3 rounded-md transition" data-i18n="services.cta">Don't See Your Service? Talk to Us</a>
             </div>
         </div>
     </section>
 
-    <section id="depoimentos" class="py-16 bg-primary/5 overflow-hidden relative">
-        <div class="container mx-auto px-6 max-w-6xl">
-            <div class="text-center mb-12 fade-up-element">
-                <div
-                    class="inline-flex items-center gap-2 mb-4 bg-slate-50 px-4 py-2 rounded-full border border-slate-200 shadow-sm">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google"
-                        class="w-5 h-5">
-                    <span class="text-sm font-bold text-slate-700">Avaliações Reais do Google</span>
-                </div>
-                <h2 class="font-heading text-3xl md:text-4xl font-bold text-accent typing-title">O que dizem nossos
-                    pacientes</h2>
+    <!-- ============================================================= -->
+    <!-- 7. ESA DEFICIENCY CORRECTIONS -->
+    <!-- ============================================================= -->
+    <section id="esa" class="bg-red-gradient text-white section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+            <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1.5 rounded-full mb-5">
+                <i class="fa-solid fa-triangle-exclamation"></i><span data-i18n="esa.tag">Got a Notice From the ESA?</span></p>
+            <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-5 max-w-3xl" data-i18n="esa.title">
+                ESA Defect Notice? We Fix It Before Your Power Gets Cut.</h2>
+            <div class="max-w-3xl space-y-4 mb-8 text-white/90">
+                <p data-i18n="esa.p1">When an ESA inspection fails an installation, you receive a defect notice with a list of corrections and a deadline — usually 30 days. If it isn't resolved in time, the ESA can disconnect the power to your property.</p>
+                <p data-i18n="esa.p2">JFLM handles it end to end: we identify every item on the notice, make the corrections within the Ontario Electrical Safety Code, and take it to re-inspection until you have your Certificate of Acceptance in hand.</p>
             </div>
 
-            <div class="relative">
-                <div id="testimonials-carousel"
-                    class="flex md:grid md:grid-cols-3 overflow-x-auto snap-x snap-mandatory gap-6 pb-6 md:pb-0 no-scrollbar scroll-smooth">
-                    <!-- Slides (mantidos conforme original) -->
-                    <div
-                        class="min-w-[100%] md:min-w-0 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm snap-center fade-up-element h-full flex flex-col">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div
-                                class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">
-                                RG</div>
-                            <div>
-                                <h4 class="font-bold text-accent">Ramatis Gontijo</h4>
-                                <div class="flex text-yellow-400 text-xs mt-1">
-                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="text-slate-600 text-sm">"Melhor podologia da região. Já fui em várias e o preço é
-                            maravilhoso. Em apenas uma sessão já melhorou muito meu problema. Agora não sinto mais dor e
-                            ainda fiquei com pé bem cuidado. Atendimento nota 10. Recomendo demais."</p>
-                    </div>
-
-                    <div
-                        class="min-w-[100%] md:min-w-0 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm snap-center fade-up-element delay-100 h-full flex flex-col">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div
-                                class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">
-                                PA</div>
-                            <div>
-                                <h4 class="font-bold text-accent">Paulo Avelino</h4>
-                                <div class="flex text-yellow-400 text-xs mt-1">
-                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="text-slate-600 text-sm">"O atendimento é excelente, o tratamento dos pés simplesmente
-                            incrível. Para quem se preocupa com a saúde dos pés eu super indico."</p>
-                    </div>
-
-                    <div
-                        class="min-w-[100%] md:min-w-0 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm snap-center fade-up-element delay-200 h-full flex flex-col">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div
-                                class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">
-                                MR</div>
-                            <div>
-                                <h4 class="font-bold text-accent">Michelle Rodrigues</h4>
-                                <div class="flex text-yellow-400 text-xs mt-1">
-                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="text-slate-600 text-sm">"A melhor podóloga de Brasília. O melhor atendimento, toda
-                            paciência do mundo. A melhor sem dúvida. Mais de 7 anos que faço meu pé somente com ela !!
-                            Faço e super indico sempre !!!"</p>
-                    </div>
-
-                    <div
-                        class="min-w-[100%] md:min-w-0 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm snap-center fade-up-element h-full flex flex-col">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div
-                                class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">
-                                JS</div>
-                            <div>
-                                <h4 class="font-bold text-accent">Jessica Sousa</h4>
-                                <div class="flex text-yellow-400 text-xs mt-1">
-                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="text-slate-600 text-sm">"Ótimo atendimento, profissionalismo nos atendimento. A
-                            podóloga é super cuidadosa e atende muito bem, dá todas as explicações necessárias e de como
-                            manter os cuidados em casa depois do procedimento. Estacionamento bem de frente, facilita
-                            muito."</p>
-                    </div>
-
-                    <div
-                        class="min-w-[100%] md:min-w-0 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm snap-center fade-up-element delay-100 h-full flex flex-col">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div
-                                class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">
-                                M</div>
-                            <div>
-                                <h4 class="font-bold text-accent">monebela1</h4>
-                                <div class="flex text-yellow-400 text-xs mt-1">
-                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="text-slate-600 text-sm">"A melhor podóloga da vida. Conheci o espaço por indicação de
-                            uma amiga. E me surpreendi com o atendimento. Meus pés de ogros se transformaram em pés de
-                            princesa. Virei fã!"</p>
-                    </div>
-
-                    <div
-                        class="min-w-[100%] md:min-w-0 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm snap-center fade-up-element delay-200 h-full flex flex-col">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div
-                                class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">
-                                J</div>
-                            <div>
-                                <h4 class="font-bold text-accent">juliana</h4>
-                                <div class="flex text-yellow-400 text-xs mt-1">
-                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                        class="fa-solid fa-star"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="text-slate-600 text-sm">"Excelente atendimento e excelente profissional. Atendeu meu
-                            filho com muita atenção, carinho e cuidado."</p>
-                    </div>
-                </div>
-
-                <!-- Controles de navegação mobile abaixo do carrossel -->
-                <div class="md:hidden flex flex-col items-center mt-2">
-                    <p class="text-primary text-xs font-bold uppercase tracking-wider mb-4">Clique na seta para ver mais
-                    </p>
-                    <div class="flex justify-center gap-6">
-                        <button id="prev-testimonial" aria-label="Depoimento anterior"
-                            class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary focus:outline-none border border-slate-100 hover:bg-slate-50 transition-all active:scale-95">
-                            <i class="fa-solid fa-chevron-left"></i>
-                        </button>
-                        <button id="next-testimonial" aria-label="Próximo depoimento"
-                            class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary focus:outline-none border border-slate-100 hover:bg-slate-50 transition-all active:scale-95">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        </div>
-    </section>
-
-    <section id="faq" class="py-16 bg-bgLight">
-        <div class="container mx-auto px-6 max-w-3xl">
-            <div class="text-center mb-10 fade-up-element">
-                <h2 class="font-heading text-3xl md:text-4xl font-bold text-accent typing-title">Dúvidas Frequentes
-                    (FAQ)</h2>
-                <p class="text-slate-500 mt-2">Esclarecemos as dúvidas mais frequentes com transparência.</p>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8 max-w-4xl">
+                <div class="bg-white/10 rounded-lg p-4 text-sm"><span class="font-heading font-black text-2xl block mb-1">1</span><span data-i18n="esa.step1">Send us the defect notice</span></div>
+                <div class="bg-white/10 rounded-lg p-4 text-sm"><span class="font-heading font-black text-2xl block mb-1">2</span><span data-i18n="esa.step2">We assess and give a clear quote</span></div>
+                <div class="bg-white/10 rounded-lg p-4 text-sm"><span class="font-heading font-black text-2xl block mb-1">3</span><span data-i18n="esa.step3">We correct to code, with permit</span></div>
+                <div class="bg-white/10 rounded-lg p-4 text-sm"><span class="font-heading font-black text-2xl block mb-1">4</span><span data-i18n="esa.step4">We schedule the ESA re-inspection</span></div>
+                <div class="bg-white/10 rounded-lg p-4 text-sm"><span class="font-heading font-black text-2xl block mb-1">5</span><span data-i18n="esa.step5">You receive the Certificate of Acceptance</span></div>
             </div>
 
-            <div class="space-y-4 fade-up-element">
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                    <button
-                        class="faq-toggle w-full flex justify-between items-center p-6 bg-primary hover:bg-primaryDark transition-colors text-left focus:outline-none rounded-t-2xl">
-                        <span class="font-bold text-white text-lg">1. O procedimento de podologia dói?</span>
-                        <i class="fa-solid fa-chevron-down text-white transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content bg-white px-6">
-                        <div class="py-4 text-slate-600 text-sm">
-                            Esta é a dúvida mais comum! Na Santa Podóloga, utilizamos técnicas avançadas e instrumentos
-                            de alta precisão que garantem um procedimento <strong>praticamente indolor</strong>. Nosso
-                            foco é o alívio imediato do desconforto, tratando seus pés com o máximo de delicadeza e
-                            cuidado. Você sairá da sessão sentindo-se "pisando nas nuvens".
-                        </div>
-                    </div>
-                </div>
-
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                    <button
-                        class="faq-toggle w-full flex justify-between items-center p-6 bg-primary hover:bg-primaryDark transition-colors text-left focus:outline-none rounded-t-2xl">
-                        <span class="font-bold text-white text-lg">2. Qual a diferença entre a podologia e a pedicure
-                            comum?</span>
-                        <i class="fa-solid fa-chevron-down text-white transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content bg-white px-6">
-                        <div class="py-4 text-slate-600 text-sm">
-                            Enquanto a pedicure foca na estética e no embelezamento das unhas, a <strong>Podologia é uma
-                                área da saúde</strong> dedicada a prevenir e tratar patologias dos pés. Nós utilizamos
-                            equipamentos rigorosamente esterilizados e tratamos problemas como unhas encravadas, fungos,
-                            calosidades e fissuras, focando no seu bem-estar e saúde profunda.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                    <button
-                        class="faq-toggle w-full flex justify-between items-center p-6 bg-primary hover:bg-primaryDark transition-colors text-left focus:outline-none rounded-t-2xl">
-                        <span class="font-bold text-white text-lg">3. Vocês atendem crianças? Elas ficam com
-                            medo?</span>
-                        <i class="fa-solid fa-chevron-down text-white transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content bg-white px-6">
-                        <div class="py-4 text-slate-600 text-sm">
-                            Sim! Somos especialistas em <strong>Podopediatria</strong>. Sabemos que o medo da dor é real
-                            nos pequenos, por isso nosso atendimento é lúdico, paciente e extremamente gentil. Tratamos
-                            unhas encravadas e outros problemas infantis sem traumas, garantindo que a criança se sinta
-                            segura durante todo o processo.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                    <button
-                        class="faq-toggle w-full flex justify-between items-center p-6 bg-primary hover:bg-primaryDark transition-colors text-left focus:outline-none rounded-t-2xl">
-                        <span class="font-bold text-white text-lg">4. Por que o tratamento para idosos (Podogeriatria) é
-                            importante?</span>
-                        <i class="fa-solid fa-chevron-down text-white transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content bg-white px-6">
-                        <div class="py-4 text-slate-600 text-sm">
-                            Com o passar dos anos, as unhas tendem a engrossar e a pele fica mais sensível, dificultando
-                            o autocuidado. A nossa podogeriatria previne infecções, trata calos que dificultam a
-                            caminhada e garante que o idoso mantenha sua mobilidade e conforto, prevenindo complicações
-                            graves.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                    <button
-                        class="faq-toggle w-full flex justify-between items-center p-6 bg-primary hover:bg-primaryDark transition-colors text-left focus:outline-none rounded-t-2xl">
-                        <span class="font-bold text-white text-lg">5. Eu tenho diabetes. Posso fazer tratamento com
-                            podólogo?</span>
-                        <i class="fa-solid fa-chevron-down text-white transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content bg-white px-6">
-                        <div class="py-4 text-slate-600 text-sm">
-                            Com certeza! Na verdade, o acompanhamento com um podólogo é essencial para quem tem
-                            diabetes.
-                            Nosso foco é duplo: <strong>prevenção e cuidado especializado</strong>.
-                            <br> <br>
-                            Para a <strong>pessoa com diabetes</strong>, realizamos o corte técnico das unhas e a
-                            remoção
-                            de calosidades com segurança total, evitando pequenos cortes que poderiam demorar a
-                            cicatrizar.
-                            Já para quem já apresenta sinais de <strong>"Pé Diabético"</strong> (como perda de
-                            sensibilidade
-                            ou feridas), utilizamos protocolos específicos para proteger a saúde dos seus pés e evitar
-                            complicações graves. Em ambos os casos, garantimos um atendimento seguro, higienizado e
-                            focado na sua qualidade de vida.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                    <button
-                        class="faq-toggle w-full flex justify-between items-center p-6 bg-primary hover:bg-primaryDark transition-colors text-left focus:outline-none rounded-t-2xl">
-                        <span class="font-bold text-white text-lg">6. Quanto tempo demora para curar micose de
-                            unha?</span>
-                        <i class="fa-solid fa-chevron-down text-white transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content bg-white px-6">
-                        <div class="py-4 text-slate-600 text-sm">
-                            O tratamento de micoses (fungos) requer paciência e persistência, pois depende do
-                            crescimento da nova unha saudável. Na Santa Podóloga, aliamos o atendimento em consultório
-                            com orientações de home care para acelerar o processo. O tempo varia de pessoa para pessoa,
-                            mas os resultados aparecem conforme o protocolo é seguido à risca.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                    <button
-                        class="faq-toggle w-full flex justify-between items-center p-6 bg-primary hover:bg-primaryDark transition-colors text-left focus:outline-none rounded-t-2xl">
-                        <span class="font-bold text-white text-lg">7. Quanto tempo dura uma sessão de podologia?</span>
-                        <i class="fa-solid fa-chevron-down text-white transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content bg-white px-6">
-                        <div class="py-4 text-slate-600 text-sm">
-                            Em média, uma sessão completa dura entre <strong>40 a 60 minutos</strong>, dependendo da
-                            complexidade de cada caso. É um momento de cuidado exclusivo, onde avaliamos a saúde dos
-                            seus pés de forma minuciosa antes de iniciar qualquer procedimento.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-10 text-center fade-up-element delay-100">
-                <a href="https://api.whatsapp.com/send?phone=5561993708321&text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida"
-                    target="_blank"
-                    class="inline-flex items-center gap-2 bg-primary hover:bg-primaryDark text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg shadow-primary/30 transform hover:-translate-y-1 btn-shine">
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    Falar com Especialista
-                </a>
+            <p class="font-heading font-semibold mb-6" data-i18n="esa.reinforce">
+                Bought a property with an electrical issue? Previous work failed? We take it on and bring it up to code.</p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="https://wa.me/16479813334" target="_blank" rel="noopener" class="bg-dark hover:bg-darkSoft text-white font-bold px-6 py-3.5 rounded-md text-center transition flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp"></i><span data-i18n="esa.ctaPrimary">Send My Defect Notice</span></a>
+                <a href="tel:+16479813334" class="bg-white text-dark hover:bg-white/90 font-bold px-6 py-3.5 rounded-md text-center transition" data-i18n="esa.ctaSecondary">Call Now — (647) 981-3334</a>
             </div>
         </div>
     </section>
 
-    <section id="localizacao" class="py-16 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col lg:flex-row gap-12 items-center">
-                <div class="lg:w-1/2 fade-up-element">
-                    <span class="text-primary font-bold text-sm uppercase tracking-wider">Onde Estamos</span>
-                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-accent mt-2 mb-6 typing-title">Fácil
-                        acesso para você</h2>
-                    <p class="text-slate-500 text-lg mb-8">
-                        Localizados no coração de Samambaia, com estacionamento em frente que facilita muito o seu
-                        acesso. Venha nos conhecer!
-                    </p>
-                    <ul class="space-y-6 mb-8">
-                        <li class="flex items-start gap-4">
-                            <div
-                                class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0">
-                                <i class="fa-solid fa-location-dot text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-accent text-lg">Endereço</h4>
-                                <p class="text-slate-600">QN 316, Conjunto 03, Lote 05<br> - Samambaia Sul, Brasília -
-                                    DF</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4">
-                            <div
-                                class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0">
-                                <i class="fa-solid fa-clock text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-accent text-lg">Horários</h4>
-                                <p class="text-slate-600">Seg a Sex: 08h às 18h<br>Sáb: 09h às 15h</p>
-                            </div>
-                        </li>
-                    </ul>
-                    <a href="https://www.google.com/maps/place/Santa+Pod%C3%B3loga+-+Cl%C3%ADnica+de+Podologia+em+Samambaia/@-15.8726285,-48.0691978,17z/data=!3m1!4b1!4m6!3m5!1s0x935a2d005f7d4ccf:0xe32ba3eb2d654897!8m2!3d-15.8726285!4d-48.0666229!16s%2Fg%2F11vj_vb4rz?hl=pt-BR&entry=ttu&g_ep=EgoyMDI2MDQxMi4wIKXMDSoASAFQAw%3D%3D"
-                        target="_blank"
-                        class="inline-flex items-center gap-2 text-primary font-bold hover:text-primaryDark hover:underline">
-                        Traçar rota no Google Maps <i class="fa-solid fa-arrow-right-long"></i>
-                    </a>
+    <!-- ============================================================= -->
+    <!-- 8. WHY JFLM -->
+    <!-- ============================================================= -->
+    <section id="why" class="bg-white section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+            <div class="max-w-3xl mb-10">
+                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="why.title">Why Trust Your Electrical Work to JFLM</h2>
+                <p class="text-textSoft text-lg" data-i18n="why.subtitle">The questions you'd ask before hiring — answered clearly.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+                <div class="border border-black/10 rounded-xl p-6 shadow-card"><i class="fa-solid fa-file-invoice-dollar text-primary text-2xl mb-3"></i><h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c1t">Clear Quote, No Surprises</h3><p class="text-sm text-textSoft" data-i18n="why.c1d">You get a transparent quote before any work begins. No hidden fees, no inflated bill at the end. The price of a Master Electrician is the price of doing it right, once.</p></div>
+                <div class="border border-black/10 rounded-xl p-6 shadow-card"><i class="fa-solid fa-headset text-primary text-2xl mb-3"></i><h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c2t">Truly 24/7</h3><p class="text-sm text-textSoft" data-i18n="why.c2d">Emergencies have no schedule. When you call, we answer — late nights, weekends, holidays. It's not a marketing promise, it's how we work.</p></div>
+                <div class="border border-black/10 rounded-xl p-6 shadow-card"><i class="fa-solid fa-map-location-dot text-primary text-2xl mb-3"></i><h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c3t">We Cover the Entire GTA</h3><p class="text-sm text-textSoft" data-i18n="why.c3d">From your home to your warehouse, we cover the whole Greater Toronto Area. You'll know up front if there's any travel cost — no surprises.</p></div>
+                <div class="border border-black/10 rounded-xl p-6 shadow-card"><i class="fa-solid fa-file-circle-check text-primary text-2xl mb-3"></i><h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c4t">Permit & Inspection on Us</h3><p class="text-sm text-textSoft" data-i18n="why.c4d">We handle the ESA notification and inspection when required. You get work done to code and the documentation that protects your property and your insurance.</p></div>
+                <div class="border border-black/10 rounded-xl p-6 shadow-card"><i class="fa-solid fa-stopwatch text-primary text-2xl mb-3"></i><h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c5t">Planned for Minimal Downtime</h3><p class="text-sm text-textSoft" data-i18n="why.c5d">We assess first and tell you exactly what to expect. We work to restore your power as soon as possible — fully tested and safe.</p></div>
+                <div class="bg-dark text-white rounded-xl p-6 flex flex-col justify-center"><h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.credT">Credentials That Speak</h3><p class="text-sm text-white/80">Master Electrician (ME #6011198) · ECRA/ESA #7016448 · Fully Insured · 25 years · 1,500+ jobs</p></div>
+            </div>
+
+            <a href="#contact" class="inline-block bg-red-gradient hover:shadow-red text-white font-bold px-6 py-3.5 rounded-md transition" data-i18n="cta.quote3">Get a Free Quote</a>
+        </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 9. SOCIAL PROOF -->
+    <!-- ============================================================= -->
+    <section id="reviews" class="bg-bgAlt section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+            <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="reviews.title">What Clients Say About JFLM</h2>
+            <p class="text-textSoft text-lg mb-10" data-i18n="reviews.subtitle">Real results, from real properties across the GTA.</p>
+
+            <!--
+              [[TESTIMONIALS]] — DO NOT PUBLISH FICTITIOUS REVIEWS.
+              This block is hidden by default (REVIEWS_ENABLED = false).
+              When real testimonials arrive: replace text, set REVIEWS_ENABLED = true.
+              If none arrive before launch: leave hidden (section collapses to project gallery only).
+            -->
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12" data-i18n-hidden>
+                <div class="bg-white rounded-xl p-6 shadow-card">
+                    <div class="text-primary mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-sm text-textMain mb-4" data-i18n="reviews.q1">"I called at 11 PM because the main breaker wouldn't reset. They answered right away and fixed it that night. True professionals."</p>
+                    <p class="text-xs text-textSoft font-semibold" data-i18n="reviews.a1">— Residential Client, Mississauga</p>
                 </div>
-                <div class="lg:w-1/2 w-full fade-up-element delay-200">
-                    <div class="map-container shadow-xl rounded-3xl group relative overflow-hidden h-64 md:h-96">
-                        <a href="https://www.google.com/maps/place/Santa+Pod%C3%B3loga+-+Cl%C3%ADnica+de+Podologia+em+Samambaia/@-15.8726285,-48.0691978,17z/data=!3m1!4b1!4m6!3m5!1s0x935a2d005f7d4ccf:0xe32ba3eb2d654897!8m2!3d-15.8726285!4d-48.0666229!16s%2Fg%2F11vj_vb4rz?hl=pt-BR&entry=ttu&g_ep=EgoyMDI2MDQxMi4wIKXMDSoASAFQAw%3D%3D"
-                            target="_blank" class="block w-full h-full relative">
-                            <img src="/public/images/mapa-santa-podologa.png" alt="Mapa Samambaia" loading="lazy"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div
-                                class="absolute inset-0 bg-accent/20 flex items-center justify-center group-hover:bg-accent/10 transition-colors">
-                                <div
-                                    class="bg-white text-primary p-4 rounded-full shadow-lg transform group-hover:-translate-y-1 transition-transform">
-                                    <i class="fa-solid fa-map-location-dot text-3xl"></i>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                <div class="bg-white rounded-xl p-6 shadow-card">
+                    <div class="text-primary mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-sm text-textMain mb-4" data-i18n="reviews.q2">"I needed a panel upgrade to install my EV charger. They explained everything, did it cleanly, and it passed inspection with no issues."</p>
+                    <p class="text-xs text-textSoft font-semibold" data-i18n="reviews.a2">— Residential Client, Brampton</p>
                 </div>
+                <div class="bg-white rounded-xl p-6 shadow-card">
+                    <div class="text-primary mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-sm text-textMain mb-4" data-i18n="reviews.q3">"They've handled the electrical maintenance for our operation for months. We've never had a shutdown because of it. Highly recommend."</p>
+                    <p class="text-xs text-textSoft font-semibold" data-i18n="reviews.a3">— Commercial Client, Vaughan</p>
+                </div>
+            </div>
+
+            <!-- [[PROJECT-PHOTOS]] — real before/after project gallery -->
+            <h3 class="font-heading font-bold text-xl mb-4 text-dark" data-i18n="reviews.galleryTitle">Recent Work</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="aspect-square bg-dark/5 rounded-lg flex items-center justify-center text-textSoft text-xs text-center p-2"><span data-i18n="reviews.photoPh">Real project photo</span></div>
+                <div class="aspect-square bg-dark/5 rounded-lg flex items-center justify-center text-textSoft text-xs text-center p-2"><span data-i18n="reviews.photoPh">Real project photo</span></div>
+                <div class="aspect-square bg-dark/5 rounded-lg flex items-center justify-center text-textSoft text-xs text-center p-2"><span data-i18n="reviews.photoPh">Real project photo</span></div>
+                <div class="aspect-square bg-dark/5 rounded-lg flex items-center justify-center text-textSoft text-xs text-center p-2"><span data-i18n="reviews.photoPh">Real project photo</span></div>
             </div>
         </div>
     </section>
 
-    <footer class="bg-[#050505] text-slate-300 pt-16 pb-0 rounded-t-[3rem] mt-10 overflow-hidden">
-        <div class="container mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                <div>
-                    <div class="flex items-center gap-2 mb-6">
-                        <img src="/public/images/logo-santa-podologa.png" alt="Santa Podóloga Logo" loading="lazy"
-                            class="w-10 h-10 object-contain">
-                        <span class="font-heading font-bold text-xl text-white">
-                            Santa<span class="text-primary">Podóloga</span>
-                        </span>
-                    </div>
-                    <p class="text-sm leading-relaxed mb-6">
-                        Especialista em Saúde dos Pés. Tratamentos sem dor, com acolhimento e higiene rigorosa para você
-                        e sua família.
-                    </p>
-                </div>
+    <!-- ============================================================= -->
+    <!-- 10. OUR PROCESS -->
+    <!-- ============================================================= -->
+    <section class="bg-white section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+            <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="process.title">Simple, Clear, and Hassle-Free</h2>
+            <p class="text-textSoft text-lg mb-10" data-i18n="process.subtitle">From first contact to the final certificate, you always know what comes next.</p>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div class="relative"><span class="font-heading font-black text-4xl text-primary">1</span><h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s1t">Contact & Assessment</h3><p class="text-sm text-textSoft" data-i18n="process.s1d">You call or message on WhatsApp. We understand what you need and, when necessary, assess on site.</p></div>
+                <div class="relative"><span class="font-heading font-black text-4xl text-primary">2</span><h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s2t">Transparent Quote</h3><p class="text-sm text-textSoft" data-i18n="process.s2d">You get a clear quote, with scope and timeline. No fine print.</p></div>
+                <div class="relative"><span class="font-heading font-black text-4xl text-primary">3</span><h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s3t">Permit & ESA</h3><p class="text-sm text-textSoft" data-i18n="process.s3d">When required, we handle the ESA notification before starting. Fully within the law.</p></div>
+                <div class="relative"><span class="font-heading font-black text-4xl text-primary">4</span><h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s4t">Clean Execution</h3><p class="text-sm text-textSoft" data-i18n="process.s4d">Work done to code, with care, organization, and minimal disruption.</p></div>
+                <div class="relative"><span class="font-heading font-black text-4xl text-primary">5</span><h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s5t">Inspection & Assurance</h3><p class="text-sm text-textSoft" data-i18n="process.s5d">Inspection where applicable and the peace of mind that it's safe and done right.</p></div>
+            </div>
+            <a href="#contact" class="inline-block mt-10 bg-red-gradient hover:shadow-red text-white font-bold px-6 py-3.5 rounded-md transition" data-i18n="process.cta">Start My Project</a>
+        </div>
+    </section>
 
-                <div class="md:text-center">
-                    <h4 class="text-white font-bold text-lg mb-6">Links Rápidos</h4>
-                    <ul class="space-y-3 text-sm inline-block text-left">
-                        <li><a href="#hero-section" class="hover:text-primary transition-colors">Início</a></li>
-                        <li><a href="#nossas-especialidades" class="hover:text-primary transition-colors">Serviços</a>
-                        </li>
-                        <li><a href="#equipe-clinica" class="hover:text-primary transition-colors">Equipe</a></li>
-                        <li><a href="#depoimentos" class="hover:text-primary transition-colors">Depoimentos</a></li>
-                        <li><a href="#faq" class="hover:text-primary transition-colors">Dúvidas</a></li>
-                        <li><a href="#localizacao" class="hover:text-primary transition-colors">Localização</a></li>
-                    </ul>
-                </div>
+    <!-- ============================================================= -->
+    <!-- 11. EMERGENCY 24/7 -->
+    <!-- ============================================================= -->
+    <section id="emergency" class="bg-red-gradient text-white section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20 text-center">
+            <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1.5 rounded-full mb-5"><i class="fa-solid fa-bolt"></i><span data-i18n="emergency.tag">Electrical Emergency?</span></p>
+            <h2 class="font-heading font-extrabold text-3xl lg:text-5xl mb-5" data-i18n="emergency.title">Blackout at 2 AM? We Answer — For Real.</h2>
+            <p class="max-w-2xl mx-auto text-white/90 mb-8" data-i18n="emergency.text">Short circuit, a panel that won't come back, a burning smell, power down mid-operation. Electrical emergencies don't wait for business hours — and neither do we. Call now and speak to a professional, any time, any day.</p>
+            <a href="tel:+16479813334" class="font-heading font-black text-3xl lg:text-5xl block mb-8 hover:opacity-90"><i class="fa-solid fa-phone mr-3"></i>(647) 981-3334</a>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <a href="tel:+16479813334" class="bg-dark hover:bg-darkSoft text-white font-bold px-8 py-3.5 rounded-md transition" data-i18n="emergency.ctaPrimary">Call Now</a>
+                <a href="https://wa.me/16479813334" target="_blank" rel="noopener" class="bg-white text-dark hover:bg-white/90 font-bold px-8 py-3.5 rounded-md transition flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp"></i><span data-i18n="emergency.ctaSecondary">Message on WhatsApp</span></a>
+            </div>
+            <p class="text-sm text-white/80 mt-6" data-i18n="emergency.micro">24-hour service · 7 days a week · Across the GTA</p>
+        </div>
+    </section>
 
-                <div>
-                    <h4 class="text-white font-bold text-lg mb-6">Contato</h4>
-                    <ul class="space-y-4 text-sm">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-location-dot text-primary mt-1"></i>
-                            <span>QN 316, Conjunto 03, Lote 05 - Samambaia Sul<br>Samambaia, Brasília - DF</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fa-brands fa-whatsapp text-primary"></i>
-                            <span>(61) 99370-8321</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fa-brands fa-instagram text-primary"></i>
-                            <a href="https://instagram.com/santa.podologa" target="_blank"
-                                class="hover:text-primary transition-colors">@santa.podologa</a>
-                        </li>
-                    </ul>
+    <!-- ============================================================= -->
+    <!-- 12. ABOUT -->
+    <!-- ============================================================= -->
+    <section class="bg-white section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+            <div class="max-w-3xl">
+                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-6 text-dark" data-i18n="about.title">Who's Behind JFLM</h2>
+                <div class="space-y-4 text-textSoft">
+                    <p data-i18n="about.p1">JFLM Business Solutions was born from a 25-year journey in the electrical trade. Our founder is a Master Electrician — the highest certification in the profession in Ontario — who built a career on large-scale projects and critical infrastructure before founding JFLM.</p>
+                    <p data-i18n="about.p2">That experience includes public transit, telecommunications, and large-scale technology projects — environments where there's no room for error. It's exactly that standard of rigour, safety, and precision that we apply to every JFLM job, from a pot light in a home to the electrical system of an industrial facility.</p>
+                    <p class="text-textMain font-medium" data-i18n="about.p3">The difference is simple: you're not hiring "an electrician." You're hiring the level of electrical engineering behind major projects — now available to your home, your business, or your industry, here in the Greater Toronto Area.</p>
                 </div>
+                <p class="mt-8 text-xs uppercase tracking-wide text-textSoft font-heading font-semibold" data-i18n="about.creds">Master Electrician (ME #6011198) · ECRA/ESA Licensed #7016448 · 25 years · 1,500+ jobs · Residential · Commercial · Industrial</p>
             </div>
         </div>
+    </section>
 
-        <div class="bg-accent py-6 text-center text-white">
-            <div class="container mx-auto px-6 flex flex-col justify-center items-center gap-2">
-                <p class="font-medium text-sm text-primary">© 2026 Santa Podóloga. Todos os direitos reservados.</p>
-                <a href="https://www.resilisevenn.com.br/" target="_blank"
-                    class="text-xs text-slate-500 tracking-wider hover:text-white transition-colors">Desenvolvido por
-                    Resili
-                    Sevenn Marketing</a>
+    <!-- ============================================================= -->
+    <!-- 13. FAQ -->
+    <!-- ============================================================= -->
+    <section class="bg-bgAlt section-anchor">
+        <div class="max-w-3xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+            <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-8 text-dark text-center" data-i18n="faq.title">Frequently Asked Questions</h2>
+            <div class="space-y-3" id="faq">
+                <details class="bg-white rounded-lg p-5 shadow-card" open><summary class="font-heading font-bold cursor-pointer" data-i18n="faq.q1">Are you licensed and insured?</summary><p class="text-sm text-textSoft mt-3" data-i18n="faq.a1">Yes. JFLM is led by a Master Electrician (ME #6011198) and is an ECRA/ESA licensed contractor (#7016448), fully insured. That means work done within the law and your insurance protected.</p></details>
+                <details class="bg-white rounded-lg p-5 shadow-card"><summary class="font-heading font-bold cursor-pointer" data-i18n="faq.q2">Do you really work 24/7?</summary><p class="text-sm text-textSoft mt-3" data-i18n="faq.a2">Yes, for real. Electrical emergencies are handled any time, every day, across the GTA. When you call, you speak to a professional — not a voicemail.</p></details>
+                <details class="bg-white rounded-lg p-5 shadow-card"><summary class="font-heading font-bold cursor-pointer" data-i18n="faq.q3">Which areas do you serve?</summary><p class="text-sm text-textSoft mt-3" data-i18n="faq.a3">The entire Greater Toronto Area. If there's any travel cost for your location, you'll be told before we begin — no surprises.</p></details>
+                <details class="bg-white rounded-lg p-5 shadow-card"><summary class="font-heading font-bold cursor-pointer" data-i18n="faq.q4">Do you handle the ESA permit and inspection?</summary><p class="text-sm text-textSoft mt-3" data-i18n="faq.a4">Yes. When the job requires it, we file the ESA notification and follow through the inspection. You get work done to code and the correct documentation.</p></details>
+                <details class="bg-white rounded-lg p-5 shadow-card"><summary class="font-heading font-bold cursor-pointer" data-i18n="faq.q5">I received an ESA defect notice. Can you fix it?</summary><p class="text-sm text-textSoft mt-3" data-i18n="faq.a5">Yes — it's one of our specialties. We correct the deficiencies within the deadline and take it to re-inspection until you have the Certificate of Acceptance. The sooner you call, the better.</p></details>
+                <details class="bg-white rounded-lg p-5 shadow-card"><summary class="font-heading font-bold cursor-pointer" data-i18n="faq.q6">How long will my property be without power?</summary><p class="text-sm text-textSoft mt-3" data-i18n="faq.a6">It depends on the job, but we plan for minimal disruption and tell you what to expect before we start.</p></details>
+                <details class="bg-white rounded-lg p-5 shadow-card"><summary class="font-heading font-bold cursor-pointer" data-i18n="faq.q7">How much does it cost? Do you give quotes?</summary><p class="text-sm text-textSoft mt-3" data-i18n="faq.a7">Yes, free and transparent quotes, with no hidden fees. The price varies by service — talk to us and we'll explain everything clearly.</p></details>
+                <details class="bg-white rounded-lg p-5 shadow-card"><summary class="font-heading font-bold cursor-pointer" data-i18n="faq.q8">Do you do residential, commercial, and industrial?</summary><p class="text-sm text-textSoft mt-3" data-i18n="faq.a8">All three. From a repair in a home to the automation of an industrial facility, with the same Master Electrician leading the way.</p></details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 14. FINAL CTA + CONTACT -->
+    <!-- ============================================================= -->
+    <section id="contact" class="bg-dark text-white section-anchor">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20 grid lg:grid-cols-2 gap-10">
+            <div>
+                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3" data-i18n="contact.title">Let's Sort Out Your Electrical — The Right Way</h2>
+                <p class="text-white/80 mb-8" data-i18n="contact.subtitle">Request a free quote or call now. We respond fast.</p>
+                <div class="space-y-4 text-sm">
+                    <a href="tel:+16479813334" class="flex items-center gap-3 hover:text-primary transition"><i class="fa-solid fa-phone text-primary w-5"></i><span><strong>Phone / 24/7 Emergency:</strong> (647) 981-3334</span></a>
+                    <a href="https://wa.me/16479813334" target="_blank" rel="noopener" class="flex items-center gap-3 hover:text-primary transition"><i class="fa-brands fa-whatsapp text-primary w-5"></i><span><strong>WhatsApp:</strong> (647) 981-3334</span></a>
+                    <a href="mailto:businesssolutionsjflm@gmail.com" class="flex items-center gap-3 hover:text-primary transition"><i class="fa-solid fa-envelope text-primary w-5"></i><span>businesssolutionsjflm@gmail.com</span></a>
+                    <p class="flex items-center gap-3"><i class="fa-solid fa-clock text-primary w-5"></i><span data-i18n="contact.hours">Mon–Fri 8am–6pm · Sat 9am–2pm · Emergency 24/7</span></p>
+                    <p class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-primary w-5"></i><span data-i18n="contact.area">Serving the entire Greater Toronto Area</span></p>
+                </div>
+            </div>
+
+            <!-- Formspree: replace FORM_ID after creating the account -->
+            <form action="https://formspree.io/f/FORM_ID" method="POST" class="bg-white rounded-xl p-6 text-textMain">
+                <div class="grid gap-4">
+                    <input type="text" name="name" required placeholder="Your name" data-i18n-ph="form.name" class="border border-black/15 rounded-md px-4 py-3 focus:outline-none focus:border-primary">
+                    <input type="tel" name="phone" required placeholder="Your phone / WhatsApp" data-i18n-ph="form.phone" class="border border-black/15 rounded-md px-4 py-3 focus:outline-none focus:border-primary">
+                    <select name="service" class="border border-black/15 rounded-md px-4 py-3 focus:outline-none focus:border-primary text-textSoft">
+                        <option value="" data-i18n="form.optDefault">Type of service…</option>
+                        <option data-i18n="form.optRes">Residential</option>
+                        <option data-i18n="form.optCom">Commercial</option>
+                        <option data-i18n="form.optInd">Industrial</option>
+                        <option data-i18n="form.optEmerg">Emergency</option>
+                        <option data-i18n="form.optEsa">ESA Correction</option>
+                        <option data-i18n="form.optOther">Other</option>
+                    </select>
+                    <textarea name="message" rows="3" placeholder="Briefly tell us what you need — optional" data-i18n-ph="form.msg" class="border border-black/15 rounded-md px-4 py-3 focus:outline-none focus:border-primary"></textarea>
+                    <button type="submit" class="bg-red-gradient hover:shadow-red text-white font-bold px-6 py-3.5 rounded-md transition" data-i18n="form.submit">Request My Free Quote</button>
+                    <p class="text-xs text-textSoft text-center" data-i18n="form.trust">No obligation. Fast response. Service by a licensed professional.</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 15. FOOTER -->
+    <!-- ============================================================= -->
+    <footer class="bg-dark text-white/80 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+            <div class="col-span-2 lg:col-span-1">
+                <img src="/public/images/logomarca-jflm-preta-horizontal.jpeg" alt="JFLM Business Solutions" class="h-9 mb-4 rounded-sm">
+                <p class="text-white/60" data-i18n="footer.tagline">Licensed Master Electrician. Residential, commercial, and industrial across the GTA.</p>
+            </div>
+            <div>
+                <h4 class="font-heading font-bold text-white mb-3" data-i18n="footer.linksTitle">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#services" class="hover:text-primary" data-i18n="nav.services">Services</a></li>
+                    <li><a href="#why" class="hover:text-primary" data-i18n="nav.why">Why Us</a></li>
+                    <li><a href="#esa" class="hover:text-primary" data-i18n="nav.esa">ESA Corrections</a></li>
+                    <li><a href="#emergency" class="hover:text-primary" data-i18n="nav.emergency">Emergency 24/7</a></li>
+                    <li><a href="#contact" class="hover:text-primary" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-heading font-bold text-white mb-3" data-i18n="footer.contactTitle">Contact</h4>
+                <ul class="space-y-2">
+                    <li><a href="tel:+16479813334" class="hover:text-primary">(647) 981-3334</a></li>
+                    <li><a href="mailto:businesssolutionsjflm@gmail.com" class="hover:text-primary break-all">businesssolutionsjflm@gmail.com</a></li>
+                    <li data-i18n="footer.area">Greater Toronto Area, ON</li>
+                    <li data-i18n="footer.hours">Mon–Fri 8am–6pm · Sat 9am–2pm · Emergency 24/7</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-heading font-bold text-white mb-3" data-i18n="footer.credsTitle">Credentials</h4>
+                <ul class="space-y-2 text-white/60">
+                    <li>Master Electrician · ME #6011198</li>
+                    <li>ECRA/ESA Licensed · #7016448</li>
+                    <li data-i18n="footer.insured">Fully insured</li>
+                    <li class="pt-1"><a href="https://www.instagram.com/jflm.business.solutions/" target="_blank" rel="noopener" class="hover:text-primary"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 lg:px-6 py-5 text-xs text-white/50 flex flex-col sm:flex-row justify-between gap-2">
+                <span data-i18n="footer.copyright">© 2026 JFLM Business Solutions. All rights reserved.</span>
+                <span data-i18n="footer.serving">Serving the Greater Toronto Area.</span>
             </div>
         </div>
     </footer>
 
-    <a href="https://api.whatsapp.com/send?phone=5561993708321&text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es"
-        target="_blank" aria-label="Falar pelo WhatsApp"
-        class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-[#20ba5a] transition-all hover:scale-110 group">
-        <i class="fa-brands fa-whatsapp text-3xl"></i>
-        <span
-            class="absolute right-16 bg-white text-slate-700 px-3 py-1 rounded-lg text-xs font-bold shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Agendar
-            Agora</span>
-    </a>
-
+    <!-- ============================================================= -->
+    <!-- i18n (EN default + PT toggle, same page, no reload) -->
+    <!-- ============================================================= -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-
-            // 1. Menu Mobile Toggle
-            const btn = document.getElementById('mobile-menu-btn');
-            const menu = document.getElementById('mobile-menu');
-
-            btn.addEventListener('click', () => {
-                menu.classList.toggle('hidden');
-                menu.classList.toggle('flex');
-            });
-
-            menu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    menu.classList.add('hidden');
-                    menu.classList.remove('flex');
-                });
-            });
-
-            // 2. Scroll Animation
-            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-            document.querySelectorAll('.fade-up-element').forEach(el => observer.observe(el));
-
-            // 3. Animated Numbers (Contador Autoridade)
-            const countElements = document.querySelectorAll('.count-up');
-            const countObserver = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const el = entry.target;
-                        const target = parseInt(el.getAttribute('data-target'));
-                        const start = parseInt(el.getAttribute('data-start') || '0');
-                        const prefix = el.getAttribute('data-prefix') || '';
-                        const suffix = el.getAttribute('data-suffix') || '';
-                        const duration = 2500;
-                        const stepTime = 30;
-                        const steps = duration / stepTime;
-                        let current = start;
-
-                        const increment = (target - start) / steps;
-                        const timer = setInterval(() => {
-                            current += increment;
-                            if ((increment > 0 && current >= target) || (increment < 0 && current <= target) || increment === 0) {
-                                current = target;
-                                clearInterval(timer);
-                            }
-                            let displayNum = Math.round(current);
-                            displayNum = displayNum >= 1000 ? displayNum.toLocaleString('pt-BR') : displayNum;
-                            el.innerText = prefix + displayNum + suffix;
-                        }, stepTime);
-
-                        obs.unobserve(el);
-                    }
-                });
-            }, { threshold: 0.5 });
-            countElements.forEach(el => countObserver.observe(el));
-
-            // 4. Carrossel de Depoimentos Mobile (Auto-play e setas)
-            const testCarousel = document.getElementById('testimonials-carousel');
-            const nextBtn = document.getElementById('next-testimonial');
-            const prevBtn = document.getElementById('prev-testimonial');
-            let testInterval;
-
-            function scrollTestimonials(direction) {
-                if (!testCarousel) return;
-                const cardWidth = testCarousel.firstElementChild.offsetWidth + 24; // width + gap
-                if (direction === 'next') {
-                    if (testCarousel.scrollLeft + testCarousel.clientWidth >= testCarousel.scrollWidth - 10) {
-                        testCarousel.scrollTo({ left: 0, behavior: 'smooth' });
-                    } else {
-                        testCarousel.scrollBy({ left: cardWidth, behavior: 'smooth' });
-                    }
-                } else {
-                    if (testCarousel.scrollLeft <= 0) {
-                        testCarousel.scrollTo({ left: testCarousel.scrollWidth, behavior: 'smooth' });
-                    } else {
-                        testCarousel.scrollBy({ left: -cardWidth, behavior: 'smooth' });
-                    }
-                }
+        const I18N = {
+            en: {
+                "nav.services": "Services", "nav.why": "Why Us", "nav.esa": "ESA Corrections",
+                "nav.emergency": "Emergency 24/7", "nav.reviews": "Reviews", "nav.contact": "Contact",
+                "cta.quote": "Get a Free Quote",
+                "hero.badge": "Master Electrician · Licensed & Insured · GTA",
+                "hero.h1a": "25 Years of High-Level Electrical Engineering — Now Available for Your ",
+                "hero.h1b": "Home, Business, or Industry", "hero.h1c": ".",
+                "hero.sub": "JFLM is led by a Master Electrician with 25 years of experience on large-scale and critical infrastructure projects. We bring that same standard to every residential, commercial, and industrial job across the Greater Toronto Area — done to code, fully inspected, and completely safe. Available 24/7 when you need us most.",
+                "hero.ctaPrimary": "Get a Free Quote", "hero.ctaSecondary": "Call 24/7 — (647) 981-3334",
+                "hero.trustline": "Master Electrician (ME #6011198) · ECRA/ESA Licensed #7016448 · Fully Insured · 1,500+ jobs completed",
+                "trust.licensed": "ECRA/ESA Licensed", "trust.pillars": "Residential · Commercial · Industrial",
+                "trust.emergency": "24/7 Emergency", "trust.emergencySub": "We actually answer",
+                "trust.jobs": "1,500+ jobs", "trust.jobsSub": "25 years · across the GTA",
+                "projects.text": "A standard built on large-scale projects — public transit, telecommunications, and technology — now at the service of your property.",
+                "problem.title": "The Electrical Problem You Don't See — Until It's Too Late",
+                "problem.p1": "Most electrical failures don't warn you. A loose connection, an overloaded panel, or an out-of-code installation can go unnoticed for months — until they turn into a fire, a loss, or a failed ESA inspection.",
+                "problem.p2a": "And the worst part isn't always the problem itself. It's finding out, too late, that whoever did the work wasn't licensed — and that this can ",
+                "problem.p2b": "void your insurance", "problem.p2c": " and leave you with the entire bill.",
+                "problem.s1": "Breakers that trip frequently", "problem.s2": "Lights that flicker for no reason",
+                "problem.s3": "Hot outlets, scorch marks, or a burning smell", "problem.s4": "Old wiring (knob-and-tube or aluminum)",
+                "problem.s5": "An ESA defect notice in hand", "problem.s6": "A panel that can't handle new equipment or an EV charger",
+                "problem.bridge": "Each of these signs has a cause — and a solution done the right way. That's exactly where JFLM comes in.",
+                "problem.cta": "Book an Assessment",
+                "solution.title": "A Master Electrician on Every Detail — From Plan to Inspection",
+                "solution.subtitle": "From residential to industrial, with the same standard as someone who has worked on large-scale projects.",
+                "solution.p1": "JFLM is led by a Master Electrician with 25 years of experience — the highest level of electrical certification in Ontario. The same rigour applied to large-scale and critical infrastructure projects is what goes into your home, your business, or your industry.",
+                "solution.p2": "We don't improvise and we don't cut corners. Every job is done within the Ontario Electrical Safety Code, with ESA notification when required and the inspection that protects your property and your insurance.",
+                "solution.c1t": "Done to Code", "solution.c1d": "Every job follows the Ontario Electrical Safety Code and passes ESA inspection where applicable.",
+                "solution.c2t": "Licensed & Insured", "solution.c2d": "Master Electrician (ME #6011198) and ECRA/ESA licensed contractor (#7016448). Your insurance stays protected.",
+                "solution.c3t": "No Surprises, No Mess", "solution.c3d": "Clear quote, deadlines met, clean finish, and an explanation of what was done.",
+                "solution.closing": "The result is simple: you call, we handle it, and it's done the right way — to last.",
+                "cta.quote2": "Get a Free Quote", "cta.quote3": "Get a Free Quote",
+                "services.title": "Everything Your Property Needs — From a Pot Light to an Industrial System",
+                "services.subtitle": "Residential, commercial, and industrial. One Master Electrician, from start to finish.",
+                "services.tabRes": "Residential", "services.tabCom": "Commercial", "services.tabInd": "Industrial",
+                "services.resIntro": "More safety, more value, and more comfort for your home — done to code.",
+                "services.comIntro": "Your operation can't stop. Robust, fast, code-compliant electrical solutions for your business.",
+                "services.indIntro": "The standard of someone who has worked on large-scale projects and critical infrastructure.",
+                "services.cta": "Don't See Your Service? Talk to Us",
+                "svc.panel.t": "Electrical Panel Upgrades", "svc.panel.d": "Your old panel limits your home and is a hazard. We upgrade to 200A safely and with inspection.",
+                "svc.ev.t": "EV Charger Installation", "svc.ev.d": "Certified installation, including checking whether your panel can handle the load.",
+                "svc.rewire.t": "Rewiring & Repairs", "svc.rewire.d": "Old wiring is a fire and insurance risk. We replace it with complete safety.",
+                "svc.light.t": "Lighting, Pot Lights & Automation", "svc.light.d": "Flawless finish and the right lighting to add value to your property.",
+                "svc.gen.t": "Generators (Backup Power)", "svc.gen.d": "Your home never stops. Generator with automatic transfer switch, installed to code.",
+                "svc.safety.t": "Safety & Compliance", "svc.safety.d": "GFCI/AFCI, smoke and CO detectors, surge protection. The invisible essentials.",
+                "svc.reno.t": "Renovations & Additions", "svc.reno.d": "Basement, hot tub, pool, outdoor lighting — wiring ready for your renovation.",
+                "svc.compower.t": "Commercial Power & Lighting", "svc.compower.d": "Power distribution, LED retrofit, and emergency lighting for your location.",
+                "svc.maint.t": "Preventative Maintenance", "svc.maint.d": "Thermographic inspection and testing that prevent the breakdown before it stops your business.",
+                "svc.emerg.t": "24/7 Emergency Service", "svc.emerg.d": "Power outage, short, or after-hours failure? We answer — for real, any time.",
+                "svc.data.t": "Network & Security Cameras", "svc.data.d": "Structured cabling and CCTV to protect and connect your operation.",
+                "svc.comev.t": "EV Chargers for Business", "svc.comev.d": "Charging stations for fleets, customers, or staff, installed to code.",
+                "svc.dist.t": "Power Distribution (1 & 3-Phase)", "svc.dist.d": "Design and installation of power systems for industry and large-scale projects.",
+                "svc.plc.t": "Industrial Automation (PLC)", "svc.plc.d": "PLC programming and machine wiring — engineering few electricians do.",
+                "svc.switch.t": "Switchboards & Transformers", "svc.switch.d": "Service, testing, and maintenance of switchboards and transformers.",
+                "svc.newconst.t": "New Construction", "svc.newconst.d": "Complete electrical infrastructure for new builds, from design to energization.",
+                "svc.solar.t": "Solar Energy (Solar PV)", "svc.solar.d": "Photovoltaic systems to reduce energy costs in the long run.",
+                "esa.tag": "Got a Notice From the ESA?", "esa.title": "ESA Defect Notice? We Fix It Before Your Power Gets Cut.",
+                "esa.p1": "When an ESA inspection fails an installation, you receive a defect notice with a list of corrections and a deadline — usually 30 days. If it isn't resolved in time, the ESA can disconnect the power to your property.",
+                "esa.p2": "JFLM handles it end to end: we identify every item on the notice, make the corrections within the Ontario Electrical Safety Code, and take it to re-inspection until you have your Certificate of Acceptance in hand.",
+                "esa.step1": "Send us the defect notice", "esa.step2": "We assess and give a clear quote", "esa.step3": "We correct to code, with permit",
+                "esa.step4": "We schedule the ESA re-inspection", "esa.step5": "You receive the Certificate of Acceptance",
+                "esa.reinforce": "Bought a property with an electrical issue? Previous work failed? We take it on and bring it up to code.",
+                "esa.ctaPrimary": "Send My Defect Notice", "esa.ctaSecondary": "Call Now — (647) 981-3334",
+                "why.title": "Why Trust Your Electrical Work to JFLM", "why.subtitle": "The questions you'd ask before hiring — answered clearly.",
+                "why.c1t": "Clear Quote, No Surprises", "why.c1d": "You get a transparent quote before any work begins. No hidden fees, no inflated bill at the end. The price of a Master Electrician is the price of doing it right, once.",
+                "why.c2t": "Truly 24/7", "why.c2d": "Emergencies have no schedule. When you call, we answer — late nights, weekends, holidays. It's not a marketing promise, it's how we work.",
+                "why.c3t": "We Cover the Entire GTA", "why.c3d": "From your home to your warehouse, we cover the whole Greater Toronto Area. You'll know up front if there's any travel cost — no surprises.",
+                "why.c4t": "Permit & Inspection on Us", "why.c4d": "We handle the ESA notification and inspection when required. You get work done to code and the documentation that protects your property and your insurance.",
+                "why.c5t": "Planned for Minimal Downtime", "why.c5d": "We assess first and tell you exactly what to expect. We work to restore your power as soon as possible — fully tested and safe.",
+                "why.credT": "Credentials That Speak",
+                "reviews.title": "What Clients Say About JFLM", "reviews.subtitle": "Real results, from real properties across the GTA.",
+                "reviews.q1": "\"I called at 11 PM because the main breaker wouldn't reset. They answered right away and fixed it that night. True professionals.\"",
+                "reviews.a1": "— Residential Client, Mississauga",
+                "reviews.q2": "\"I needed a panel upgrade to install my EV charger. They explained everything, did it cleanly, and it passed inspection with no issues.\"",
+                "reviews.a2": "— Residential Client, Brampton",
+                "reviews.q3": "\"They've handled the electrical maintenance for our operation for months. We've never had a shutdown because of it. Highly recommend.\"",
+                "reviews.a3": "— Commercial Client, Vaughan",
+                "reviews.galleryTitle": "Recent Work", "reviews.photoPh": "Real project photo",
+                "process.title": "Simple, Clear, and Hassle-Free", "process.subtitle": "From first contact to the final certificate, you always know what comes next.",
+                "process.s1t": "Contact & Assessment", "process.s1d": "You call or message on WhatsApp. We understand what you need and, when necessary, assess on site.",
+                "process.s2t": "Transparent Quote", "process.s2d": "You get a clear quote, with scope and timeline. No fine print.",
+                "process.s3t": "Permit & ESA", "process.s3d": "When required, we handle the ESA notification before starting. Fully within the law.",
+                "process.s4t": "Clean Execution", "process.s4d": "Work done to code, with care, organization, and minimal disruption.",
+                "process.s5t": "Inspection & Assurance", "process.s5d": "Inspection where applicable and the peace of mind that it's safe and done right.",
+                "process.cta": "Start My Project",
+                "emergency.tag": "Electrical Emergency?", "emergency.title": "Blackout at 2 AM? We Answer — For Real.",
+                "emergency.text": "Short circuit, a panel that won't come back, a burning smell, power down mid-operation. Electrical emergencies don't wait for business hours — and neither do we. Call now and speak to a professional, any time, any day.",
+                "emergency.ctaPrimary": "Call Now", "emergency.ctaSecondary": "Message on WhatsApp", "emergency.micro": "24-hour service · 7 days a week · Across the GTA",
+                "about.title": "Who's Behind JFLM",
+                "about.p1": "JFLM Business Solutions was born from a 25-year journey in the electrical trade. Our founder is a Master Electrician — the highest certification in the profession in Ontario — who built a career on large-scale projects and critical infrastructure before founding JFLM.",
+                "about.p2": "That experience includes public transit, telecommunications, and large-scale technology projects — environments where there's no room for error. It's exactly that standard of rigour, safety, and precision that we apply to every JFLM job, from a pot light in a home to the electrical system of an industrial facility.",
+                "about.p3": "The difference is simple: you're not hiring \"an electrician.\" You're hiring the level of electrical engineering behind major projects — now available to your home, your business, or your industry, here in the Greater Toronto Area.",
+                "about.creds": "Master Electrician (ME #6011198) · ECRA/ESA Licensed #7016448 · 25 years · 1,500+ jobs · Residential · Commercial · Industrial",
+                "faq.title": "Frequently Asked Questions",
+                "faq.q1": "Are you licensed and insured?", "faq.a1": "Yes. JFLM is led by a Master Electrician (ME #6011198) and is an ECRA/ESA licensed contractor (#7016448), fully insured. That means work done within the law and your insurance protected.",
+                "faq.q2": "Do you really work 24/7?", "faq.a2": "Yes, for real. Electrical emergencies are handled any time, every day, across the GTA. When you call, you speak to a professional — not a voicemail.",
+                "faq.q3": "Which areas do you serve?", "faq.a3": "The entire Greater Toronto Area. If there's any travel cost for your location, you'll be told before we begin — no surprises.",
+                "faq.q4": "Do you handle the ESA permit and inspection?", "faq.a4": "Yes. When the job requires it, we file the ESA notification and follow through the inspection. You get work done to code and the correct documentation.",
+                "faq.q5": "I received an ESA defect notice. Can you fix it?", "faq.a5": "Yes — it's one of our specialties. We correct the deficiencies within the deadline and take it to re-inspection until you have the Certificate of Acceptance. The sooner you call, the better.",
+                "faq.q6": "How long will my property be without power?", "faq.a6": "It depends on the job, but we plan for minimal disruption and tell you what to expect before we start.",
+                "faq.q7": "How much does it cost? Do you give quotes?", "faq.a7": "Yes, free and transparent quotes, with no hidden fees. The price varies by service — talk to us and we'll explain everything clearly.",
+                "faq.q8": "Do you do residential, commercial, and industrial?", "faq.a8": "All three. From a repair in a home to the automation of an industrial facility, with the same Master Electrician leading the way.",
+                "contact.title": "Let's Sort Out Your Electrical — The Right Way", "contact.subtitle": "Request a free quote or call now. We respond fast.",
+                "contact.hours": "Mon–Fri 8am–6pm · Sat 9am–2pm · Emergency 24/7", "contact.area": "Serving the entire Greater Toronto Area",
+                "form.name": "Your name", "form.phone": "Your phone / WhatsApp", "form.optDefault": "Type of service…",
+                "form.optRes": "Residential", "form.optCom": "Commercial", "form.optInd": "Industrial", "form.optEmerg": "Emergency", "form.optEsa": "ESA Correction", "form.optOther": "Other",
+                "form.msg": "Briefly tell us what you need — optional", "form.submit": "Request My Free Quote", "form.trust": "No obligation. Fast response. Service by a licensed professional.",
+                "footer.tagline": "Licensed Master Electrician. Residential, commercial, and industrial across the GTA.",
+                "footer.linksTitle": "Quick Links", "footer.contactTitle": "Contact", "footer.credsTitle": "Credentials",
+                "footer.area": "Greater Toronto Area, ON", "footer.hours": "Mon–Fri 8am–6pm · Sat 9am–2pm · Emergency 24/7",
+                "footer.insured": "Fully insured", "footer.copyright": "© 2026 JFLM Business Solutions. All rights reserved.", "footer.serving": "Serving the Greater Toronto Area."
+            },
+            pt: {
+                "nav.services": "Serviços", "nav.why": "Por que a JFLM", "nav.esa": "Correções ESA",
+                "nav.emergency": "Emergência 24/7", "nav.reviews": "Avaliações", "nav.contact": "Contato",
+                "cta.quote": "Solicitar Orçamento",
+                "hero.badge": "Master Electrician · Licenciado e Segurado · GTA",
+                "hero.h1a": "25 Anos de Engenharia Elétrica de Alto Nível — Agora à Disposição da Sua ",
+                "hero.h1b": "Casa, Empresa ou Indústria", "hero.h1c": ".",
+                "hero.sub": "A JFLM é liderada por um Master Electrician com 25 anos de experiência em projetos de grande porte e infraestrutura crítica. Levamos esse mesmo padrão a cada serviço residencial, comercial e industrial na Greater Toronto Area — feito dentro das normas da ESA, com inspeção e total segurança. Disponível 24/7 quando você mais precisa.",
+                "hero.ctaPrimary": "Solicitar Orçamento Grátis", "hero.ctaSecondary": "Emergência 24/7 — (647) 981-3334",
+                "hero.trustline": "Master Electrician (ME #6011198) · Licenciado ECRA/ESA #7016448 · Totalmente Segurado · +1.500 serviços realizados",
+                "trust.licensed": "Licenciado ECRA/ESA", "trust.pillars": "Residencial · Comercial · Industrial",
+                "trust.emergency": "Emergência 24/7", "trust.emergencySub": "A gente atende de verdade",
+                "trust.jobs": "+1.500 serviços", "trust.jobsSub": "25 anos · em toda a GTA",
+                "projects.text": "Um padrão construído em projetos de grande porte — transporte público, telecomunicações e tecnologia — agora à disposição da sua propriedade.",
+                "problem.title": "O Problema Elétrico Que Você Não Vê — Até Ser Tarde Demais",
+                "problem.p1": "A maioria das falhas elétricas não avisa. Uma conexão malfeita, um painel sobrecarregado ou uma instalação fora da norma podem passar meses despercebidos — até virarem incêndio, prejuízo ou uma reprovação na inspeção da ESA.",
+                "problem.p2a": "E o pior nem sempre é o problema em si. É descobrir, tarde demais, que quem fez o serviço não era licenciado — e que isso pode ",
+                "problem.p2b": "invalidar o seu seguro", "problem.p2c": " e te deixar com a conta inteira.",
+                "problem.s1": "Disjuntores que desarmam com frequência", "problem.s2": "Luzes que piscam ou oscilam sem motivo",
+                "problem.s3": "Tomadas quentes, manchadas ou com cheiro de queimado", "problem.s4": "Fiação antiga (knob-and-tube ou alumínio)",
+                "problem.s5": "Um aviso de deficiência (defect notice) da ESA em mãos", "problem.s6": "Painel que não aguenta novos equipamentos ou EV charger",
+                "problem.bridge": "Cada um desses sinais tem uma causa — e uma solução feita do jeito certo. É exatamente aí que a JFLM entra.",
+                "problem.cta": "Agendar uma Avaliação",
+                "solution.title": "Um Master Electrician Cuidando de Cada Detalhe — Do Projeto à Inspeção",
+                "solution.subtitle": "Do residencial ao industrial, com o mesmo padrão de quem já trabalhou em projetos de grande porte.",
+                "solution.p1": "A JFLM é liderada por um Master Electrician com 25 anos de experiência — o nível mais alto de certificação elétrica em Ontario. Esse mesmo rigor que se aplica a projetos de grande porte e infraestrutura crítica é o que entra na sua casa, no seu comércio ou na sua indústria.",
+                "solution.p2": "Não improvisamos e não cortamos caminho. Cada serviço é feito dentro do Ontario Electrical Safety Code, com a notificação à ESA quando exigida e a inspeção que protege o seu imóvel e o seu seguro.",
+                "solution.c1t": "Feito dentro da norma", "solution.c1d": "Todo trabalho segue o Ontario Electrical Safety Code e passa pela inspeção da ESA quando aplicável.",
+                "solution.c2t": "Licenciado e segurado", "solution.c2d": "Master Electrician (ME #6011198) e contratante licenciado ECRA/ESA (#7016448). Seu seguro fica protegido.",
+                "solution.c3t": "Sem surpresa, sem bagunça", "solution.c3d": "Orçamento claro, prazo cumprido, acabamento limpo e explicação do que foi feito.",
+                "solution.closing": "O resultado é simples: você liga, a gente resolve, e fica feito do jeito certo — para durar.",
+                "cta.quote2": "Solicitar Orçamento Grátis", "cta.quote3": "Solicitar Orçamento Grátis",
+                "services.title": "Tudo o Que o Seu Imóvel Precisa — De Um Pot Light a Um Sistema Industrial",
+                "services.subtitle": "Residencial, comercial e industrial. Um só Master Electrician, do começo ao fim.",
+                "services.tabRes": "Residencial", "services.tabCom": "Comercial", "services.tabInd": "Industrial",
+                "services.resIntro": "Mais segurança, mais valor e mais conforto para a sua casa — feito dentro da norma.",
+                "services.comIntro": "Sua operação não pode parar. Soluções elétricas robustas, ágeis e dentro da norma para o seu negócio.",
+                "services.indIntro": "O padrão de quem já trabalhou em projetos de grande porte e infraestrutura crítica.",
+                "services.cta": "Não Achou o Seu Serviço? Fale com a Gente",
+                "svc.panel.t": "Upgrade de Painel Elétrico", "svc.panel.d": "Seu painel antigo limita a casa e é risco. Atualizamos para 200A com segurança e inspeção.",
+                "svc.ev.t": "Carregador de Carro Elétrico (EV)", "svc.ev.d": "Instalação certificada, com a verificação se o seu painel aguenta a carga.",
+                "svc.rewire.t": "Refação de Fiação e Reparos", "svc.rewire.d": "Fiação antiga é risco de incêndio e de seguro. Trocamos com segurança total.",
+                "svc.light.t": "Iluminação, Pot Lights e Automação", "svc.light.d": "Acabamento impecável e a iluminação certa para valorizar o seu imóvel.",
+                "svc.gen.t": "Geradores (Backup de Energia)", "svc.gen.d": "Sua casa nunca para. Gerador com transfer switch automático, instalado na norma.",
+                "svc.safety.t": "Segurança e Conformidade", "svc.safety.d": "GFCI/AFCI, detectores de fumaça e CO, proteção contra surtos. O essencial invisível.",
+                "svc.reno.t": "Reformas e Ampliações", "svc.reno.d": "Basement, hot tub, piscina, iluminação externa — fiação pronta para a sua reforma.",
+                "svc.compower.t": "Energia e Iluminação Comercial", "svc.compower.d": "Distribuição de energia, LED retrofit e iluminação de emergência para o seu ponto.",
+                "svc.maint.t": "Manutenção Preventiva", "svc.maint.d": "Inspeção termográfica e testes que evitam a pane antes que ela pare o seu negócio.",
+                "svc.emerg.t": "Atendimento de Emergência 24/7", "svc.emerg.d": "Apagão, curto ou pane fora de hora? A gente atende — de verdade, a qualquer hora.",
+                "svc.data.t": "Rede e Câmeras de Segurança", "svc.data.d": "Cabeamento estruturado e CCTV para proteger e conectar a sua operação.",
+                "svc.comev.t": "Carregadores EV para Empresas", "svc.comev.d": "Estações de recarga para frota, clientes ou colaboradores, instaladas na norma.",
+                "svc.dist.t": "Distribuição de Energia (1 e 3 fases)", "svc.dist.d": "Projeto e instalação de sistemas de potência para indústria e grande porte.",
+                "svc.plc.t": "Automação Industrial (PLC)", "svc.plc.d": "Programação de CLP e fiação de máquinas — engenharia que poucos eletricistas fazem.",
+                "svc.switch.t": "Switchboards e Transformadores", "svc.switch.d": "Serviço, teste e manutenção de quadros e transformadores.",
+                "svc.newconst.t": "New Construction", "svc.newconst.d": "Infraestrutura elétrica completa para obras novas, do projeto à energização.",
+                "svc.solar.t": "Energia Solar (Solar PV)", "svc.solar.d": "Sistemas fotovoltaicos para reduzir custo de energia a longo prazo.",
+                "esa.tag": "Recebeu um Aviso da ESA?", "esa.title": "Defect Notice da ESA? A Gente Corrige Antes da Sua Energia Ser Cortada.",
+                "esa.p1": "Quando uma inspeção da ESA reprova uma instalação, você recebe um aviso de deficiência (defect notice) com uma lista de correções e um prazo — geralmente 30 dias. Se não for resolvido a tempo, a ESA pode desligar a energia do seu imóvel.",
+                "esa.p2": "A JFLM resolve isso de ponta a ponta: identificamos cada item do aviso, fazemos as correções dentro do Ontario Electrical Safety Code, e levamos à re-inspeção até você ter o seu Certificate of Acceptance em mãos.",
+                "esa.step1": "Você nos envia o defect notice", "esa.step2": "Avaliamos e damos um orçamento claro", "esa.step3": "Corrigimos dentro da norma, com permit",
+                "esa.step4": "Agendamos a re-inspeção da ESA", "esa.step5": "Você recebe o Certificate of Acceptance",
+                "esa.reinforce": "Comprou um imóvel com pendência elétrica? Obra anterior reprovada? A gente assume e regulariza.",
+                "esa.ctaPrimary": "Enviar Meu Defect Notice", "esa.ctaSecondary": "Ligar Agora — (647) 981-3334",
+                "why.title": "Por Que Confiar a Sua Elétrica à JFLM", "why.subtitle": "As perguntas que você faria antes de contratar — respondidas com clareza.",
+                "why.c1t": "Orçamento Claro, Sem Surpresa", "why.c1d": "Você recebe um orçamento transparente antes de qualquer trabalho. Sem taxa oculta, sem conta inflada no final. O preço de um Master Electrician é o preço de fazer certo uma vez só.",
+                "why.c2t": "24/7 de Verdade", "why.c2d": "Emergência não tem hora. Quando você liga, a gente atende — madrugada, fim de semana, feriado. Não é promessa de marketing, é como trabalhamos.",
+                "why.c3t": "Atendemos Toda a GTA", "why.c3d": "Da sua casa ao seu galpão, cobrimos a Greater Toronto Area inteira. Você sabe desde o início se há qualquer custo de deslocamento — sem sustos.",
+                "why.c4t": "Permit e Inspeção por Nossa Conta", "why.c4d": "Cuidamos da notificação à ESA e da inspeção quando exigidas. Você fica com o trabalho feito na norma e a documentação que protege o seu imóvel e o seu seguro.",
+                "why.c5t": "Planejamos para o Mínimo de Interrupção", "why.c5d": "Avaliamos antes e te dizemos exatamente o que esperar. Trabalhamos para devolver a sua energia o quanto antes — com tudo testado e seguro.",
+                "why.credT": "Credenciais Que Falam",
+                "reviews.title": "O Que Dizem Quem Já Contratou a JFLM", "reviews.subtitle": "Resultados reais, em imóveis reais por toda a GTA.",
+                "reviews.q1": "\"Liguei às 23h porque o disjuntor principal não voltava. Atenderam na hora e resolveram naquela noite. Profissionais de verdade.\"",
+                "reviews.a1": "— Cliente Residencial, Mississauga",
+                "reviews.q2": "\"Precisava de um upgrade de painel para instalar o carregador do meu carro. Explicaram tudo, fizeram limpo e passou na inspeção sem problema.\"",
+                "reviews.a2": "— Cliente Residencial, Brampton",
+                "reviews.q3": "\"Cuidam da manutenção elétrica da nossa operação há meses. Nunca tivemos uma parada por causa disso. Recomendo.\"",
+                "reviews.a3": "— Cliente Comercial, Vaughan",
+                "reviews.galleryTitle": "Trabalhos Recentes", "reviews.photoPh": "Foto de projeto real",
+                "process.title": "Simples, Claro e Sem Dor de Cabeça", "process.subtitle": "Do primeiro contato ao certificado final, você sempre sabe o que vem a seguir.",
+                "process.s1t": "Contato e Avaliação", "process.s1d": "Você liga ou manda o WhatsApp. A gente entende o que precisa e, quando necessário, faz a avaliação no local.",
+                "process.s2t": "Orçamento Transparente", "process.s2d": "Você recebe um orçamento claro, com escopo e prazo. Sem letras miúdas.",
+                "process.s3t": "Permit e ESA", "process.s3d": "Quando exigido, cuidamos da notificação à ESA antes de começar. Tudo dentro da lei.",
+                "process.s4t": "Execução Limpa", "process.s4d": "Trabalho feito na norma, com cuidado, organização e o mínimo de interrupção.",
+                "process.s5t": "Inspeção e Garantia", "process.s5d": "Inspeção quando aplicável e a tranquilidade de saber que ficou seguro e certo.",
+                "process.cta": "Começar o Meu Projeto",
+                "emergency.tag": "Emergência Elétrica?", "emergency.title": "Apagão às 2h da Manhã? A Gente Atende — De Verdade.",
+                "emergency.text": "Curto-circuito, painel que não volta, cheiro de queimado, energia caída no meio da operação. Emergência elétrica não espera o horário comercial — e a gente também não. Ligue agora e fale com um profissional, a qualquer hora, todo dia.",
+                "emergency.ctaPrimary": "Ligar Agora", "emergency.ctaSecondary": "Chamar no WhatsApp", "emergency.micro": "Atendimento 24 horas · 7 dias por semana · Toda a GTA",
+                "about.title": "Quem Está Por Trás da JFLM",
+                "about.p1": "A JFLM Business Solutions nasceu de uma trajetória de 25 anos na elétrica. Nosso founder é um Master Electrician — a mais alta certificação da profissão em Ontario — que construiu a carreira em projetos de grande porte e infraestrutura crítica antes de fundar a JFLM.",
+                "about.p2": "Essa experiência inclui projetos de transporte público, telecomunicações e tecnologia de grande porte — ambientes onde não existe margem para erro. É exatamente esse padrão de rigor, segurança e precisão que aplicamos em cada serviço da JFLM, do pot light de uma casa ao sistema elétrico de uma indústria.",
+                "about.p3": "A diferença é simples: você não está contratando \"um eletricista\". Está contratando o nível de engenharia elétrica de grandes projetos — agora à disposição da sua casa, da sua empresa ou da sua indústria, aqui na Greater Toronto Area.",
+                "about.creds": "Master Electrician (ME #6011198) · Licenciado ECRA/ESA #7016448 · 25 anos · +1.500 serviços · Residencial · Comercial · Industrial",
+                "faq.title": "Perguntas Frequentes",
+                "faq.q1": "Vocês são licenciados e segurados?", "faq.a1": "Sim. A JFLM é liderada por um Master Electrician (ME #6011198) e é contratante licenciado pela ECRA/ESA (#7016448), totalmente segurado. Isso significa trabalho dentro da lei e o seu seguro protegido.",
+                "faq.q2": "Atendem mesmo 24/7?", "faq.a2": "Sim, de verdade. Emergências elétricas são atendidas a qualquer hora, todos os dias, em toda a GTA. Quando você liga, fala com um profissional — não com uma caixa postal.",
+                "faq.q3": "Quais regiões vocês atendem?", "faq.a3": "Toda a Greater Toronto Area. Se houver qualquer custo de deslocamento para a sua localização, você é informado antes — sem surpresa.",
+                "faq.q4": "Vocês cuidam do permit e da inspeção da ESA?", "faq.a4": "Sim. Quando o serviço exige, fazemos a notificação à ESA e acompanhamos a inspeção. Você recebe o trabalho na norma e a documentação correta.",
+                "faq.q5": "Recebi um defect notice da ESA. Vocês resolvem?", "faq.a5": "Sim — é uma das nossas especialidades. Corrigimos as deficiências dentro do prazo e levamos à re-inspeção até você ter o Certificate of Acceptance. Quanto antes você nos chamar, melhor.",
+                "faq.q6": "Quanto tempo meu imóvel fica sem energia?", "faq.a6": "Depende do serviço, mas planejamos para o mínimo de interrupção e te dizemos o que esperar antes de começar.",
+                "faq.q7": "Quanto custa? Vocês dão orçamento?", "faq.a7": "Sim, orçamento grátis e transparente, sem taxa oculta. O preço varia conforme o serviço — fale com a gente e explicamos tudo com clareza.",
+                "faq.q8": "Fazem serviço residencial, comercial e industrial?", "faq.a8": "Os três. Do reparo numa casa à automação de uma indústria, com o mesmo Master Electrician à frente.",
+                "contact.title": "Vamos Resolver a Sua Elétrica — Do Jeito Certo", "contact.subtitle": "Solicite um orçamento grátis ou ligue agora. A gente responde rápido.",
+                "contact.hours": "Seg–Sex 8h–18h · Sáb 9h–14h · Emergência 24/7", "contact.area": "Atendemos toda a Greater Toronto Area",
+                "form.name": "Seu nome", "form.phone": "Seu telefone / WhatsApp", "form.optDefault": "Tipo de serviço…",
+                "form.optRes": "Residencial", "form.optCom": "Comercial", "form.optInd": "Industrial", "form.optEmerg": "Emergência", "form.optEsa": "Correção ESA", "form.optOther": "Outro",
+                "form.msg": "Conte rapidamente o que você precisa — opcional", "form.submit": "Solicitar Meu Orçamento Grátis", "form.trust": "Sem compromisso. Resposta rápida. Atendimento por um profissional licenciado.",
+                "footer.tagline": "Master Electrician licenciado. Residencial, comercial e industrial na GTA.",
+                "footer.linksTitle": "Links Rápidos", "footer.contactTitle": "Contato", "footer.credsTitle": "Credenciais",
+                "footer.area": "Greater Toronto Area, ON", "footer.hours": "Seg–Sex 8h–18h · Sáb 9h–14h · Emergência 24/7",
+                "footer.insured": "Totalmente segurado", "footer.copyright": "© 2026 JFLM Business Solutions. Todos os direitos reservados.", "footer.serving": "Atendendo a Greater Toronto Area."
             }
+        };
 
-            if (window.innerWidth < 768 && testCarousel && nextBtn && prevBtn) {
-                testInterval = setInterval(() => scrollTestimonials('next'), 7000);
-
-                nextBtn.addEventListener('click', () => {
-                    clearInterval(testInterval);
-                    scrollTestimonials('next');
-                    testInterval = setInterval(() => scrollTestimonials('next'), 7000);
-                });
-
-                prevBtn.addEventListener('click', () => {
-                    clearInterval(testInterval);
-                    scrollTestimonials('prev');
-                    testInterval = setInterval(() => scrollTestimonials('next'), 7000);
-                });
-
-                testCarousel.addEventListener('touchstart', () => clearInterval(testInterval));
-            }
-
-            // 4.5 Carrossel de Resultados Mobile
-            const resCarousel = document.getElementById('results-carousel');
-            const nextResBtn = document.getElementById('next-result');
-            const prevResBtn = document.getElementById('prev-result');
-
-            function scrollResults(direction) {
-                if (!resCarousel) return;
-                const cardWidth = resCarousel.firstElementChild.offsetWidth + 24;
-                if (direction === 'next') {
-                    if (resCarousel.scrollLeft + resCarousel.clientWidth >= resCarousel.scrollWidth - 10) {
-                        resCarousel.scrollTo({ left: 0, behavior: 'smooth' });
-                    } else {
-                        resCarousel.scrollBy({ left: cardWidth, behavior: 'smooth' });
-                    }
-                } else {
-                    if (resCarousel.scrollLeft <= 0) {
-                        resCarousel.scrollTo({ left: resCarousel.scrollWidth, behavior: 'smooth' });
-                    } else {
-                        resCarousel.scrollBy({ left: -cardWidth, behavior: 'smooth' });
-                    }
-                }
-            }
-
-            if (resCarousel && nextResBtn && prevResBtn) {
-                nextResBtn.addEventListener('click', () => scrollResults('next'));
-                prevResBtn.addEventListener('click', () => scrollResults('prev'));
-            }
-
-            // 5. FAQ Accordion
-            document.querySelectorAll('.faq-toggle').forEach(toggle => {
-                toggle.addEventListener('click', () => {
-                    const content = toggle.nextElementSibling;
-                    const icon = toggle.querySelector('i');
-                    if (content.style.maxHeight) {
-                        content.style.maxHeight = null;
-                        content.classList.remove('open');
-                        icon.style.transform = 'rotate(0deg)';
-                    } else {
-                        content.style.maxHeight = content.scrollHeight + "px";
-                        content.classList.add('open');
-                        icon.style.transform = 'rotate(180deg)';
-                    }
-                });
+        function setLang(lang) {
+            const dict = I18N[lang] || I18N.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
             });
-
-            // 6. Navbar Shadow
-            window.addEventListener('scroll', () => {
-                const navbar = document.getElementById('navbar');
-                if (window.scrollY > 50) {
-                    navbar.classList.add('shadow-md');
-                } else {
-                    navbar.classList.remove('shadow-md');
-                }
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
             });
-
-            // 7. Efeito de Digitação Infinita para Títulos
-            const typingHeadings = document.querySelectorAll('.typing-title');
-            typingHeadings.forEach(heading => {
-                // Normaliza o HTML removendo espaços extras e quebras de linha entre tags
-                const cleanHTML = (html) => html.replace(/\s+/g, ' ').replace(/>\s+</g, '><').trim();
-
-                const originalText = cleanHTML(heading.innerHTML);
-                const alternateText = heading.getAttribute('data-alternate');
-                const phrases = alternateText ?
-                    [originalText, cleanHTML(alternateText)] :
-                    [originalText];
-
-                heading.innerHTML = '';
-                heading.classList.add('typing-effect');
-
-                const typeObserver = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            if (!heading.hasAttribute('data-typing')) {
-                                startTypingHTML(heading, phrases);
-                                heading.setAttribute('data-typing', 'true');
-                            }
-                            typeObserver.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.5 });
-
-                typeObserver.observe(heading);
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                const active = b.getAttribute('data-lang') === lang;
+                b.classList.toggle('bg-primary', active);
+                b.classList.toggle('text-white', active);
+                b.classList.toggle('text-white/70', !active);
             });
+            try { localStorage.setItem('jflm_lang', lang); } catch (e) {}
+        }
 
-            function startTypingHTML(element, phrases) {
-                let currentPhraseIndex = 0;
+        document.querySelectorAll('.lang-btn').forEach(b =>
+            b.addEventListener('click', () => setLang(b.getAttribute('data-lang'))));
 
-                function typeNext() {
-                    const htmlString = phrases[currentPhraseIndex];
-                    let i = 0;
-                    let currentHTML = '';
-                    element.innerHTML = '';
-
-                    function type() {
-                        if (i < htmlString.length) {
-                            // Detecta e insere tags HTML instantaneamente
-                            if (htmlString.charAt(i) === '<') {
-                                const tagEnd = htmlString.indexOf('>', i);
-                                if (tagEnd !== -1) {
-                                    currentHTML += htmlString.substring(i, tagEnd + 1);
-                                    i = tagEnd + 1;
-                                    element.innerHTML = currentHTML;
-                                    type();
-                                    return;
-                                }
-                            }
-
-                            currentHTML += htmlString.charAt(i);
-                            element.innerHTML = currentHTML;
-                            i++;
-                            setTimeout(type, 35); // Velocidade de 35ms por caractere
-                        } else {
-                            if (phrases.length > 1) {
-                                setTimeout(() => {
-                                    currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
-                                    typeNext();
-                                }, 3000);
-                            } else {
-                                // Remove o cursor do final da frase para títulos estáticos
-                                element.classList.remove('typing-effect');
-                            }
-                        }
-                    }
-                    type();
-                }
-                typeNext();
-            }
-        });
+        // init: saved pref > browser lang > EN
+        (function () {
+            let saved;
+            try { saved = localStorage.getItem('jflm_lang'); } catch (e) {}
+            const browserPt = (navigator.language || '').toLowerCase().startsWith('pt');
+            setLang(saved || (browserPt ? 'pt' : 'en'));
+        })();
     </script>
+
+    <!-- Services pillar tabs -->
+    <script>
+        const tabs = document.querySelectorAll('.pillar-tab');
+        const panels = document.querySelectorAll('.pillar-panel');
+        tabs.forEach(tab => tab.addEventListener('click', () => {
+            const p = tab.getAttribute('data-pillar');
+            tabs.forEach(t => {
+                const active = t === tab;
+                t.classList.toggle('bg-primary', active);
+                t.classList.toggle('text-white', active);
+                t.classList.toggle('bg-white', !active);
+                t.classList.toggle('text-dark', !active);
+                t.classList.toggle('border', !active);
+                t.classList.toggle('border-black/10', !active);
+            });
+            panels.forEach(panel => panel.classList.toggle('hidden', panel.getAttribute('data-panel') !== p));
+        }));
+    </script>
+
 </body>
 
 </html>
