@@ -64,6 +64,7 @@
                     boxShadow: {
                         'card': '0 4px 16px -4px rgba(0,0,0,0.10)',
                         'red': '0 8px 30px -8px rgba(214,8,8,0.45)',
+                        'card-red': '0 4px 16px -4px rgba(214,8,8,0.25)',
                     },
                 },
             },
@@ -94,6 +95,24 @@
 
         [data-i18n-hidden] {
             display: none;
+        }
+
+        @keyframes lightning-sweep {
+
+            0%,
+            100% {
+                background-position: -200% 0;
+            }
+
+            50% {
+                background-position: 200% 0;
+            }
+        }
+
+        .lightning-divider {
+            background: linear-gradient(90deg, #1a1a1a, rgba(214, 8, 8, 0.3), rgba(255, 255, 255, 0.2), rgba(214, 8, 8, 0.3), #1a1a1a);
+            background-size: 200% 100%;
+            animation: lightning-sweep 7s ease-in-out infinite;
         }
 
         /* ── Scroll-reveal ── */
@@ -136,6 +155,15 @@
         .card-lift:hover {
             transform: translateY(-5px);
             box-shadow: 0 18px 42px -8px rgba(0, 0, 0, 0.14);
+        }
+
+        .card-lift-red-shadow {
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .card-lift-red-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 42px -8px rgba(214, 8, 8, 0.35);
         }
 
         /* ── Button press ── */
@@ -217,16 +245,10 @@
             display: inline-block;
         }
 
-        /* ── Process connector line (desktop) ── */
+        /* ── Process connector line (desktop) – DISABLED ── */
         @media (min-width: 768px) {
             .process-step:not(:last-child)::after {
-                content: '';
-                position: absolute;
-                top: 22px;
-                right: -20px;
-                width: 40px;
-                height: 2px;
-                background: linear-gradient(90deg, #D60808, rgba(214, 8, 8, 0.15));
+                display: none;
             }
         }
 
@@ -441,8 +463,9 @@
 
                 <!-- Left: copy + cards -->
                 <div>
-                    <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-5 reveal" data-i18n="problem.title">
-                        The Electrical Problem You Don't See (Until It's Too Late)</h2>
+                    <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-5 reveal"><span
+                            data-i18n="problem.title">The Electrical Problem You Don't See </span><span class="hl"
+                            data-i18n="problem.titleRed">(Until It's Too Late)</span></h2>
                     <p class="text-white/75 mb-4 reveal reveal-delay-1" data-i18n="problem.p1">
                         Most electrical failures don't warn you. A loose connection, an overloaded panel, or an
                         out-of-code installation can go unnoticed for months, until they turn into a fire, a loss, or a
@@ -535,7 +558,7 @@
     <!-- ============================================================= -->
     <!-- 5. THE SOLUTION -->
     <!-- ============================================================= -->
-    <section class="bg-white section-anchor">
+    <section class="bg-bgAlt section-anchor">
         <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
             <div class="max-w-3xl mb-10 mx-auto text-center">
                 <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="solution.title">
@@ -554,7 +577,8 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="card-lift reveal reveal-delay-1 border border-black/10 rounded-xl p-6 shadow-card flex flex-col">
+                <div
+                    class="card-lift-red-shadow reveal reveal-delay-1 bg-white border border-black/10 rounded-xl p-6 shadow-card flex flex-col">
                     <div class="w-11 h-11 rounded-lg bg-success/10 flex items-center justify-center mb-4">
                         <i class="fa-solid fa-clipboard-check text-success text-lg"></i>
                     </div>
@@ -562,19 +586,23 @@
                     <p class="text-sm text-textSoft" data-i18n="solution.c1d">Every job follows the Ontario Electrical
                         Safety Code and passes ESA inspection where applicable.</p>
                 </div>
-                <div class="card-lift reveal reveal-delay-2 border border-black/10 rounded-xl p-6 shadow-card flex flex-col">
-                    <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-shield-halved text-primary text-lg"></i>
+                <div
+                    class="card-lift-red-shadow reveal reveal-delay-2 bg-white border border-black/10 rounded-xl p-6 shadow-card flex flex-col">
+                    <div class="w-11 h-11 rounded-lg bg-success/10 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-shield-halved text-success text-lg"></i>
                     </div>
-                    <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c2t">Licensed & Insured</h3>
+                    <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c2t">Licensed &
+                        Insured</h3>
                     <p class="text-sm text-textSoft" data-i18n="solution.c2d">Master Electrician (ME #6011198) and
                         ECRA/ESA licensed contractor (#7016448). Your insurance stays protected.</p>
                 </div>
-                <div class="card-lift reveal reveal-delay-3 border border-black/10 rounded-xl p-6 shadow-card flex flex-col">
-                    <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-handshake-angle text-primary text-lg"></i>
+                <div
+                    class="card-lift-red-shadow reveal reveal-delay-3 bg-white border border-black/10 rounded-xl p-6 shadow-card flex flex-col">
+                    <div class="w-11 h-11 rounded-lg bg-success/10 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-handshake-angle text-success text-lg"></i>
                     </div>
-                    <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c3t">No Surprises, No Mess</h3>
+                    <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c3t">No Surprises, No
+                        Mess</h3>
                     <p class="text-sm text-textSoft" data-i18n="solution.c3d">Clear quote, deadlines met, clean finish,
                         and an explanation of what was done.</p>
                 </div>
@@ -591,6 +619,13 @@
             </div>
         </div>
     </section>
+
+    <!-- Divisor visual entre Solution e Services -->
+    <div class="bg-dark/95 py-2 lightning-divider">
+        <div class="flex items-center justify-center">
+            <i class="fa-solid fa-bolt text-red-600 text-2xl"></i>
+        </div>
+    </div>
 
     <!-- ============================================================= -->
     <!-- 6. SERVICES (3 pillars) -->
@@ -621,44 +656,44 @@
                 <p class="text-textSoft mb-5 font-medium" data-i18n="services.resIntro">More safety, more value, and
                     more comfort for your home, done to code.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-gauge-high text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.panel.t">Electrical Panel Upgrades</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.panel.d">Your old panel limits your home and is
                             a hazard. We upgrade to 200A safely and with inspection.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-charging-station text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.ev.t">EV Charger Installation</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.ev.d">Certified installation, including checking
                             whether your panel can handle the load.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-house-signal text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.rewire.t">Rewiring & Repairs</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.rewire.d">Old wiring is a fire and insurance
                             risk. We replace it with complete safety.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-lightbulb text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.light.t">Lighting, Pot Lights &
                             Automation</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.light.d">Flawless finish and the right lighting
                             to add value to your property.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-plug-circle-bolt text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.gen.t">Generators (Backup Power)</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.gen.d">Your home never stops. Generator with
                             automatic transfer switch, installed to code.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-fire-extinguisher text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.safety.t">Safety & Compliance</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.safety.d">GFCI/AFCI, smoke and CO detectors,
                             surge protection. The invisible essentials.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-trowel-bricks text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.reno.t">Renovations & Additions</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.reno.d">Basement, hot tub, pool, outdoor
@@ -672,32 +707,32 @@
                 <p class="text-textSoft mb-5 font-medium" data-i18n="services.comIntro">Your operation can't stop.
                     Robust, fast, code-compliant electrical solutions for your business.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-store text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.compower.t">Commercial Power & Lighting
                         </h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.compower.d">Power distribution, LED retrofit,
                             and emergency lighting for your location.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-temperature-half text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.maint.t">Preventative Maintenance</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.maint.d">Thermographic inspection and testing
                             that prevent the breakdown before it stops your business.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-clock-rotate-left text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.emerg.t">24/7 Emergency Service</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.emerg.d">Power outage, short, or after-hours
                             failure? We answer for real, any time.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-video text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.data.t">Network & Security Cameras</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.data.d">Structured cabling and CCTV to protect
                             and connect your operation.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-charging-station text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.comev.t">EV Chargers for Business</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.comev.d">Charging stations for fleets,
@@ -711,33 +746,33 @@
                 <p class="text-textSoft mb-5 font-medium" data-i18n="services.indIntro">The standard of someone who has
                     worked on large-scale projects and critical infrastructure.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-industry text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.dist.t">Power Distribution (1 & 3-Phase)
                         </h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.dist.d">Design and installation of power systems
                             for industry and large-scale projects.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-microchip text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.plc.t">Industrial Automation (PLC)</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.plc.d">PLC programming and machine wiring:
                             engineering few electricians do.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-bolt-lightning text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.switch.t">Switchboards & Transformers
                         </h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.switch.d">Service, testing, and maintenance of
                             switchboards and transformers.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-helmet-safety text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.newconst.t">New Construction</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.newconst.d">Complete electrical infrastructure
                             for new builds, from design to energization.</p>
                     </div>
-                    <div class="card-lift bg-white rounded-xl p-5 shadow-card"><i
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-solar-panel text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.solar.t">Solar Energy (Solar PV)</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.solar.d">Photovoltaic systems to reduce energy
@@ -748,7 +783,7 @@
 
             <div class="mt-8 flex justify-center">
                 <a href="#contact"
-                    class="inline-block border border-primary text-primary hover:bg-primary hover:text-white font-bold px-6 py-3 rounded-md transition"
+                    class="inline-block border border-primary text-primary hover:bg-primary hover:text-white font-bold px-6 py-3 rounded-md transition text-center"
                     data-i18n="services.cta">Don't See Your Service? Talk to Us</a>
             </div>
         </div>
@@ -759,52 +794,71 @@
     <!-- ============================================================= -->
     <section id="esa" class="bg-red-gradient text-white section-anchor">
         <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
-            <p
-                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1.5 rounded-full mb-5">
-                <i class="fa-solid fa-triangle-exclamation"></i><span data-i18n="esa.tag">Got a Notice From the
-                    ESA?</span>
-            </p>
-            <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-5 max-w-3xl" data-i18n="esa.title">
-                ESA Defect Notice? We Fix It Before Your Power Gets Cut.</h2>
-            <div class="max-w-3xl space-y-4 mb-8 text-white/90">
-                <p data-i18n="esa.p1">When an ESA inspection fails an installation, you receive a defect notice with a
-                    list of corrections and a deadline, usually 30 days. If it isn't resolved in time, the ESA can
-                    disconnect the power to your property.</p>
-                <p data-i18n="esa.p2">JFLM handles it end to end: we identify every item on the notice, make the
-                    corrections within the Ontario Electrical Safety Code, and take it to re-inspection until you have
-                    your Certificate of Acceptance in hand.</p>
+            <div class="grid lg:grid-cols-[1fr_1fr] gap-10">
+                <!-- Left: Text content -->
+                <div>
+                    <p
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1.5 rounded-full mb-5">
+                        <i class="fa-solid fa-triangle-exclamation"></i><span data-i18n="esa.tag">Got a Notice From the
+                            ESA?</span>
+                    </p>
+                    <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-5" data-i18n="esa.title">
+                        ESA Defect Notice? We Fix It Before Your Power Gets Cut.</h2>
+                    <div class="space-y-4 text-white/90">
+                        <p data-i18n="esa.p1">When an ESA inspection fails an installation, you receive a defect notice
+                            with a
+                            list of corrections and a deadline, usually 30 days. If it isn't resolved in time, the ESA
+                            can
+                            disconnect the power to your property.</p>
+                        <p data-i18n="esa.p2">JFLM handles it end to end: we identify every item on the notice, make the
+                            corrections within the Ontario Electrical Safety Code, and take it to re-inspection until
+                            you have
+                            your Certificate of Acceptance in hand.</p>
+                    </div>
+                </div>
+
+                <!-- Right: Steps cards (2x2 grid + 1) -->
+                <div class="flex flex-col justify-start pt-8 lg:pt-14">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-1"><span
+                                class="font-heading font-black text-2xl block mb-1">1</span><span
+                                data-i18n="esa.step1">Send us
+                                the defect notice</span></div>
+                        <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-2"><span
+                                class="font-heading font-black text-2xl block mb-1">2</span><span
+                                data-i18n="esa.step2">We
+                                assess and give a clear quote</span></div>
+                        <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-3"><span
+                                class="font-heading font-black text-2xl block mb-1">3</span><span
+                                data-i18n="esa.step3">We
+                                correct to code, with permit</span></div>
+                        <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-4"><span
+                                class="font-heading font-black text-2xl block mb-1">4</span><span
+                                data-i18n="esa.step4">We
+                                schedule the ESA re-inspection</span></div>
+                        <div
+                            class="col-span-2 bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-5 flex flex-col justify-center">
+                            <span class="font-heading font-black text-2xl block mb-1">5</span><span
+                                data-i18n="esa.step5">You
+                                receive the Certificate of Acceptance</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8 max-w-4xl">
-                <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-1"><span
-                        class="font-heading font-black text-2xl block mb-1">1</span><span data-i18n="esa.step1">Send us
-                        the defect notice</span></div>
-                <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-2"><span
-                        class="font-heading font-black text-2xl block mb-1">2</span><span data-i18n="esa.step2">We
-                        assess and give a clear quote</span></div>
-                <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-3"><span
-                        class="font-heading font-black text-2xl block mb-1">3</span><span data-i18n="esa.step3">We
-                        correct to code, with permit</span></div>
-                <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-4"><span
-                        class="font-heading font-black text-2xl block mb-1">4</span><span data-i18n="esa.step4">We
-                        schedule the ESA re-inspection</span></div>
-                <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-5"><span
-                        class="font-heading font-black text-2xl block mb-1">5</span><span data-i18n="esa.step5">You
-                        receive the Certificate of Acceptance</span></div>
-            </div>
-
-            <div class="text-center">
+            <div class="text-center mt-10 pt-5 lg:pt-16">
                 <p class="font-heading font-semibold mb-6" data-i18n="esa.reinforce">
-                    Bought a property with an electrical issue? Previous work failed? We take it on and bring it up to code.
+                    Bought a property with an electrical issue? Previous work failed? We take it on and bring it up to
+                    code.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
                     <a href="https://wa.me/16479813334" target="_blank" rel="noopener"
                         class="bg-dark hover:bg-darkSoft text-white font-bold px-6 py-3.5 rounded-md text-center transition flex items-center justify-center gap-2"><i
                             class="fa-brands fa-whatsapp"></i><span data-i18n="esa.ctaPrimary">Send My Defect
-                        Notice</span></a>
-                <a href="tel:+16479813334"
-                    class="bg-white text-dark hover:bg-white/90 font-bold px-6 py-3.5 rounded-md text-center transition"
-                    data-i18n="esa.ctaSecondary">Call Now · (647) 981-3334</a>
+                            Notice</span></a>
+                    <a href="tel:+16479813334"
+                        class="bg-white text-dark hover:bg-white/90 font-bold px-6 py-3.5 rounded-md text-center transition"
+                        data-i18n="esa.ctaSecondary">Call Now · (647) 981-3334</a>
                 </div>
             </div>
         </div>
@@ -967,31 +1021,31 @@
             <p class="text-textSoft text-lg mb-10" data-i18n="process.subtitle">From first contact to the final
                 certificate, you always know what comes next.</p>
             <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-                <div class="relative process-step reveal reveal-delay-1"><span
+                <div class="relative process-step reveal reveal-delay-1 border-l-4 border-dark rounded-l-lg pl-4"><span
                         class="font-heading font-black text-4xl text-primary">1</span>
                     <h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s1t">Contact & Assessment</h3>
                     <p class="text-sm text-textSoft" data-i18n="process.s1d">You call or message on WhatsApp. We
                         understand what you need and, when necessary, assess on site.</p>
                 </div>
-                <div class="relative process-step reveal reveal-delay-2"><span
+                <div class="relative process-step reveal reveal-delay-2 border-l-4 border-dark rounded-l-lg pl-4"><span
                         class="font-heading font-black text-4xl text-primary">2</span>
                     <h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s2t">Transparent Quote</h3>
                     <p class="text-sm text-textSoft" data-i18n="process.s2d">You get a clear quote, with scope and
                         timeline. No fine print.</p>
                 </div>
-                <div class="relative process-step reveal reveal-delay-3"><span
+                <div class="relative process-step reveal reveal-delay-3 border-l-4 border-dark rounded-l-lg pl-4"><span
                         class="font-heading font-black text-4xl text-primary">3</span>
                     <h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s3t">Permit & ESA</h3>
                     <p class="text-sm text-textSoft" data-i18n="process.s3d">When required, we handle the ESA
                         notification before starting. Fully within the law.</p>
                 </div>
-                <div class="relative process-step reveal reveal-delay-4"><span
+                <div class="relative process-step reveal reveal-delay-4 border-l-4 border-dark rounded-l-lg pl-4"><span
                         class="font-heading font-black text-4xl text-primary">4</span>
                     <h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s4t">Clean Execution</h3>
                     <p class="text-sm text-textSoft" data-i18n="process.s4d">Work done to code, with care, organization,
                         and minimal disruption.</p>
                 </div>
-                <div class="relative process-step reveal reveal-delay-5"><span
+                <div class="relative process-step reveal reveal-delay-5 border-l-4 border-dark rounded-l-lg pl-4"><span
                         class="font-heading font-black text-4xl text-primary">5</span>
                     <h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s5t">Inspection & Assurance</h3>
                     <p class="text-sm text-textSoft" data-i18n="process.s5d">Inspection where applicable and the peace
@@ -1126,7 +1180,8 @@
                         data-i18n="faq.q7">How much does it cost? Do you give quotes?<i
                             class="faq-icon fa-solid fa-plus text-primary shrink-0"></i></summary>
                     <p class="text-sm text-textSoft mt-3" data-i18n="faq.a7">Yes, free and transparent quotes, with no
-                        hidden fees. The price varies by service, so talk to us and we'll explain everything clearly.</p>
+                        hidden fees. The price varies by service, so talk to us and we'll explain everything clearly.
+                    </p>
                 </details>
                 <details class="card-lift bg-white rounded-xl p-5 shadow-card reveal reveal-delay-1">
                     <summary class="font-heading font-bold cursor-pointer flex items-center justify-between gap-3"
@@ -1271,7 +1326,8 @@
                 "trust.emergency": "24/7 Emergency", "trust.emergencySub": "We actually answer",
                 "trust.jobs": "1,500+ jobs", "trust.jobsSub": "25 years · across the GTA",
                 "projects.text": "A standard built on large-scale projects : public transit, telecommunications, and technology: now at the service of your property.",
-                "problem.title": "The Electrical Problem You Don't See (Until It's Too Late)",
+                "problem.title": "The Electrical Problem You Don't See ",
+                "problem.titleRed": "(Until It's Too Late)",
                 "problem.p1": "Most electrical failures don't warn you. A loose connection, an overloaded panel, or an out-of-code installation can go unnoticed for months, until they turn into a fire, a loss, or a failed ESA inspection.",
                 "problem.p2a": "And the worst part isn't always the problem itself. It's finding out, too late, that whoever did the work wasn't licensed, and that this can",
                 "problem.p2b": "void your insurance", "problem.p2c": " and leave you with the entire bill.",
@@ -1383,10 +1439,12 @@
                 "trust.emergency": "Emergência 24/7", "trust.emergencySub": "A gente atende de verdade",
                 "trust.jobs": "+1.500 serviços", "trust.jobsSub": "25 anos · em toda a GTA",
                 "projects.text": "Um padrão construído em projetos de grande porte : transporte público, telecomunicações e tecnologia: agora à disposição da sua propriedade.",
-                "problem.title": "O Problema Elétrico Que Você Não Vê (Até Ser Tarde Demais)",
+                "problem.title": "O Problema Elétrico Que Você Não Vê ",
+                "problem.titleRed": "(Até Ser Tarde Demais)",
+
                 "problem.p1": "A maioria das falhas elétricas não avisa. Uma conexão malfeita, um painel sobrecarregado ou uma instalação fora da norma podem passar meses despercebidos, até virarem incêndio, prejuízo ou uma reprovação na inspeção da ESA.",
-                "problem.p2a": "E o pior nem sempre é o problema em si. É descobrir, tarde demais, que quem fez o serviço não era licenciado, e que isso pode",
-                "problem.p2b": "invalidar o seu seguro", "problem.p2c": " e te deixar com a conta inteira.",
+                "problem.p2a": "E o pior nem sempre é o problema em si. É descobrir tarde demais, que quem fez o serviço não era licenciado, e que isso pode",
+                "problem.p2b": " invalidar o seu seguro", "problem.p2c": " e te deixar com a conta inteira.",
                 "problem.s1": "Disjuntores que desarmam com frequência", "problem.s2": "Luzes que piscam ou oscilam sem motivo",
                 "problem.s3": "Tomadas quentes, manchadas ou com cheiro de queimado", "problem.s4": "Fiação antiga (knob-and-tube ou alumínio)",
                 "problem.s5": "Um aviso de deficiência (defect notice) da ESA em mãos", "problem.s6": "Painel que não aguenta novos equipamentos ou EV charger",
