@@ -77,6 +77,99 @@
             color: #1A1A1A;
         }
 
+        /* ── Trust bar marquee (infinite horizontal scroll) ── */
+        .marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+        }
+
+        .marquee__track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 38s linear infinite;
+        }
+
+        .marquee:hover .marquee__track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee-scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee__track {
+                animation: none;
+            }
+        }
+
+        /* ── ESA steps: connected vertical sequence (1→5) ── */
+        .esa-step {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+        }
+
+        /* connector line linking each step to the next */
+        .esa-step:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 21px;
+            /* center of the 44px number circle */
+            top: 44px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.12));
+        }
+
+        .esa-step__num {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .esa-step__num--final {
+            background: #1E9E5A;
+            border-color: #1E9E5A;
+            box-shadow: 0 0 0 4px rgba(30, 158, 90, 0.25);
+        }
+
+        .esa-step--final {
+            padding-bottom: 0;
+        }
+
+        /* ── Decorative dot grid (brand signature) ── */
+        .dot-grid {
+            background-image: radial-gradient(#D60808 1.5px, transparent 0);
+            background-size: 10px 10px;
+        }
+
+        .dot-grid-light {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.9) 1.5px, transparent 0);
+            background-size: 10px 10px;
+        }
+
         h1,
         h2,
         h3,
@@ -125,6 +218,31 @@
         .reveal.visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        .reveal-left {
+            transform: translateX(-60px);
+        }
+
+        .reveal-left.visible {
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            transform: translateX(60px);
+        }
+
+        .reveal-right.visible {
+            transform: translateX(0);
+        }
+
+        /* ── Blockquote (elegant quote with left accent bar) ── */
+        .quote-block {
+            border-left: 1.5px solid #D60808;
+            padding-left: 16px;
+            font-style: italic;
+            color: #475569;
+            line-height: 1.6;
         }
 
         .reveal-delay-1 {
@@ -237,11 +355,16 @@
         }
 
         details[open] summary .faq-icon {
-            transform: rotate(45deg);
+            transform: rotate(180deg);
+        }
+
+        /* expanded question title turns red */
+        details[open] summary {
+            color: #D60808;
         }
 
         .faq-icon {
-            transition: transform 0.22s ease;
+            transition: transform 0.25s ease;
             display: inline-block;
         }
 
@@ -285,7 +408,7 @@
         <div class="max-w-7xl mx-auto px-4 lg:px-6 h-[72px] flex items-center justify-between gap-4">
             <!-- Logo -->
             <a href="#top" class="flex items-center shrink-0">
-                <img src="/public/images/logomarca-jflm-vermelho-horizontal-semfundo.png"
+                <img src="/public/images/logomarca-jflm-vermelho-horizontal-semfundo-copia.png"
                     alt="JFLM Business Solutions, Licensed Electrician GTA"
                     class="h-10 w-auto hidden sm:block rounded-sm">
                 <img src="/public/images/logomarca-jflm-preta-quadrada.jpeg" alt="JFLM Business Solutions"
@@ -308,11 +431,32 @@
                     class="flex items-center text-xs font-semibold rounded-full overflow-hidden border border-white/25">
                     <button data-lang="en" class="lang-btn px-2.5 py-1 bg-primary text-white">EN</button>
                     <button data-lang="pt" class="lang-btn px-2.5 py-1 text-white/70">PT</button>
+
                 </div>
                 <a href="#contact"
-                    class="bg-red-gradient hover:shadow-red text-white text-sm font-bold px-4 py-2 rounded-md transition whitespace-nowrap"
+                    class="hidden lg:inline-block bg-red-gradient hover:shadow-red text-white text-sm font-bold px-4 py-2 rounded-md transition whitespace-nowrap"
                     data-i18n="cta.quote">Get a Free Quote</a>
+                <!-- Mobile hamburger -->
+                <button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false"
+                    class="lg:hidden flex items-center justify-center w-9 h-9 text-white">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
             </div>
+        </div>
+
+        <!-- Mobile menu panel -->
+        <div id="mobile-menu"
+            class="lg:hidden hidden flex-col bg-dark border-t border-white/10 px-4 py-4 gap-1 text-sm font-medium text-white/80">
+            <a href="#services" class="py-2.5 hover:text-white transition" data-i18n="nav.services">Services</a>
+            <a href="#why" class="py-2.5 hover:text-white transition" data-i18n="nav.why">Why Us</a>
+            <a href="#esa" class="py-2.5 hover:text-white transition" data-i18n="nav.esa">ESA Corrections</a>
+            <a href="#emergency" class="py-2.5 hover:text-white transition" data-i18n="nav.emergency">Emergency
+                24/7</a>
+            <a href="#reviews" class="py-2.5 hover:text-white transition" data-i18n="nav.reviews">Reviews</a>
+            <a href="#contact" class="py-2.5 hover:text-white transition" data-i18n="nav.contact">Contact</a>
+            <a href="#contact"
+                class="mt-2 bg-red-gradient text-white text-sm font-bold px-4 py-2.5 rounded-md text-center transition"
+                data-i18n="cta.quote">Get a Free Quote</a>
         </div>
     </header>
 
@@ -343,7 +487,7 @@
                     </span>
 
                     <h1
-                        class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[3.6rem] leading-[1.05] mb-6 text-dark">
+                        class="font-heading font-extrabold text-[32px] sm:text-5xl lg:text-[3.2rem] xl:text-[3.6rem] leading-[1.05] mb-6 text-dark">
                         <span data-i18n="hero.h1a">25 Years of High-Level Electrical Engineering at the Service of
                             Your </span><span class="hl" data-i18n="hero.h1b">Home, Business, or Industry</span><span
                             data-i18n="hero.h1c">.</span>
@@ -369,8 +513,8 @@
 
                 </div>
 
-                <!-- Right: image -->
-                <div class="relative reveal reveal-delay-2 hidden sm:block">
+                <!-- Right: image (also shown below hero copy on mobile) -->
+                <div class="relative reveal reveal-delay-2">
                     <!-- Main image -->
                     <div
                         class="relative rounded-2xl overflow-hidden shadow-[0_24px_60px_-12px_rgba(0,0,0,0.18)] img-zoom aspect-[4/3] lg:aspect-[3/4]">
@@ -379,28 +523,31 @@
                             alt="Licensed electrician working on electrical panel at JFLM Business Solutions GTA"
                             class="w-full h-full object-cover" fetchpriority="high" loading="eager">
                         <div class="absolute inset-0 bg-gradient-to-t from-dark/25 to-transparent"></div>
-                        <!-- Floating credential badge -->
+                        <!-- Floating credential badge (mobile only — Trust Bar covers this on desktop) -->
                         <div
-                            class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-3 flex items-center gap-3 shadow-lg">
+                            class="lg:hidden absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-3 flex items-center gap-3 shadow-lg">
                             <div class="w-10 h-10 bg-red-gradient rounded-lg flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-shield-halved text-white text-lg"></i>
                             </div>
                             <div>
                                 <p class="text-xs font-bold text-dark font-heading leading-tight">Master Electrician ·
                                     ME #6011198</p>
-                                <p class="text-xs text-textSoft">ECRA/ESA Licensed · #7016448</p>
+                                <p class="text-xs text-textSoft" data-i18n="hero.badgeLicense">ECRA/ESA Licensed ·
+                                    #7016448</p>
+                                <p class="text-xs text-textSoft sm:hidden" data-i18n="trust.pillars">Residential ·
+                                    Commercial · Industrial</p>
                             </div>
                         </div>
                     </div>
                     <!-- Floating stat card -->
-                    <div class="absolute -top-5 -right-4 lg:-right-6 bg-dark text-white rounded-xl px-4 py-3 shadow-xl">
-                        <p class="stat-glow font-heading font-extrabold text-2xl text-primary leading-none">+1.500</p>
-                        <p class="text-xs text-white/65 font-medium mt-0.5">jobs completed</p>
+                    <div
+                        class="absolute -top-5 -right-4 lg:-right-6 bg-neutral-800 text-white rounded-xl px-4 py-3 shadow-xl">
+                        <p class="font-heading font-extrabold text-lg sm:text-2xl text-white leading-none"><span
+                                data-countup="1500" data-countup-prefix="+">+1.500</span></p>
+                        <p class="text-xs text-primary font-semibold mt-0.5">jobs completed</p>
                     </div>
                     <!-- Decorative dot grid -->
-                    <div class="absolute -bottom-6 -left-6 w-24 h-24 opacity-20"
-                        style="background-image:radial-gradient(#D60808 1.5px,transparent 0);background-size:10px 10px;">
-                    </div>
+                    <div class="dot-grid absolute -bottom-6 -left-6 w-24 h-24 opacity-25"></div>
                 </div>
 
             </div>
@@ -409,47 +556,81 @@
 
 
     <!-- ============================================================= -->
-    <!-- 2. TRUST BAR -->
+    <!-- 2. TRUST BAR (hidden on mobile — credentials shown in hero card instead) -->
     <!-- ============================================================= -->
-    <section class="bg-red-gradient">
-        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-6
-                    grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-5 text-sm">
-            <div class="flex items-center gap-3 reveal">
-                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-shield-halved text-white text-base"></i>
+    <section class="bg-red-gradient hidden sm:block">
+        <div class="marquee py-6 text-sm">
+            <!--
+              Track = TWO identical halves; animation translates -50% so the 2nd half seamlessly
+              replaces the 1st. Each half repeats the 4 items TWICE (8 items) so a half is always
+              wider than the viewport, preventing any empty gap on wide screens.
+              JS below clones the first half into the second to keep them perfectly in sync.
+            -->
+            <div class="marquee__track" id="trust-marquee">
+                <div class="marquee__half flex shrink-0">
+                    <div class="flex items-center gap-3 px-8 shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved text-white text-base"></i>
+                        </div>
+                        <span><strong class="font-heading text-white block leading-tight">Master
+                                Electrician</strong><span class="text-white/65 text-xs">ME #6011198</span></span>
+                    </div>
+                    <div class="flex items-center gap-3 px-8 shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-certificate text-white text-base"></i>
+                        </div>
+                        <span><strong class="font-heading text-white block leading-tight"
+                                data-i18n="trust.licensed">ECRA/ESA Licensed</strong><span
+                                class="text-white/65 text-xs">#7016448</span></span>
+                    </div>
+                    <div class="flex items-center gap-3 px-8 shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-building-shield text-white text-base"></i>
+                        </div>
+                        <span><strong class="font-heading text-white block leading-tight" data-i18n="trust.pillars">Res
+                                ·
+                                Com · Industrial</strong></span>
+                    </div>
+                    <div class="flex items-center gap-3 px-8 shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bolt text-white text-base"></i>
+                        </div>
+                        <span><strong class="font-heading text-white block leading-tight" data-i18n="trust.jobs">1,500+
+                                jobs</strong><span class="text-white/65 text-xs" data-i18n="trust.jobsSub">25 years ·
+                                across the GTA</span></span>
+                    </div>
+                    <div class="flex items-center gap-3 px-8 shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved text-white text-base"></i>
+                        </div>
+                        <span><strong class="font-heading text-white block leading-tight">Master
+                                Electrician</strong><span class="text-white/65 text-xs">ME #6011198</span></span>
+                    </div>
+                    <div class="flex items-center gap-3 px-8 shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-certificate text-white text-base"></i>
+                        </div>
+                        <span><strong class="font-heading text-white block leading-tight"
+                                data-i18n="trust.licensed">ECRA/ESA Licensed</strong><span
+                                class="text-white/65 text-xs">#7016448</span></span>
+                    </div>
+                    <div class="flex items-center gap-3 px-8 shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-building-shield text-white text-base"></i>
+                        </div>
+                        <span><strong class="font-heading text-white block leading-tight" data-i18n="trust.pillars">Res
+                                ·
+                                Com · Industrial</strong></span>
+                    </div>
+                    <div class="flex items-center gap-3 px-8 shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bolt text-white text-base"></i>
+                        </div>
+                        <span><strong class="font-heading text-white block leading-tight" data-i18n="trust.jobs">1,500+
+                                jobs</strong><span class="text-white/65 text-xs" data-i18n="trust.jobsSub">25 years ·
+                                across the GTA</span></span>
+                    </div>
                 </div>
-                <span><strong class="font-heading text-white block leading-tight">Master Electrician</strong><span
-                        class="text-white/65 text-xs">ME #6011198</span></span>
-            </div>
-            <div class="flex items-center gap-3 reveal reveal-delay-1">
-                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-certificate text-white text-base"></i>
-                </div>
-                <span><strong class="font-heading text-white block leading-tight" data-i18n="trust.licensed">ECRA/ESA
-                        Licensed</strong><span class="text-white/65 text-xs">#7016448</span></span>
-            </div>
-            <div class="flex items-center gap-3 reveal reveal-delay-2">
-                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-building-shield text-white text-base"></i>
-                </div>
-                <span><strong class="font-heading text-white block leading-tight" data-i18n="trust.pillars">Res · Com ·
-                        Industrial</strong></span>
-            </div>
-            <div class="flex items-center gap-3 reveal reveal-delay-3">
-                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-clock text-white text-base"></i>
-                </div>
-                <span><strong class="font-heading text-white block leading-tight" data-i18n="trust.emergency">24/7
-                        Emergency</strong><span class="text-white/65 text-xs" data-i18n="trust.emergencySub">We actually
-                        answer</span></span>
-            </div>
-            <div class="flex items-center gap-3 reveal reveal-delay-4">
-                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-bolt text-white text-base"></i>
-                </div>
-                <span><strong class="font-heading text-white block leading-tight" data-i18n="trust.jobs">1,500+
-                        jobs</strong><span class="text-white/65 text-xs" data-i18n="trust.jobsSub">25 years · across the
-                        GTA</span></span>
             </div>
         </div>
     </section>
@@ -463,7 +644,7 @@
 
                 <!-- Left: copy + cards -->
                 <div>
-                    <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-5 reveal"><span
+                    <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-5 reveal"><span
                             data-i18n="problem.title">The Electrical Problem You Don't See </span><span class="hl"
                             data-i18n="problem.titleRed">(Until It's Too Late)</span></h2>
                     <p class="text-white/75 mb-4 reveal reveal-delay-1" data-i18n="problem.p1">
@@ -541,9 +722,11 @@
                                     <i class="fa-solid fa-triangle-exclamation text-primary"></i>
                                 </div>
                                 <div>
-                                    <p class="font-heading font-bold text-white text-sm leading-tight">Out-of-code
+                                    <p class="font-heading font-bold text-white text-sm leading-tight"
+                                        data-i18n="problem.badgeTitle">Out-of-code
                                         installations</p>
-                                    <p class="text-white/65 text-xs">can void your insurance and result in failed
+                                    <p class="text-white/65 text-xs" data-i18n="problem.badgeDesc">can void your
+                                        insurance and result in failed
                                         inspections</p>
                                 </div>
                             </div>
@@ -561,7 +744,7 @@
     <section class="bg-bgAlt section-anchor">
         <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
             <div class="max-w-3xl mb-10 mx-auto text-center">
-                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="solution.title">
+                <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-3 text-dark" data-i18n="solution.title">
                     A Master Electrician on Every Detail, From Plan to Inspection</h2>
                 <p class="text-primary font-heading font-semibold text-xl mb-6" data-i18n="solution.subtitle">
                     From residential to industrial, with the same standard as someone who has worked on large-scale
@@ -576,35 +759,61 @@
                     insurance.</p>
             </div>
 
+            <!-- Cards: North-American (CSA/NEMA) electrical imagery. Validate visually; swap for real JFLM photos later. -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div
-                    class="card-lift-red-shadow reveal reveal-delay-1 bg-white border border-black/10 rounded-xl p-6 shadow-card flex flex-col">
-                    <div class="w-11 h-11 rounded-lg bg-success/10 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-clipboard-check text-success text-lg"></i>
+                    class="card-lift-red-shadow reveal reveal-delay-1 bg-white border border-black/10 rounded-xl shadow-card flex flex-col overflow-hidden">
+                    <div class="img-zoom relative aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&fit=crop"
+                            alt="North-American electrical panel with breakers, installed to code"
+                            class="w-full h-full object-cover" loading="lazy">
+                        <div
+                            class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-success flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-clipboard-check text-white"></i>
+                        </div>
                     </div>
-                    <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c1t">Done to Code</h3>
-                    <p class="text-sm text-textSoft" data-i18n="solution.c1d">Every job follows the Ontario Electrical
-                        Safety Code and passes ESA inspection where applicable.</p>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c1t">Done to Code
+                        </h3>
+                        <p class="text-sm text-textSoft" data-i18n="solution.c1d">Every job follows the Ontario
+                            Electrical Safety Code and passes ESA inspection where applicable.</p>
+                    </div>
                 </div>
                 <div
-                    class="card-lift-red-shadow reveal reveal-delay-2 bg-white border border-black/10 rounded-xl p-6 shadow-card flex flex-col">
-                    <div class="w-11 h-11 rounded-lg bg-success/10 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-shield-halved text-success text-lg"></i>
+                    class="card-lift-red-shadow reveal reveal-delay-2 bg-white border border-black/10 rounded-xl shadow-card flex flex-col overflow-hidden">
+                    <div class="img-zoom relative aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80&fit=crop"
+                            alt="Licensed electrician working safely on a North-American installation"
+                            class="w-full h-full object-cover" loading="lazy">
+                        <div
+                            class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-success flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-shield-halved text-white"></i>
+                        </div>
                     </div>
-                    <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c2t">Licensed &
-                        Insured</h3>
-                    <p class="text-sm text-textSoft" data-i18n="solution.c2d">Master Electrician (ME #6011198) and
-                        ECRA/ESA licensed contractor (#7016448). Your insurance stays protected.</p>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c2t">Licensed &
+                            Insured</h3>
+                        <p class="text-sm text-textSoft" data-i18n="solution.c2d">Master Electrician (ME #6011198) and
+                            ECRA/ESA licensed contractor (#7016448). Your insurance stays protected.</p>
+                    </div>
                 </div>
                 <div
-                    class="card-lift-red-shadow reveal reveal-delay-3 bg-white border border-black/10 rounded-xl p-6 shadow-card flex flex-col">
-                    <div class="w-11 h-11 rounded-lg bg-success/10 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-handshake-angle text-success text-lg"></i>
+                    class="card-lift-red-shadow reveal reveal-delay-3 bg-white border border-black/10 rounded-xl shadow-card flex flex-col overflow-hidden">
+                    <div class="img-zoom relative aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80&fit=crop"
+                            alt="Clean, organized electrical work in a North-American home"
+                            class="w-full h-full object-cover" loading="lazy">
+                        <div
+                            class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-success flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-handshake-angle text-white"></i>
+                        </div>
                     </div>
-                    <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c3t">No Surprises, No
-                        Mess</h3>
-                    <p class="text-sm text-textSoft" data-i18n="solution.c3d">Clear quote, deadlines met, clean finish,
-                        and an explanation of what was done.</p>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-heading font-bold text-lg mb-2 flex-grow" data-i18n="solution.c3t">No Surprises,
+                            No Mess</h3>
+                        <p class="text-sm text-textSoft" data-i18n="solution.c3d">Clear quote, deadlines met, clean
+                            finish, and an explanation of what was done.</p>
+                    </div>
                 </div>
             </div>
 
@@ -633,7 +842,7 @@
     <section id="services" class="bg-bgAlt section-anchor">
         <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
             <div class="max-w-3xl mb-8">
-                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="services.title">
+                <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-3 text-dark" data-i18n="services.title">
                     Everything Your Property Needs, From a Pot Light to an Industrial System</h2>
                 <p class="text-textSoft text-lg" data-i18n="services.subtitle">
                     Residential, commercial, and industrial. One Master Electrician, from start to finish.</p>
@@ -642,17 +851,17 @@
             <!-- Tabs -->
             <div class="flex flex-wrap gap-2 mb-8">
                 <button class="pillar-tab px-5 py-2.5 rounded-md font-heading font-bold text-sm bg-primary text-white"
-                    data-pillar="res" data-i18n="services.tabRes">Residential</button>
-                <button
-                    class="pillar-tab px-5 py-2.5 rounded-md font-heading font-bold text-sm bg-white text-dark border border-black/10"
                     data-pillar="com" data-i18n="services.tabCom">Commercial</button>
                 <button
                     class="pillar-tab px-5 py-2.5 rounded-md font-heading font-bold text-sm bg-white text-dark border border-black/10"
                     data-pillar="ind" data-i18n="services.tabInd">Industrial</button>
+                <button
+                    class="pillar-tab px-5 py-2.5 rounded-md font-heading font-bold text-sm bg-white text-dark border border-black/10"
+                    data-pillar="res" data-i18n="services.tabRes">Residential</button>
             </div>
 
             <!-- Residential -->
-            <div class="pillar-panel" data-panel="res">
+            <div class="pillar-panel hidden" data-panel="res">
                 <p class="text-textSoft mb-5 font-medium" data-i18n="services.resIntro">More safety, more value, and
                     more comfort for your home, done to code.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -665,8 +874,15 @@
                     <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-charging-station text-primary text-xl mb-3"></i>
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.ev.t">EV Charger Installation</h3>
-                        <p class="text-sm text-textSoft" data-i18n="svc.ev.d">Certified installation, including checking
-                            whether your panel can handle the load.</p>
+                        <p class="text-sm text-textSoft" data-i18n="svc.ev.d">Certified installation of EV chargers at
+                            home, for sustainable energy and convenience, including checking whether your panel can
+                            handle the load.</p>
+                    </div>
+                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
+                            class="fa-solid fa-house-chimney-window text-primary text-xl mb-3"></i>
+                        <h3 class="font-heading font-bold mb-1" data-i18n="svc.custom.t">Custom Home Solutions</h3>
+                        <p class="text-sm text-textSoft" data-i18n="svc.custom.d">Complete electrical design and build
+                            for custom homes, tailored to each client's unique needs and preferences.</p>
                     </div>
                     <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-house-signal text-primary text-xl mb-3"></i>
@@ -703,7 +919,7 @@
             </div>
 
             <!-- Commercial -->
-            <div class="pillar-panel hidden" data-panel="com">
+            <div class="pillar-panel" data-panel="com">
                 <p class="text-textSoft mb-5 font-medium" data-i18n="services.comIntro">Your operation can't stop.
                     Robust, fast, code-compliant electrical solutions for your business.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -719,12 +935,6 @@
                         <h3 class="font-heading font-bold mb-1" data-i18n="svc.maint.t">Preventative Maintenance</h3>
                         <p class="text-sm text-textSoft" data-i18n="svc.maint.d">Thermographic inspection and testing
                             that prevent the breakdown before it stops your business.</p>
-                    </div>
-                    <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
-                            class="fa-solid fa-clock-rotate-left text-primary text-xl mb-3"></i>
-                        <h3 class="font-heading font-bold mb-1" data-i18n="svc.emerg.t">24/7 Emergency Service</h3>
-                        <p class="text-sm text-textSoft" data-i18n="svc.emerg.d">Power outage, short, or after-hours
-                            failure? We answer for real, any time.</p>
                     </div>
                     <div class="card-lift-red-shadow bg-white rounded-xl p-5 shadow-card"><i
                             class="fa-solid fa-video text-primary text-xl mb-3"></i>
@@ -792,17 +1002,20 @@
     <!-- ============================================================= -->
     <!-- 7. ESA DEFICIENCY CORRECTIONS -->
     <!-- ============================================================= -->
-    <section id="esa" class="bg-red-gradient text-white section-anchor">
-        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+    <section id="esa" class="bg-red-gradient text-white section-anchor relative overflow-hidden">
+        <!-- Decorative dot grid (brand signature) -->
+        <div class="dot-grid-light absolute top-8 right-8 w-32 h-32 opacity-20 pointer-events-none hidden md:block">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20 relative">
             <div class="grid lg:grid-cols-[1fr_1fr] gap-10">
                 <!-- Left: Text content -->
                 <div>
                     <p
-                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1.5 rounded-full mb-5">
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-amber-400 text-dark px-3 py-1.5 rounded-full mb-5 shadow-lg">
                         <i class="fa-solid fa-triangle-exclamation"></i><span data-i18n="esa.tag">Got a Notice From the
                             ESA?</span>
                     </p>
-                    <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-5" data-i18n="esa.title">
+                    <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-5" data-i18n="esa.title">
                         ESA Defect Notice? We Fix It Before Your Power Gets Cut.</h2>
                     <div class="space-y-4 text-white/90">
                         <p data-i18n="esa.p1">When an ESA inspection fails an installation, you receive a defect notice
@@ -817,30 +1030,34 @@
                     </div>
                 </div>
 
-                <!-- Right: Steps cards (2x2 grid + 1) -->
-                <div class="flex flex-col justify-start pt-8 lg:pt-14">
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-1"><span
-                                class="font-heading font-black text-2xl block mb-1">1</span><span
-                                data-i18n="esa.step1">Send us
-                                the defect notice</span></div>
-                        <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-2"><span
-                                class="font-heading font-black text-2xl block mb-1">2</span><span
-                                data-i18n="esa.step2">We
-                                assess and give a clear quote</span></div>
-                        <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-3"><span
-                                class="font-heading font-black text-2xl block mb-1">3</span><span
-                                data-i18n="esa.step3">We
-                                correct to code, with permit</span></div>
-                        <div class="bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-4"><span
-                                class="font-heading font-black text-2xl block mb-1">4</span><span
-                                data-i18n="esa.step4">We
-                                schedule the ESA re-inspection</span></div>
-                        <div
-                            class="col-span-2 bg-white/10 rounded-lg p-4 text-sm reveal reveal-delay-5 flex flex-col justify-center">
-                            <span class="font-heading font-black text-2xl block mb-1">5</span><span
-                                data-i18n="esa.step5">You
-                                receive the Certificate of Acceptance</span>
+                <!-- Right: Steps as a connected vertical sequence (1→5) -->
+                <div class="flex flex-col justify-center pt-2 lg:pt-0 lg:pl-10">
+                    <div class="esa-steps">
+                        <div class="esa-step reveal reveal-delay-1">
+                            <div class="esa-step__num">1</div>
+                            <p class="text-base text-white/90 pt-2" data-i18n="esa.step1">Send us the defect notice</p>
+                        </div>
+                        <div class="esa-step reveal reveal-delay-2">
+                            <div class="esa-step__num">2</div>
+                            <p class="text-base text-white/90 pt-2" data-i18n="esa.step2">We assess and give a clear
+                                quote</p>
+                        </div>
+                        <div class="esa-step reveal reveal-delay-3">
+                            <div class="esa-step__num">3</div>
+                            <p class="text-base text-white/90 pt-2" data-i18n="esa.step3">We correct to code, with
+                                permit
+                            </p>
+                        </div>
+                        <div class="esa-step reveal reveal-delay-4">
+                            <div class="esa-step__num">4</div>
+                            <p class="text-base text-white/90 pt-2" data-i18n="esa.step4">We schedule the ESA
+                                re-inspection</p>
+                        </div>
+                        <!-- Step 5 = final result, highlighted with a green check -->
+                        <div class="esa-step esa-step--final reveal reveal-delay-5">
+                            <div class="esa-step__num esa-step__num--final"><i class="fa-solid fa-check"></i></div>
+                            <p class="text-base font-semibold text-white pt-2" data-i18n="esa.step5">You receive the
+                                Certificate of Acceptance</p>
                         </div>
                     </div>
                 </div>
@@ -865,66 +1082,115 @@
     </section>
 
     <!-- ============================================================= -->
-    <!-- 8. WHY JFLM -->
+    <!-- 8. WHY JFLM (large-scale projects = hero + lean reinforcement strip) -->
     <!-- ============================================================= -->
+    <!--
+      [[PARTNER-LOGOS]] / [[CLIENTS-PROJECTS]] Level A — names confirmed by owner.
+      Showing generic SECTOR ICONS for now (no brand logos, no "partner/client" claim).
+      Safe phrasing: "experience on projects for…", not "our partners/clients".
+      When official logos are cleared, swap each sector icon for the grayscale logo:
+        - Data center / technology  →  Microsoft Data Center
+        - Telecommunications        →  Rogers
+        - Automotive dealerships    →  Hyundai · GMC · Toyota · Auto Park
+    -->
     <section id="why" class="bg-white section-anchor">
         <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
-            <div class="max-w-3xl mb-10">
-                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="why.title">Why
-                    Trust Your Electrical Work to JFLM</h2>
-                <p class="text-textSoft text-lg" data-i18n="why.subtitle">The questions you'd ask before hiring,
-                    answered clearly.</p>
+            <div class="max-w-3xl mb-10 lg:mx-auto lg:text-center">
+                <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-3 text-dark reveal"
+                    data-i18n="why.title">Why Trust Your Electrical Work to JFLM</h2>
+                <p class="text-textSoft text-lg reveal reveal-delay-1" data-i18n="why.subtitle">
+                    We're not just another electrician. See the level of engineering behind every job.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
-                <div class="card-lift reveal reveal-delay-1 border border-black/10 rounded-xl p-6 shadow-card">
-                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3"><i
-                            class="fa-solid fa-file-invoice-dollar text-primary"></i></div>
-                    <h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c1t">Clear Quote, No Surprises</h3>
-                    <p class="text-sm text-textSoft" data-i18n="why.c1d">You get a transparent quote before any work
-                        begins. No hidden fees, no inflated bill at the end. The price of a Master Electrician is the
-                        price of doing it right, once.</p>
-                </div>
-                <div class="card-lift reveal reveal-delay-2 border border-black/10 rounded-xl p-6 shadow-card">
-                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3"><i
-                            class="fa-solid fa-headset text-primary"></i></div>
-                    <h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c2t">Truly 24/7</h3>
-                    <p class="text-sm text-textSoft" data-i18n="why.c2d">Emergencies have no schedule. When you call, we
-                        answer: late nights, weekends, holidays. It's not a marketing promise, it's how we work.</p>
-                </div>
-                <div class="card-lift reveal reveal-delay-3 border border-black/10 rounded-xl p-6 shadow-card">
-                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3"><i
-                            class="fa-solid fa-map-location-dot text-primary"></i></div>
-                    <h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c3t">We Cover the Entire GTA</h3>
-                    <p class="text-sm text-textSoft" data-i18n="why.c3d">From your home to your warehouse, we cover the
-                        whole Greater Toronto Area. You'll know up front if there's any travel cost, with no surprises.
-                    </p>
-                </div>
-                <div class="card-lift reveal reveal-delay-1 border border-black/10 rounded-xl p-6 shadow-card">
-                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3"><i
-                            class="fa-solid fa-file-circle-check text-primary"></i></div>
-                    <h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c4t">Permit & Inspection on Us</h3>
-                    <p class="text-sm text-textSoft" data-i18n="why.c4d">We handle the ESA notification and inspection
-                        when required. You get work done to code and the documentation that protects your property and
-                        your insurance.</p>
-                </div>
-                <div class="card-lift reveal reveal-delay-2 border border-black/10 rounded-xl p-6 shadow-card">
-                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3"><i
-                            class="fa-solid fa-stopwatch text-primary"></i></div>
-                    <h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.c5t">Planned for Minimal Downtime
-                    </h3>
-                    <p class="text-sm text-textSoft" data-i18n="why.c5d">We assess first and tell you exactly what to
-                        expect. We work to restore your power as soon as possible, fully tested and safe.</p>
+            <!-- HERO: large-scale projects -->
+            <p class="text-lg text-textMain font-medium max-w-3xl mb-8 reveal reveal-delay-1 lg:mx-auto lg:text-center"
+                data-i18n="partners.subtitle">
+                Our founding Master Electrician brings experience on projects for renowned companies in technology,
+                telecommunications, and the automotive sector, the same standard now at the service of your
+                property.</p>
+
+            <!-- Sector-context imagery (North-American). Icon stays as overlay badge. [[PARTNER-LOGOS]] swaps in later. -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+                <div
+                    class="card-lift reveal reveal-delay-1 border border-black/10 rounded-xl shadow-card overflow-hidden flex flex-col">
+                    <div class="img-zoom relative aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80&fit=crop"
+                            alt="Data center technology infrastructure" class="w-full h-full object-cover"
+                            loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/40 to-transparent"></div>
+                        <div
+                            class="absolute top-3 left-3 w-11 h-11 rounded-xl bg-primary flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-server text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading font-bold text-lg mb-2" data-i18n="partners.c1t">Data Centers &
+                            Technology</h3>
+                        <p class="text-sm text-textSoft" data-i18n="partners.c1d">Innovative projects in data management
+                            and sustainability.</p>
+                    </div>
                 </div>
                 <div
-                    class="card-lift reveal reveal-delay-3 bg-dark text-white rounded-xl p-6 flex flex-col justify-center">
-                    <div class="w-10 h-10 rounded-lg bg-primary/25 flex items-center justify-center mb-3"><i
-                            class="fa-solid fa-certificate text-primary"></i></div>
-                    <h3 class="font-heading font-bold text-lg mb-2" data-i18n="why.credT">Credentials That Speak</h3>
-                    <p class="text-sm text-white/75">Master Electrician (ME #6011198) · ECRA/ESA #7016448 · Fully
-                        Insured · 25 years · 1,500+ jobs</p>
+                    class="card-lift reveal reveal-delay-2 border border-black/10 rounded-xl shadow-card overflow-hidden flex flex-col">
+                    <div class="img-zoom relative aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80&fit=crop"
+                            alt="Telecommunications tower and infrastructure" class="w-full h-full object-cover"
+                            loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/40 to-transparent"></div>
+                        <div
+                            class="absolute top-3 left-3 w-11 h-11 rounded-xl bg-primary flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-tower-broadcast text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading font-bold text-lg mb-2" data-i18n="partners.c2t">Telecommunications</h3>
+                        <p class="text-sm text-textSoft" data-i18n="partners.c2d">Advanced solutions supporting
+                            telecommunications infrastructure.</p>
+                    </div>
+                </div>
+                <div
+                    class="card-lift reveal reveal-delay-3 border border-black/10 rounded-xl shadow-card overflow-hidden flex flex-col">
+                    <div class="img-zoom relative aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&q=80&fit=crop"
+                            alt="Major automotive dealership storefront" class="w-full h-full object-cover"
+                            loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/40 to-transparent"></div>
+                        <div
+                            class="absolute top-3 left-3 w-11 h-11 rounded-xl bg-primary flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-car text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading font-bold text-lg mb-2" data-i18n="partners.c3t">Major Automotive
+                            Dealerships</h3>
+                        <p class="text-sm text-textSoft" data-i18n="partners.c3d">Cutting-edge services for large
+                            automotive dealership networks.</p>
+                    </div>
                 </div>
             </div>
+
+            <!-- REINFORCEMENT STRIP: 24/7 promise + scale (inline, not cards) -->
+            <div
+                class="flex flex-col sm:flex-row gap-5 sm:gap-10 items-start sm:items-center justify-center border-y border-black/8 py-5 mb-8 reveal">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-headset text-primary"></i>
+                    </div>
+                    <p class="text-sm text-textMain font-medium" data-i18n="why.strip24">Truly 24/7, when you call, we
+                        answer.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-bolt text-primary"></i>
+                    </div>
+                    <p class="text-sm text-textMain font-medium" data-i18n="why.stripScale">+1.500 jobs · 25 years
+                        across the GTA.</p>
+                </div>
+            </div>
+
+            <p class="text-base font-heading font-semibold text-dark text-center mb-8 reveal"
+                data-i18n="partners.reinforce">
+                The experience of those who have no margin for error — now in your home, business, or industry.</p>
 
             <div class="flex justify-center">
                 <a href="#contact"
@@ -939,19 +1205,20 @@
     <!-- ============================================================= -->
     <section id="reviews" class="bg-bgAlt section-anchor">
         <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
-            <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="reviews.title">What
-                Clients Say About JFLM</h2>
-            <p class="text-textSoft text-lg mb-10" data-i18n="reviews.subtitle">Real results, from real properties
-                across the GTA.</p>
+            <div class="lg:text-center mb-10">
+                <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-3 text-dark" data-i18n="reviews.title">
+                    What Clients Say About JFLM</h2>
+                <p class="text-textSoft text-lg" data-i18n="reviews.subtitle">Real results, from real properties
+                    across the GTA.</p>
+            </div>
 
             <!--
-              [[TESTIMONIALS]] DO NOT PUBLISH FICTITIOUS REVIEWS.
-              This block is hidden by default (REVIEWS_ENABLED = false).
-              When real testimonials arrive: replace text, set REVIEWS_ENABLED = true.
-              If none arrive before launch: leave hidden (section collapses to project gallery only).
+              [[TESTIMONIALS]] Placeholder reviews — VISIBLE by owner's decision until real ones arrive.
+              These are layout placeholders to be replaced 1:1 with real testimonials (name + city).
+              Do NOT invent new fictitious reviews beyond these; prioritize swapping for the real ones.
             -->
-            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12" data-i18n-hidden>
-                <div class="bg-white rounded-xl p-6 shadow-card">
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+                <div class="reveal reveal-left bg-white rounded-xl p-6 shadow-card">
                     <div class="text-primary mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                             class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                             class="fa-solid fa-star"></i></div>
@@ -961,7 +1228,7 @@
                     <p class="text-xs text-textSoft font-semibold" data-i18n="reviews.a1">Residential Client,
                         Mississauga</p>
                 </div>
-                <div class="bg-white rounded-xl p-6 shadow-card">
+                <div class="reveal bg-white rounded-xl p-6 shadow-card">
                     <div class="text-primary mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                             class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                             class="fa-solid fa-star"></i></div>
@@ -971,7 +1238,7 @@
                     <p class="text-xs text-textSoft font-semibold" data-i18n="reviews.a2">Residential Client, Brampton
                     </p>
                 </div>
-                <div class="bg-white rounded-xl p-6 shadow-card">
+                <div class="reveal reveal-right bg-white rounded-xl p-6 shadow-card">
                     <div class="text-primary mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                             class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                             class="fa-solid fa-star"></i></div>
@@ -983,31 +1250,6 @@
                 </div>
             </div>
 
-            <!-- [[PROJECT-PHOTOS]] real before/after project gallery -->
-            <h3 class="font-heading font-bold text-xl mb-4 text-dark reveal" data-i18n="reviews.galleryTitle">Recent
-                Work</h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <div class="img-zoom aspect-square rounded-xl overflow-hidden shadow-card reveal reveal-delay-1">
-                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75&fit=crop"
-                        alt="Electrical panel upgrade for a residential installation" class="w-full h-full object-cover"
-                        loading="lazy">
-                </div>
-                <div class="img-zoom aspect-square rounded-xl overflow-hidden shadow-card reveal reveal-delay-2">
-                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=75&fit=crop"
-                        alt="Licensed electrician working on commercial wiring" class="w-full h-full object-cover"
-                        loading="lazy">
-                </div>
-                <div class="img-zoom aspect-square rounded-xl overflow-hidden shadow-card reveal reveal-delay-3">
-                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&q=75&fit=crop"
-                        alt="Industrial electrical wiring and conduit installation" class="w-full h-full object-cover"
-                        loading="lazy">
-                </div>
-                <div class="img-zoom aspect-square rounded-xl overflow-hidden shadow-card reveal reveal-delay-4">
-                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=75&fit=crop"
-                        alt="EV charger installation with a certified residential setup"
-                        class="w-full h-full object-cover" loading="lazy">
-                </div>
-            </div>
         </div>
     </section>
 
@@ -1016,11 +1258,11 @@
     <!-- ============================================================= -->
     <section class="bg-white section-anchor">
         <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
-            <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3 text-dark" data-i18n="process.title">
+            <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-3 text-dark" data-i18n="process.title">
                 Simple, Clear, and Hassle-Free</h2>
             <p class="text-textSoft text-lg mb-10" data-i18n="process.subtitle">From first contact to the final
                 certificate, you always know what comes next.</p>
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
                 <div class="relative process-step reveal reveal-delay-1 border-l-4 border-dark rounded-l-lg pl-4"><span
                         class="font-heading font-black text-4xl text-primary">1</span>
                     <h3 class="font-heading font-bold mt-2 mb-1" data-i18n="process.s1t">Contact & Assessment</h3>
@@ -1063,20 +1305,23 @@
     <!-- ============================================================= -->
     <!-- 11. EMERGENCY 24/7 -->
     <!-- ============================================================= -->
-    <section id="emergency" class="bg-red-gradient text-white section-anchor">
-        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20 text-center">
+    <section id="emergency" class="bg-red-gradient text-white section-anchor relative overflow-hidden">
+        <!-- Decorative dot grids (brand signature) -->
+        <div class="dot-grid-light absolute bottom-6 left-6 w-28 h-28 opacity-20 pointer-events-none hidden md:block">
+        </div>
+        <div class="dot-grid-light absolute top-6 right-6 w-28 h-28 opacity-20 pointer-events-none hidden md:block">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20 text-center relative">
             <p
                 class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1.5 rounded-full mb-5">
                 <i class="fa-solid fa-bolt"></i><span data-i18n="emergency.tag">Electrical Emergency?</span>
             </p>
-            <h2 class="font-heading font-extrabold text-3xl lg:text-5xl mb-5" data-i18n="emergency.title">Blackout at 2
+            <h2 class="font-heading font-extrabold text-2xl lg:text-4xl mb-5" data-i18n="emergency.title">Blackout at 2
                 AM? We Answer, For Real.</h2>
-            <p class="max-w-2xl mx-auto text-white/90 mb-8" data-i18n="emergency.text">Short circuit, a panel that won't
+            <p class="max-w-2xl mx-auto text-white/90 mb-8 text-base" data-i18n="emergency.text">Short circuit, a panel
+                that won't
                 come back, a burning smell, power down mid-operation. Electrical emergencies don't wait for business
                 hours, and neither do we. Call now and speak to a professional, any time, any day.</p>
-            <a href="tel:+16479813334"
-                class="ring-pulse inline-block font-heading font-black text-3xl lg:text-5xl mb-8 hover:opacity-90 rounded-xl px-6 py-3"><i
-                    class="fa-solid fa-phone mr-3"></i>(647) 981-3334</a>
             <div class="flex flex-col sm:flex-row gap-3 justify-center">
                 <a href="tel:+16479813334"
                     class="btn-press bg-dark hover:bg-darkSoft text-white font-bold px-8 py-3.5 rounded-md transition"
@@ -1096,27 +1341,45 @@
     <!-- ============================================================= -->
     <section class="bg-white section-anchor">
         <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
-            <div class="max-w-3xl">
-                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-6 text-dark" data-i18n="about.title">
-                    Who's Behind JFLM</h2>
-                <div class="space-y-4 text-textSoft">
-                    <p data-i18n="about.p1">JFLM Business Solutions was born from a 25-year journey in the electrical
-                        trade. Our founder is a Master Electrician, the highest certification in the profession in
-                        Ontario, who built a career on large-scale projects and critical infrastructure before founding
-                        JFLM.</p>
-                    <p data-i18n="about.p2">That experience includes public transit, telecommunications, and large-scale
-                        technology projects: environments where there's no room for error. It's exactly that standard
-                        of rigour, safety, and precision that we apply to every JFLM job, from a pot light in a home to
-                        the electrical system of an industrial facility.</p>
-                    <p class="text-textMain font-medium" data-i18n="about.p3">The difference is simple: you're not
-                        hiring "an electrician." You're hiring the level of electrical engineering behind major
-                        projects,
-                        now available to your home, your business, or your industry, here in the Greater Toronto Area.
-                    </p>
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+                <!-- Left: copy -->
+                <div>
+                    <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-6 text-dark reveal"
+                        data-i18n="about.title">Who's Behind JFLM</h2>
+                    <div class="space-y-4 text-textSoft">
+                        <p class="reveal reveal-delay-1" data-i18n="about.p1">JFLM Business Solutions was born from a
+                            25-year journey in the electrical trade. Our founder is a Master Electrician, the highest
+                            certification in the profession in Ontario, who built a career on large-scale projects and
+                            critical infrastructure before founding JFLM.</p>
+                        <p class="reveal reveal-delay-2" data-i18n="about.p2">That experience includes public transit,
+                            telecommunications, and large-scale technology projects: environments where there's no room
+                            for error. It's exactly that standard of rigour, safety, and precision that we apply to
+                            every
+                            JFLM job, from a pot light in a home to the electrical system of an industrial facility.</p>
+                        <blockquote class="quote-block font-normal reveal reveal-delay-3" data-i18n="about.p3">The
+                            difference
+                            is
+                            simple: you're not hiring "an electrician." You're hiring the level of electrical
+                            engineering
+                            behind major projects, now available to your home, your business, or your industry, here in
+                            the Greater Toronto Area.</blockquote>
+                    </div>
                 </div>
-                <p class="mt-8 text-xs uppercase tracking-wide text-textSoft font-heading font-semibold"
-                    data-i18n="about.creds">Master Electrician (ME #6011198) · ECRA/ESA Licensed #7016448 · 25 years ·
-                    1,500+ jobs · Residential · Commercial · Industrial</p>
+
+                <!-- Right: team-at-work image (no identifiable face — founder rule) -->
+                <!-- [[PROJECT-PHOTOS]] replace with a real JFLM team photo (North-American context). -->
+                <div class="relative reveal reveal-delay-2">
+                    <!-- Decorative dot grid (brand signature) -->
+                    <div class="dot-grid absolute -top-6 -right-6 w-28 h-28 opacity-25 pointer-events-none"></div>
+                    <div class="img-zoom relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80&fit=crop"
+                            alt="Electrical team working on a North-American installation"
+                            class="w-full h-full object-cover" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/30 to-transparent"></div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -1126,67 +1389,82 @@
     <!-- ============================================================= -->
     <section class="bg-bgAlt section-anchor">
         <div class="max-w-3xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
-            <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-8 text-dark text-center"
+            <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-8 text-dark text-center"
                 data-i18n="faq.title">Frequently Asked Questions</h2>
             <div class="space-y-3" id="faq">
                 <details class="card-lift bg-white rounded-xl p-5 shadow-card reveal" open>
-                    <summary class="font-heading font-bold cursor-pointer flex items-center justify-between gap-3"
-                        data-i18n="faq.q1">Are you licensed and insured?<i
-                            class="faq-icon fa-solid fa-plus text-primary shrink-0"></i></summary>
+                    <summary
+                        class="faq-summary font-heading font-bold cursor-pointer flex items-center justify-between gap-3">
+                        <span data-i18n="faq.q1">Are you licensed and insured?</span><i
+                            class="faq-icon fa-solid fa-chevron-down text-primary shrink-0"></i>
+                    </summary>
                     <p class="text-sm text-textSoft mt-3" data-i18n="faq.a1">Yes. JFLM is led by a Master Electrician
-                        (ME #6011198) and is an ECRA/ESA licensed contractor (#7016448), fully insured. That means work
-                        done within the law and your insurance protected.</p>
+                        (ME #6011198) and is an ECRA/ESA licensed contractor (#7016448), fully insured.</p>
                 </details>
                 <details class="card-lift bg-white rounded-xl p-5 shadow-card reveal reveal-delay-1">
-                    <summary class="font-heading font-bold cursor-pointer flex items-center justify-between gap-3"
-                        data-i18n="faq.q2">Do you really work 24/7?<i
-                            class="faq-icon fa-solid fa-plus text-primary shrink-0"></i></summary>
+                    <summary
+                        class="faq-summary font-heading font-bold cursor-pointer flex items-center justify-between gap-3">
+                        <span data-i18n="faq.q2">Do you really work 24/7?</span><i
+                            class="faq-icon fa-solid fa-chevron-down text-primary shrink-0"></i>
+                    </summary>
                     <p class="text-sm text-textSoft mt-3" data-i18n="faq.a2">Yes, for real. Electrical emergencies are
                         handled any time, every day, across the GTA. When you call, you speak to a professional, not a
                         voicemail.</p>
                 </details>
                 <details class="card-lift bg-white rounded-xl p-5 shadow-card reveal reveal-delay-2">
-                    <summary class="font-heading font-bold cursor-pointer flex items-center justify-between gap-3"
-                        data-i18n="faq.q3">Which areas do you serve?<i
-                            class="faq-icon fa-solid fa-plus text-primary shrink-0"></i></summary>
+                    <summary
+                        class="faq-summary font-heading font-bold cursor-pointer flex items-center justify-between gap-3">
+                        <span data-i18n="faq.q3">Which areas do you serve?</span><i
+                            class="faq-icon fa-solid fa-chevron-down text-primary shrink-0"></i>
+                    </summary>
                     <p class="text-sm text-textSoft mt-3" data-i18n="faq.a3">The entire Greater Toronto Area. If there's
                         any travel cost for your location, you'll be told before we begin, with no surprises.</p>
                 </details>
                 <details class="card-lift bg-white rounded-xl p-5 shadow-card reveal reveal-delay-3">
-                    <summary class="font-heading font-bold cursor-pointer flex items-center justify-between gap-3"
-                        data-i18n="faq.q4">Do you handle the ESA permit and inspection?<i
-                            class="faq-icon fa-solid fa-plus text-primary shrink-0"></i></summary>
+                    <summary
+                        class="faq-summary font-heading font-bold cursor-pointer flex items-center justify-between gap-3">
+                        <span data-i18n="faq.q4">Do you handle the ESA permit and inspection?</span><i
+                            class="faq-icon fa-solid fa-chevron-down text-primary shrink-0"></i>
+                    </summary>
                     <p class="text-sm text-textSoft mt-3" data-i18n="faq.a4">Yes. When the job requires it, we file the
                         ESA notification and follow through the inspection. You get work done to code and the correct
                         documentation.</p>
                 </details>
                 <details class="card-lift bg-white rounded-xl p-5 shadow-card reveal reveal-delay-4">
-                    <summary class="font-heading font-bold cursor-pointer flex items-center justify-between gap-3"
-                        data-i18n="faq.q5">I received an ESA defect notice. Can you fix it?<i
-                            class="faq-icon fa-solid fa-plus text-primary shrink-0"></i></summary>
+                    <summary
+                        class="faq-summary font-heading font-bold cursor-pointer flex items-center justify-between gap-3">
+                        <span data-i18n="faq.q5">I received an ESA defect notice. Can you fix it?</span><i
+                            class="faq-icon fa-solid fa-chevron-down text-primary shrink-0"></i>
+                    </summary>
                     <p class="text-sm text-textSoft mt-3" data-i18n="faq.a5">Yes, it's one of our specialties. We
                         correct the deficiencies within the deadline and take it to re-inspection until you have the
                         Certificate of Acceptance. The sooner you call, the better.</p>
                 </details>
                 <details class="card-lift bg-white rounded-xl p-5 shadow-card reveal reveal-delay-5">
-                    <summary class="font-heading font-bold cursor-pointer flex items-center justify-between gap-3"
-                        data-i18n="faq.q6">How long will my property be without power?<i
-                            class="faq-icon fa-solid fa-plus text-primary shrink-0"></i></summary>
+                    <summary
+                        class="faq-summary font-heading font-bold cursor-pointer flex items-center justify-between gap-3">
+                        <span data-i18n="faq.q6">How long will my property be without power?</span><i
+                            class="faq-icon fa-solid fa-chevron-down text-primary shrink-0"></i>
+                    </summary>
                     <p class="text-sm text-textSoft mt-3" data-i18n="faq.a6">It depends on the job, but we plan for
                         minimal disruption and tell you what to expect before we start.</p>
                 </details>
                 <details class="card-lift bg-white rounded-xl p-5 shadow-card reveal">
-                    <summary class="font-heading font-bold cursor-pointer flex items-center justify-between gap-3"
-                        data-i18n="faq.q7">How much does it cost? Do you give quotes?<i
-                            class="faq-icon fa-solid fa-plus text-primary shrink-0"></i></summary>
+                    <summary
+                        class="faq-summary font-heading font-bold cursor-pointer flex items-center justify-between gap-3">
+                        <span data-i18n="faq.q7">How much does it cost? Do you give quotes?</span><i
+                            class="faq-icon fa-solid fa-chevron-down text-primary shrink-0"></i>
+                    </summary>
                     <p class="text-sm text-textSoft mt-3" data-i18n="faq.a7">Yes, free and transparent quotes, with no
                         hidden fees. The price varies by service, so talk to us and we'll explain everything clearly.
                     </p>
                 </details>
                 <details class="card-lift bg-white rounded-xl p-5 shadow-card reveal reveal-delay-1">
-                    <summary class="font-heading font-bold cursor-pointer flex items-center justify-between gap-3"
-                        data-i18n="faq.q8">Do you do residential, commercial, and industrial?<i
-                            class="faq-icon fa-solid fa-plus text-primary shrink-0"></i></summary>
+                    <summary
+                        class="faq-summary font-heading font-bold cursor-pointer flex items-center justify-between gap-3">
+                        <span data-i18n="faq.q8">Do you do residential, commercial, and industrial?</span><i
+                            class="faq-icon fa-solid fa-chevron-down text-primary shrink-0"></i>
+                    </summary>
                     <p class="text-sm text-textSoft mt-3" data-i18n="faq.a8">All three. From a repair in a home to the
                         automation of an industrial facility, with the same Master Electrician leading the way.</p>
                 </details>
@@ -1197,10 +1475,10 @@
     <!-- ============================================================= -->
     <!-- 14. FINAL CTA + CONTACT -->
     <!-- ============================================================= -->
-    <section id="contact" class="bg-dark text-white section-anchor">
+    <section id="contact" class="bg-dark text-white section-anchor rounded-t-[3rem]">
         <div class="max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20 grid lg:grid-cols-2 gap-10">
             <div>
-                <h2 class="font-heading font-extrabold text-3xl lg:text-4xl mb-3" data-i18n="contact.title">Let's Sort
+                <h2 class="font-heading font-extrabold text-[28px] lg:text-4xl mb-3" data-i18n="contact.title">Let's Sort
                     Out Your Electrical, The Right Way</h2>
                 <p class="text-white/80 mb-8" data-i18n="contact.subtitle">Request a free quote or call now. We respond
                     fast.</p>
@@ -1212,6 +1490,9 @@
                         class="flex items-center gap-3 hover:text-primary transition"><i
                             class="fa-brands fa-whatsapp text-primary w-5"></i><span><strong>WhatsApp:</strong> (647)
                             981-3334</span></a>
+                    <a href="https://www.instagram.com/jflm.business.solutions/" target="_blank" rel="noopener"
+                        class="flex items-center gap-3 hover:text-primary transition"><i
+                            class="fa-brands fa-instagram text-primary w-5"></i><span>Instagram</span></a>
                     <a href="mailto:businesssolutionsjflm@gmail.com"
                         class="flex items-center gap-3 hover:text-primary transition"><i
                             class="fa-solid fa-envelope text-primary w-5"></i><span>businesssolutionsjflm@gmail.com</span></a>
@@ -1258,14 +1539,15 @@
     <!-- 15. FOOTER -->
     <!-- ============================================================= -->
     <footer class="bg-dark text-white/80 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
-            <div class="col-span-2 lg:col-span-1">
-                <img src="/public/images/logomarca-jflm-vermelho-horizontal-semfundo.png" alt="JFLM Business Solutions"
-                    class="h-9 mb-4 rounded-sm">
-                <p class="text-white/60" data-i18n="footer.tagline">Licensed Master Electrician. Residential,
-                    commercial, and industrial across the GTA.</p>
+        <div
+            class="max-w-7xl mx-auto px-4 lg:px-6 py-12 grid grid-cols-1 sm:grid-cols-[1.6fr_1fr_1fr] gap-10 lg:gap-20 text-sm sm:text-left text-center">
+            <div class="lg:-ml-14 sm:text-left text-center">
+                <img src="/public/images/logomarca-jflm-quadrada-semfundo.png" alt="JFLM Business Solutions"
+                    class="h-20 sm:h-28 mb-4 rounded-sm sm:mx-0 mx-auto">
+                <p class="text-white/60 italic" data-i18n="footer.tagline">Your trusted partner for all electrical
+                    needs!</p>
             </div>
-            <div>
+            <div class="sm:text-left text-center">
                 <h4 class="font-heading font-bold text-white mb-3" data-i18n="footer.linksTitle">Quick Links</h4>
                 <ul class="space-y-2">
                     <li><a href="#services" class="hover:text-primary" data-i18n="nav.services">Services</a></li>
@@ -1276,33 +1558,20 @@
                     <li><a href="#contact" class="hover:text-primary" data-i18n="nav.contact">Contact</a></li>
                 </ul>
             </div>
-            <div>
-                <h4 class="font-heading font-bold text-white mb-3" data-i18n="footer.contactTitle">Contact</h4>
-                <ul class="space-y-2">
-                    <li><a href="tel:+16479813334" class="hover:text-primary">(647) 981-3334</a></li>
-                    <li><a href="mailto:businesssolutionsjflm@gmail.com"
-                            class="hover:text-primary break-all">businesssolutionsjflm@gmail.com</a></li>
-                    <li data-i18n="footer.area">Greater Toronto Area, ON</li>
-                    <li data-i18n="footer.hours">Mon–Fri 8am–6pm · Sat 9am–2pm · Emergency 24/7</li>
-                </ul>
-            </div>
-            <div>
+            <div class="sm:text-left text-center">
                 <h4 class="font-heading font-bold text-white mb-3" data-i18n="footer.credsTitle">Credentials</h4>
                 <ul class="space-y-2 text-white/60">
                     <li>Master Electrician · ME #6011198</li>
                     <li>ECRA/ESA Licensed · #7016448</li>
                     <li data-i18n="footer.insured">Fully insured</li>
-                    <li class="pt-1"><a href="https://www.instagram.com/jflm.business.solutions/" target="_blank"
-                            rel="noopener" class="hover:text-primary"><i class="fa-brands fa-instagram"></i>
-                            Instagram</a></li>
                 </ul>
             </div>
         </div>
         <div class="border-t border-white/10">
-            <div
-                class="max-w-7xl mx-auto px-4 lg:px-6 py-5 text-xs text-white/50 flex flex-col sm:flex-row justify-between gap-2">
+            <div class="max-w-7xl mx-auto px-4 lg:px-6 py-5 text-xs text-white/50 flex flex-col items-center gap-1">
                 <span data-i18n="footer.copyright">© 2026 JFLM Business Solutions. All rights reserved.</span>
-                <span data-i18n="footer.serving">Serving the Greater Toronto Area.</span>
+                <span><span data-i18n="footer.credit">Developed by</span> <a href="https://wa.me/5548988663609"
+                        target="_blank" rel="noopener" class="hover:text-primary transition">Jackson Marques</a></span>
             </div>
         </div>
     </footer>
@@ -1321,23 +1590,24 @@
                 "hero.h1b": "Home, Business, or Industry", "hero.h1c": ".",
                 "hero.sub": "JFLM is led by a Master Electrician with 25 years of experience on large-scale and critical infrastructure projects. We bring that same standard to every residential, commercial, and industrial job across the Greater Toronto Area : done to code, fully inspected, and completely safe. Available 24/7 when you need us most.",
                 "hero.ctaPrimary": "Get a Free Quote", "hero.ctaSecondary": "Call 24/7 · (647) 981-3334",
-                "hero.trustline": "Master Electrician (ME #6011198) · ECRA/ESA Licensed #7016448 · Fully Insured · 1,500+ jobs completed",
+                "hero.trustline": "Master Electrician (ME #6011198) · ECRA/ESA Licensed #7016448 · Fully Insured · +1.500 jobs completed",
                 "trust.licensed": "ECRA/ESA Licensed", "trust.pillars": "Residential · Commercial · Industrial",
-                "trust.emergency": "24/7 Emergency", "trust.emergencySub": "We actually answer",
                 "trust.jobs": "1,500+ jobs", "trust.jobsSub": "25 years · across the GTA",
                 "projects.text": "A standard built on large-scale projects : public transit, telecommunications, and technology: now at the service of your property.",
                 "problem.title": "The Electrical Problem You Don't See ",
                 "problem.titleRed": "(Until It's Too Late)",
                 "problem.p1": "Most electrical failures don't warn you. A loose connection, an overloaded panel, or an out-of-code installation can go unnoticed for months, until they turn into a fire, a loss, or a failed ESA inspection.",
-                "problem.p2a": "And the worst part isn't always the problem itself. It's finding out, too late, that whoever did the work wasn't licensed, and that this can",
-                "problem.p2b": "void your insurance", "problem.p2c": " and leave you with the entire bill.",
+                "problem.p2a": "And the worst part isn't always the problem itself, it's finding out too late that whoever did the work wasn't licensed, and that this can",
+                "problem.p2b": " void your insurance", "problem.p2c": " and leave you with the entire bill.",
                 "problem.s1": "Breakers that trip frequently", "problem.s2": "Lights that flicker for no reason",
                 "problem.s3": "Hot outlets, scorch marks, or a burning smell", "problem.s4": "Old wiring (knob-and-tube or aluminum)",
                 "problem.s5": "An ESA defect notice in hand", "problem.s6": "A panel that can't handle new equipment or an EV charger",
                 "problem.bridge": "Each of these signs has a cause and a solution done the right way. That's exactly where JFLM comes in.",
                 "problem.cta": "Book an Assessment",
+                "problem.badgeTitle": "Out-of-code installations",
+                "problem.badgeDesc": "can void your insurance and result in failed inspections",
                 "solution.title": "A Master Electrician on Every Detail, From Plan to Inspection",
-                "solution.subtitle": "From residential to industrial, with the same standard as someone who has worked on large-scale projects.",
+                "solution.subtitle": "From industrial to residential, with the same standard as someone who has worked on large-scale projects.",
                 "solution.p1": "JFLM is led by a Master Electrician with 25 years of experience, the highest level of electrical certification in Ontario. The same rigour applied to large-scale and critical infrastructure projects is what goes into your home, your business, or your industry.",
                 "solution.p2": "We don't improvise and we don't cut corners. Every job is done within the Ontario Electrical Safety Code, with ESA notification when required and the inspection that protects your property and your insurance.",
                 "solution.c1t": "Done to Code", "solution.c1d": "Every job follows the Ontario Electrical Safety Code and passes ESA inspection where applicable.",
@@ -1353,7 +1623,8 @@
                 "services.indIntro": "The standard of someone who has worked on large-scale projects and critical infrastructure.",
                 "services.cta": "Don't See Your Service? Talk to Us",
                 "svc.panel.t": "Electrical Panel Upgrades", "svc.panel.d": "Your old panel limits your home and is a hazard. We upgrade to 200A safely and with inspection.",
-                "svc.ev.t": "EV Charger Installation", "svc.ev.d": "Certified installation, including checking whether your panel can handle the load.",
+                "svc.ev.t": "EV Charger Installation", "svc.ev.d": "Certified installation of EV chargers at home, for sustainable energy and convenience, including checking whether your panel can handle the load.",
+                "svc.custom.t": "Custom Home Solutions", "svc.custom.d": "Complete electrical design and build for custom homes, tailored to each client's unique needs and preferences.",
                 "svc.rewire.t": "Rewiring & Repairs", "svc.rewire.d": "Old wiring is a fire and insurance risk. We replace it with complete safety.",
                 "svc.light.t": "Lighting, Pot Lights & Automation", "svc.light.d": "Flawless finish and the right lighting to add value to your property.",
                 "svc.gen.t": "Generators (Backup Power)", "svc.gen.d": "Your home never stops. Generator with automatic transfer switch, installed to code.",
@@ -1361,7 +1632,6 @@
                 "svc.reno.t": "Renovations & Additions", "svc.reno.d": "Basement, hot tub, pool, outdoor lighting, with wiring ready for your renovation.",
                 "svc.compower.t": "Commercial Power & Lighting", "svc.compower.d": "Power distribution, LED retrofit, and emergency lighting for your location.",
                 "svc.maint.t": "Preventative Maintenance", "svc.maint.d": "Thermographic inspection and testing that prevent the breakdown before it stops your business.",
-                "svc.emerg.t": "24/7 Emergency Service", "svc.emerg.d": "Power outage, short, or after-hours failure? We answer for real, any time.",
                 "svc.data.t": "Network & Security Cameras", "svc.data.d": "Structured cabling and CCTV to protect and connect your operation.",
                 "svc.comev.t": "EV Chargers for Business", "svc.comev.d": "Charging stations for fleets, customers, or staff, installed to code.",
                 "svc.dist.t": "Power Distribution (1 & 3-Phase)", "svc.dist.d": "Design and installation of power systems for industry and large-scale projects.",
@@ -1376,21 +1646,21 @@
                 "esa.step4": "We schedule the ESA re-inspection", "esa.step5": "You receive the Certificate of Acceptance",
                 "esa.reinforce": "Bought a property with an electrical issue? Previous work failed? We take it on and bring it up to code.",
                 "esa.ctaPrimary": "Send My Defect Notice", "esa.ctaSecondary": "Call Now · (647) 981-3334",
-                "why.title": "Why Trust Your Electrical Work to JFLM", "why.subtitle": "The questions you'd ask before hiring, answered clearly.",
-                "why.c1t": "Clear Quote, No Surprises", "why.c1d": "You get a transparent quote before any work begins. No hidden fees, no inflated bill at the end. The price of a Master Electrician is the price of doing it right, once.",
-                "why.c2t": "Truly 24/7", "why.c2d": "Emergencies have no schedule. When you call, we answer: late nights, weekends, holidays. It's not a marketing promise, it's how we work.",
-                "why.c3t": "We Cover the Entire GTA", "why.c3d": "From your home to your warehouse, we cover the whole Greater Toronto Area. You'll know up front if there's any travel cost, with no surprises.",
-                "why.c4t": "Permit & Inspection on Us", "why.c4d": "We handle the ESA notification and inspection when required. You get work done to code and the documentation that protects your property and your insurance.",
-                "why.c5t": "Planned for Minimal Downtime", "why.c5d": "We assess first and tell you exactly what to expect. We work to restore your power as soon as possible, fully tested and safe.",
-                "why.credT": "Credentials That Speak",
-                "reviews.title": "What Clients Say About JFLM", "reviews.subtitle": "Real results, from real properties across the GTA.",
+                "why.title": "Why Trust Your Electrical Work to JFLM", "why.subtitle": "We're not just another electrician. See the level of engineering behind every job.",
+                "why.strip24": "Truly 24/7, when you call, we answer.",
+                "why.stripScale": "1,500+ jobs · 25 years across the GTA.",
+                "partners.subtitle": "Our founding Master Electrician brings experience on projects for renowned companies in technology, telecommunications, and the automotive sector, the same standard now at the service of your property.",
+                "partners.c1t": "Data Centers & Technology", "partners.c1d": "Partnering with Microsoft Data Center on innovative projects that enhance data management and sustainability.",
+                "partners.c2t": "Telecommunications", "partners.c2d": "Partnering with Rogers, providing advanced solutions to support telecommunications infrastructure.",
+                "partners.c3t": "Major Automotive Dealerships", "partners.c3d": "Partnering with major dealerships such as Hyundai, GMC, Toyota, and Auto Park to deliver cutting-edge services.",
+                "partners.reinforce": "The experience of those who have no margin for error, now in your home, business, or industry.",
+                "reviews.title": "What Clients Say About JFLM", "reviews.subtitle": "Testimonials from those who trusted our work!",
                 "reviews.q1": "\"I called at 11 PM because the main breaker wouldn't reset. They answered right away and fixed it that night. True professionals.\"",
                 "reviews.a1": "Residential Client, Mississauga",
                 "reviews.q2": "\"I needed a panel upgrade to install my EV charger. They explained everything, did it cleanly, and it passed inspection with no issues.\"",
                 "reviews.a2": "Residential Client, Brampton",
                 "reviews.q3": "\"They've handled the electrical maintenance for our operation for months. We've never had a shutdown because of it. Highly recommend.\"",
                 "reviews.a3": "Commercial Client, Vaughan",
-                "reviews.galleryTitle": "Recent Work", "reviews.photoPh": "Real project photo",
                 "process.title": "Simple, Clear, and Hassle-Free", "process.subtitle": "From first contact to the final certificate, you always know what comes next.",
                 "process.s1t": "Contact & Assessment", "process.s1d": "You call or message on WhatsApp. We understand what you need and, when necessary, assess on site.",
                 "process.s2t": "Transparent Quote", "process.s2d": "You get a clear quote, with scope and timeline. No fine print.",
@@ -1404,10 +1674,10 @@
                 "about.title": "Who's Behind JFLM",
                 "about.p1": "JFLM Business Solutions was born from a 25-year journey in the electrical trade. Our founder is a Master Electrician, the highest certification in the profession in Ontario, who built a career on large-scale projects and critical infrastructure before founding JFLM.",
                 "about.p2": "That experience includes public transit, telecommunications, and large-scale technology projects: environments where there's no room for error. It's exactly that standard of rigour, safety, and precision that we apply to every JFLM job, from a pot light in a home to the electrical system of an industrial facility.",
-                "about.p3": "The difference is simple: you're not hiring \"an electrician.\" You're hiring the level of electrical engineering behind major projects, now available to your home, your business, or your industry, here in the Greater Toronto Area.",
+                "about.p3": "\"The difference is simple: you're not hiring 'an electrician.' You're hiring the level of electrical engineering behind major projects, now available to your home, your business, or your industry, here in the Greater Toronto Area.\"",
                 "about.creds": "Master Electrician (ME #6011198) · ECRA/ESA Licensed #7016448 · 25 years · 1,500+ jobs · Residential · Commercial · Industrial",
                 "faq.title": "Frequently Asked Questions",
-                "faq.q1": "Are you licensed and insured?", "faq.a1": "Yes. JFLM is led by a Master Electrician (ME #6011198) and is an ECRA/ESA licensed contractor (#7016448), fully insured. That means work done within the law and your insurance protected.",
+                "faq.q1": "Are you licensed and insured?", "faq.a1": "Yes. JFLM is led by a Master Electrician (ME #6011198) and is an ECRA/ESA licensed contractor (#7016448), fully insured.",
                 "faq.q2": "Do you really work 24/7?", "faq.a2": "Yes, for real. Electrical emergencies are handled any time, every day, across the GTA. When you call, you speak to a professional, not a voicemail.",
                 "faq.q3": "Which areas do you serve?", "faq.a3": "The entire Greater Toronto Area. If there's any travel cost for your location, you'll be told before we begin, with no surprises.",
                 "faq.q4": "Do you handle the ESA permit and inspection?", "faq.a4": "Yes. When the job requires it, we file the ESA notification and follow through the inspection. You get work done to code and the correct documentation.",
@@ -1420,10 +1690,10 @@
                 "form.name": "Your name", "form.phone": "Your phone / WhatsApp", "form.optDefault": "Type of service…",
                 "form.optRes": "Residential", "form.optCom": "Commercial", "form.optInd": "Industrial", "form.optEmerg": "Emergency", "form.optEsa": "ESA Correction", "form.optOther": "Other",
                 "form.msg": "Briefly tell us what you need (optional)", "form.submit": "Request My Free Quote", "form.trust": "No obligation. Fast response. Service by a licensed professional.",
-                "footer.tagline": "Licensed Master Electrician. Residential, commercial, and industrial across the GTA.",
+                "footer.tagline": "Your trusted partner for all electrical needs!",
                 "footer.linksTitle": "Quick Links", "footer.contactTitle": "Contact", "footer.credsTitle": "Credentials",
                 "footer.area": "Greater Toronto Area, ON", "footer.hours": "Mon–Fri 8am–6pm · Sat 9am–2pm · Emergency 24/7",
-                "footer.insured": "Fully insured", "footer.copyright": "© 2026 JFLM Business Solutions. All rights reserved.", "footer.serving": "Serving the Greater Toronto Area."
+                "footer.insured": "Fully insured", "footer.copyright": "© 2026 JFLM Business Solutions. All rights reserved.", "footer.credit": "Developed by"
             },
             pt: {
                 "nav.services": "Serviços", "nav.why": "Por que a JFLM", "nav.esa": "Correções ESA",
@@ -1432,26 +1702,27 @@
                 "hero.badge": "Master Electrician · Licenciado e Segurado · GTA",
                 "hero.h1a": "25 Anos de Engenharia Elétrica de Alto Nível à Disposição da Sua ",
                 "hero.h1b": "Casa, Empresa ou Indústria", "hero.h1c": ".",
-                "hero.sub": "A JFLM é liderada por um Master Electrician com 25 anos de experiência em projetos de grande porte e infraestrutura crítica. Levamos esse mesmo padrão a cada serviço residencial, comercial e industrial na Greater Toronto Area : feito dentro das normas da ESA, com inspeção e total segurança. Disponível 24/7 quando você mais precisa.",
+                "hero.sub": "A JFLM é liderada por um Master Electrician com vasta experiência em projetos de grande porte e infraestrutura crítica. Levamos esse mesmo padrão a cada serviço residencial, comercial e industrial na Greater Toronto Area : feito dentro das normas da ESA, com inspeção e total segurança. Disponível 24/7 quando você mais precisa.",
                 "hero.ctaPrimary": "Solicitar Orçamento Grátis", "hero.ctaSecondary": "Emergência 24/7 · (647) 981-3334",
                 "hero.trustline": "Master Electrician (ME #6011198) · Licenciado ECRA/ESA #7016448 · Totalmente Segurado · +1.500 serviços realizados",
                 "trust.licensed": "Licenciado ECRA/ESA", "trust.pillars": "Residencial · Comercial · Industrial",
-                "trust.emergency": "Emergência 24/7", "trust.emergencySub": "A gente atende de verdade",
                 "trust.jobs": "+1.500 serviços", "trust.jobsSub": "25 anos · em toda a GTA",
                 "projects.text": "Um padrão construído em projetos de grande porte : transporte público, telecomunicações e tecnologia: agora à disposição da sua propriedade.",
                 "problem.title": "O Problema Elétrico Que Você Não Vê ",
                 "problem.titleRed": "(Até Ser Tarde Demais)",
 
                 "problem.p1": "A maioria das falhas elétricas não avisa. Uma conexão malfeita, um painel sobrecarregado ou uma instalação fora da norma podem passar meses despercebidos, até virarem incêndio, prejuízo ou uma reprovação na inspeção da ESA.",
-                "problem.p2a": "E o pior nem sempre é o problema em si. É descobrir tarde demais, que quem fez o serviço não era licenciado, e que isso pode",
+                "problem.p2a": "E o pior nem sempre é o problema em si, é descobrir tarde demais que quem fez o serviço não era licenciado, e que isso pode",
                 "problem.p2b": " invalidar o seu seguro", "problem.p2c": " e te deixar com a conta inteira.",
                 "problem.s1": "Disjuntores que desarmam com frequência", "problem.s2": "Luzes que piscam ou oscilam sem motivo",
                 "problem.s3": "Tomadas quentes, manchadas ou com cheiro de queimado", "problem.s4": "Fiação antiga (knob-and-tube ou alumínio)",
                 "problem.s5": "Um aviso de deficiência (defect notice) da ESA em mãos", "problem.s6": "Painel que não aguenta novos equipamentos ou EV charger",
                 "problem.bridge": "Cada um desses sinais tem uma causa e uma solução feita do jeito certo. É exatamente aí que a JFLM entra.",
                 "problem.cta": "Agendar uma Avaliação",
+                "problem.badgeTitle": "Instalações fora da norma",
+                "problem.badgeDesc": "podem invalidar seu seguro e resultar em inspeção reprovada",
                 "solution.title": "Um Master Electrician Cuidando de Cada Detalhe, Do Projeto à Inspeção",
-                "solution.subtitle": "Do residencial ao industrial, com o mesmo padrão de quem já trabalhou em projetos de grande porte.",
+                "solution.subtitle": "Do industrial ao residencial, com o mesmo padrão de quem já trabalhou em projetos de grande porte.",
                 "solution.p1": "A JFLM é liderada por um Master Electrician com 25 anos de experiência, o nível mais alto de certificação elétrica em Ontario. Esse mesmo rigor que se aplica a projetos de grande porte e infraestrutura crítica é o que entra na sua casa, no seu comércio ou na sua indústria.",
                 "solution.p2": "Não improvisamos e não cortamos caminho. Cada serviço é feito dentro do Ontario Electrical Safety Code, com a notificação à ESA quando exigida e a inspeção que protege o seu imóvel e o seu seguro.",
                 "solution.c1t": "Feito dentro da norma", "solution.c1d": "Todo trabalho segue o Ontario Electrical Safety Code e passa pela inspeção da ESA quando aplicável.",
@@ -1467,7 +1738,8 @@
                 "services.indIntro": "O padrão de quem já trabalhou em projetos de grande porte e infraestrutura crítica.",
                 "services.cta": "Não Achou o Seu Serviço? Fale com a Gente",
                 "svc.panel.t": "Upgrade de Painel Elétrico", "svc.panel.d": "Seu painel antigo limita a casa e é risco. Atualizamos para 200A com segurança e inspeção.",
-                "svc.ev.t": "Carregador de Carro Elétrico (EV)", "svc.ev.d": "Instalação certificada, com a verificação se o seu painel aguenta a carga.",
+                "svc.ev.t": "Carregador de Carro Elétrico (EV)", "svc.ev.d": "Instalação certificada de carregadores EV em residências, para energia sustentável e conveniência, com a verificação se o seu painel aguenta a carga.",
+                "svc.custom.t": "Casas Sob Medida (Custom Homes)", "svc.custom.d": "Projeto e execução elétrica completa de casas sob medida, adaptados às necessidades e ao gosto de cada cliente.",
                 "svc.rewire.t": "Refação de Fiação e Reparos", "svc.rewire.d": "Fiação antiga é risco de incêndio e de seguro. Trocamos com segurança total.",
                 "svc.light.t": "Iluminação, Pot Lights e Automação", "svc.light.d": "Acabamento impecável e a iluminação certa para valorizar o seu imóvel.",
                 "svc.gen.t": "Geradores (Backup de Energia)", "svc.gen.d": "Sua casa nunca para. Gerador com transfer switch automático, instalado na norma.",
@@ -1475,7 +1747,6 @@
                 "svc.reno.t": "Reformas e Ampliações", "svc.reno.d": "Basement, hot tub, piscina, iluminação externa, com fiação pronta para a sua reforma.",
                 "svc.compower.t": "Energia e Iluminação Comercial", "svc.compower.d": "Distribuição de energia, LED retrofit e iluminação de emergência para o seu ponto.",
                 "svc.maint.t": "Manutenção Preventiva", "svc.maint.d": "Inspeção termográfica e testes que evitam a pane antes que ela pare o seu negócio.",
-                "svc.emerg.t": "Atendimento de Emergência 24/7", "svc.emerg.d": "Apagão, curto ou pane fora de hora? A gente atende de verdade, a qualquer hora.",
                 "svc.data.t": "Rede e Câmeras de Segurança", "svc.data.d": "Cabeamento estruturado e CCTV para proteger e conectar a sua operação.",
                 "svc.comev.t": "Carregadores EV para Empresas", "svc.comev.d": "Estações de recarga para frota, clientes ou colaboradores, instaladas na norma.",
                 "svc.dist.t": "Distribuição de Energia (1 e 3 fases)", "svc.dist.d": "Projeto e instalação de sistemas de potência para indústria e grande porte.",
@@ -1490,21 +1761,21 @@
                 "esa.step4": "Agendamos a re-inspeção da ESA", "esa.step5": "Você recebe o Certificate of Acceptance",
                 "esa.reinforce": "Comprou um imóvel com pendência elétrica? Obra anterior reprovada? A gente assume e regulariza.",
                 "esa.ctaPrimary": "Enviar Meu Defect Notice", "esa.ctaSecondary": "Ligar Agora · (647) 981-3334",
-                "why.title": "Por Que Confiar a Sua Elétrica à JFLM", "why.subtitle": "As perguntas que você faria antes de contratar, respondidas com clareza.",
-                "why.c1t": "Orçamento Claro, Sem Surpresa", "why.c1d": "Você recebe um orçamento transparente antes de qualquer trabalho. Sem taxa oculta, sem conta inflada no final. O preço de um Master Electrician é o preço de fazer certo uma vez só.",
-                "why.c2t": "24/7 de Verdade", "why.c2d": "Emergência não tem hora. Quando você liga, a gente atende — madrugada, fim de semana, feriado. Não é promessa de marketing, é como trabalhamos.",
-                "why.c3t": "Atendemos Toda a GTA", "why.c3d": "Da sua casa ao seu galpão, cobrimos a Greater Toronto Area inteira. Você sabe desde o início se há qualquer custo de deslocamento, sem sustos.",
-                "why.c4t": "Permit e Inspeção por Nossa Conta", "why.c4d": "Cuidamos da notificação à ESA e da inspeção quando exigidas. Você fica com o trabalho feito na norma e a documentação que protege o seu imóvel e o seu seguro.",
-                "why.c5t": "Planejamos para o Mínimo de Interrupção", "why.c5d": "Avaliamos antes e te dizemos exatamente o que esperar. Trabalhamos para devolver a sua energia o quanto antes — com tudo testado e seguro.",
-                "why.credT": "Credenciais Que Falam",
-                "reviews.title": "O Que Dizem Quem Já Contratou a JFLM", "reviews.subtitle": "Resultados reais, em imóveis reais por toda a GTA.",
+                "why.title": "Por Que Confiar a Sua Elétrica à JFLM", "why.subtitle": "Não somos só mais um eletricista. Veja o nível de engenharia por trás de cada serviço.",
+                "why.strip24": "24/7 de verdade, quando você liga, a gente atende.",
+                "why.stripScale": "+1.500 trabalhos · 25 anos em toda a GTA.",
+                "partners.subtitle": "Nosso Master Electrician fundador acumula experiência em projetos para empresas renomadas em tecnologia, telecomunicações e o setor automotivo, o mesmo padrão que agora está à disposição da sua propriedade.",
+                "partners.c1t": "Data Centers e Tecnologia", "partners.c1d": "Atuação com o Microsoft Data Center em projetos inovadores que aprimoram a gestão de dados e a sustentabilidade.",
+                "partners.c2t": "Telecomunicações", "partners.c2d": "Atuação com a Rogers, fornecendo soluções avançadas para a infraestrutura de telecomunicações.",
+                "partners.c3t": "Concessionárias de Grande Porte", "partners.c3d": "Atuação em concessionárias renomadas como Hyundai, GMC, Toyota e Auto Park, entregando serviços de ponta.",
+                "partners.reinforce": "A experiência de quem não tem margem para erro, agora na sua casa, empresa ou indústria.",
+                "reviews.title": "O Que Dizem Quem Já Contratou a JFLM", "reviews.subtitle": "Depoimentos de quem confiou em nosso trabalho!",
                 "reviews.q1": "\"Liguei às 23h porque o disjuntor principal não voltava. Atenderam na hora e resolveram naquela noite. Profissionais de verdade.\"",
                 "reviews.a1": "Cliente Residencial, Mississauga",
                 "reviews.q2": "\"Precisava de um upgrade de painel para instalar o carregador do meu carro. Explicaram tudo, fizeram limpo e passou na inspeção sem problema.\"",
                 "reviews.a2": "Cliente Residencial, Brampton",
                 "reviews.q3": "\"Cuidam da manutenção elétrica da nossa operação há meses. Nunca tivemos uma parada por causa disso. Recomendo.\"",
                 "reviews.a3": "Cliente Comercial, Vaughan",
-                "reviews.galleryTitle": "Trabalhos Recentes", "reviews.photoPh": "Foto de projeto real",
                 "process.title": "Simples, Claro e Sem Dor de Cabeça", "process.subtitle": "Do primeiro contato ao certificado final, você sempre sabe o que vem a seguir.",
                 "process.s1t": "Contato e Avaliação", "process.s1d": "Você liga ou manda o WhatsApp. A gente entende o que precisa e, quando necessário, faz a avaliação no local.",
                 "process.s2t": "Orçamento Transparente", "process.s2d": "Você recebe um orçamento claro, com escopo e prazo. Sem letras miúdas.",
@@ -1512,18 +1783,18 @@
                 "process.s4t": "Execução Limpa", "process.s4d": "Trabalho feito na norma, com cuidado, organização e o mínimo de interrupção.",
                 "process.s5t": "Inspeção e Garantia", "process.s5d": "Inspeção quando aplicável e a tranquilidade de saber que ficou seguro e certo.",
                 "process.cta": "Começar o Meu Projeto",
-                "emergency.tag": "Emergência Elétrica?", "emergency.title": "Apagão às 2h da Manhã? A Gente Atende, De Verdade.",
+                "emergency.tag": "Emergência Elétrica?", "emergency.title": "Apagão às 2h da Manhã? A Gente Atende de erdade.",
                 "emergency.text": "Curto-circuito, painel que não volta, cheiro de queimado, energia caída no meio da operação. Emergência elétrica não espera o horário comercial, e a gente também não. Ligue agora e fale com um profissional, a qualquer hora, todo dia.",
                 "emergency.ctaPrimary": "Ligar Agora", "emergency.ctaSecondary": "Chamar no WhatsApp", "emergency.micro": "Atendimento 24 horas · 7 dias por semana · Toda a GTA",
                 "about.title": "Quem Está Por Trás da JFLM",
                 "about.p1": "A JFLM Business Solutions nasceu de uma trajetória de 25 anos na elétrica. Nosso founder é um Master Electrician, a mais alta certificação da profissão em Ontario, que construiu a carreira em projetos de grande porte e infraestrutura crítica antes de fundar a JFLM.",
                 "about.p2": "Essa experiência inclui projetos de transporte público, telecomunicações e tecnologia de grande porte: ambientes onde não existe margem para erro. É exatamente esse padrão de rigor, segurança e precisão que aplicamos em cada serviço da JFLM, do pot light de uma casa ao sistema elétrico de uma indústria.",
-                "about.p3": "A diferença é simples: você não está contratando \"um eletricista\". Está contratando o nível de engenharia elétrica de grandes projetos, agora à disposição da sua casa, da sua empresa ou da sua indústria, aqui na Greater Toronto Area.",
+                "about.p3": "\"A diferença é simples: você não está contratando 'um eletricista'. Está contratando o nível de engenharia elétrica de grandes projetos, agora à disposição da sua casa, da sua empresa ou da sua indústria, aqui na Greater Toronto Area.\"",
                 "about.creds": "Master Electrician (ME #6011198) · Licenciado ECRA/ESA #7016448 · 25 anos · +1.500 serviços · Residencial · Comercial · Industrial",
                 "faq.title": "Perguntas Frequentes",
-                "faq.q1": "Vocês são licenciados e segurados?", "faq.a1": "Sim. A JFLM é liderada por um Master Electrician (ME #6011198) e é contratante licenciado pela ECRA/ESA (#7016448), totalmente segurado. Isso significa trabalho dentro da lei e o seu seguro protegido.",
+                "faq.q1": "Vocês são licenciados e segurados?", "faq.a1": "Sim. A JFLM é liderada por um Master Electrician (ME #6011198) e é contratante licenciado pela ECRA/ESA (#7016448), totalmente segurado.",
                 "faq.q2": "Atendem mesmo 24/7?", "faq.a2": "Sim, de verdade. Emergências elétricas são atendidas a qualquer hora, todos os dias, em toda a GTA. Quando você liga, fala com um profissional, não com uma caixa postal.",
-                "faq.q3": "Quais regiões vocês atendem?", "faq.a3": "Toda a Greater Toronto Area. Se houver qualquer custo de deslocamento para a sua localização, você é informado antes — sem surpresa.",
+                "faq.q3": "Quais regiões vocês atendem?", "faq.a3": "Toda a Greater Toronto Area. Se houver qualquer custo de deslocamento para a sua localização, você é informado antes, sem surpresa.",
                 "faq.q4": "Vocês cuidam do permit e da inspeção da ESA?", "faq.a4": "Sim. Quando o serviço exige, fazemos a notificação à ESA e acompanhamos a inspeção. Você recebe o trabalho na norma e a documentação correta.",
                 "faq.q5": "Recebi um defect notice da ESA. Vocês resolvem?", "faq.a5": "Sim, é uma das nossas especialidades. Corrigimos as deficiências dentro do prazo e levamos à re-inspeção até você ter o Certificate of Acceptance. Quanto antes você nos chamar, melhor.",
                 "faq.q6": "Quanto tempo meu imóvel fica sem energia?", "faq.a6": "Depende do serviço, mas planejamos para o mínimo de interrupção e te dizemos o que esperar antes de começar.",
@@ -1534,10 +1805,10 @@
                 "form.name": "Seu nome", "form.phone": "Seu telefone / WhatsApp", "form.optDefault": "Tipo de serviço…",
                 "form.optRes": "Residencial", "form.optCom": "Comercial", "form.optInd": "Industrial", "form.optEmerg": "Emergência", "form.optEsa": "Correção ESA", "form.optOther": "Outro",
                 "form.msg": "Conte rapidamente o que você precisa (opcional)", "form.submit": "Solicitar Meu Orçamento Grátis", "form.trust": "Sem compromisso. Resposta rápida. Atendimento por um profissional licenciado.",
-                "footer.tagline": "Master Electrician licenciado. Residencial, comercial e industrial na GTA.",
+                "footer.tagline": "Seu parceiro de confiança para todas as necessidades elétricas!",
                 "footer.linksTitle": "Links Rápidos", "footer.contactTitle": "Contato", "footer.credsTitle": "Credenciais",
                 "footer.area": "Greater Toronto Area, ON", "footer.hours": "Seg–Sex 8h–18h · Sáb 9h–14h · Emergência 24/7",
-                "footer.insured": "Totalmente segurado", "footer.copyright": "© 2026 JFLM Business Solutions. Todos os direitos reservados.", "footer.serving": "Atendendo a Greater Toronto Area."
+                "footer.insured": "Totalmente segurado", "footer.copyright": "© 2026 JFLM Business Solutions. Todos os direitos reservados.", "footer.credit": "Desenvolvido por"
             }
         };
 
@@ -1564,12 +1835,11 @@
         document.querySelectorAll('.lang-btn').forEach(b =>
             b.addEventListener('click', () => setLang(b.getAttribute('data-lang'))));
 
-        // init: saved pref > browser lang > EN
+        // init: saved pref > EN (default)
         (function () {
             let saved;
             try { saved = localStorage.getItem('jflm_lang'); } catch (e) { }
-            const browserPt = (navigator.language || '').toLowerCase().startsWith('pt');
-            setLang(saved || (browserPt ? 'pt' : 'en'));
+            setLang(saved || 'en');
         })();
     </script>
 
@@ -1605,11 +1875,67 @@
         );
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+        /* Count-up: animate numbers from 0 to target when they enter the viewport */
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function formatThousands(n) {
+            return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+        function runCountUp(el) {
+            const target = parseInt(el.getAttribute('data-countup'), 10) || 0;
+            const prefix = el.getAttribute('data-countup-prefix') || '';
+            const duration = 5000;
+            const start = performance.now();
+            function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                // easeOutCubic for a natural deceleration
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const value = Math.round(eased * target);
+                el.textContent = prefix + formatThousands(value);
+                if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+        const countObserver = new IntersectionObserver(
+            entries => entries.forEach(e => {
+                if (e.isIntersecting) {
+                    countObserver.unobserve(e.target);
+                    if (prefersReducedMotion) return; // leave the final value as-is
+                    runCountUp(e.target);
+                }
+            }),
+            { threshold: 0.6 }
+        );
+        document.querySelectorAll('[data-countup]').forEach(el => countObserver.observe(el));
+
+        /* Trust-bar marquee: clone the first half so the track is exactly 2× a half.
+           translateX(-50%) then loops seamlessly with no empty gap on any screen width. */
+        (function () {
+            const track = document.getElementById('trust-marquee');
+            if (!track) return;
+            const half = track.querySelector('.marquee__half');
+            if (!half) return;
+            const clone = half.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            track.appendChild(clone);
+        })();
+
         /* Header scroll shadow */
         const hdr = document.getElementById('site-header');
         window.addEventListener('scroll', () => {
             hdr.classList.toggle('scrolled', window.scrollY > 20);
         }, { passive: true });
+
+        /* Mobile hamburger menu */
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        function setMenuOpen(open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            mobileMenu.classList.toggle('flex', open);
+            menuBtn.setAttribute('aria-expanded', open);
+            menuBtn.innerHTML = open ? '<i class="fa-solid fa-xmark text-xl"></i>' : '<i class="fa-solid fa-bars text-xl"></i>';
+        }
+        menuBtn.addEventListener('click', () => setMenuOpen(mobileMenu.classList.contains('hidden')));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
     </script>
 
 </body>

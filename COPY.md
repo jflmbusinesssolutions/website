@@ -8,7 +8,7 @@
 > Tom: profissional, seguro, direto, acolhedor — autoridade técnica sem frieza. Lidera pela dor/segurança do cliente (persona "Arthur").
 
 **Eixo de autoridade (sem nome/foto):** Master Electrician fundador · 25 anos de experiência · 1.500+ trabalhos · ME #6011198 · ECRA/ESA #7016448 · projetos renomados [[CLIENTS-PROJECTS]]
-**Placeholders abertos:** `[[TESTIMONIALS]]` · `[[PROJECT-PHOTOS]]` · `[[CLIENTS-PROJECTS]]`
+**Placeholders abertos:** `[[TESTIMONIALS]]` · `[[PROJECT-PHOTOS]]` · `[[CLIENTS-PROJECTS]]` (Nível A liberado — nomes confirmados pelo dono: Microsoft Data Center, Rogers, concessionárias Hyundai/GMC/Toyota/Auto Park; logos oficiais pendentes) · `[[PARTNER-LOGOS]]`
 
 ---
 
@@ -202,12 +202,15 @@ Residencial, comercial e industrial. Um só Master Electrician, do começo ao fi
 | Serviço | Headline do card | Texto curto (1 linha) |
 |---|---|---|
 | Panel & Breaker Upgrades | **Upgrade de Painel Elétrico** | Seu painel antigo limita a casa e é risco. Atualizamos para 200A com segurança e inspeção. |
-| EV Charger Installation | **Carregador de Carro Elétrico (EV)** | Instalação certificada, com a verificação se o seu painel aguenta a carga. |
+| EV Charger Installation | **Carregador de Carro Elétrico (EV)** | Instalação certificada de carregadores EV em residências — energia sustentável e conveniência, com a verificação se o seu painel aguenta a carga. |
+| Custom Home Solutions | **Casas Sob Medida (Custom Homes)** | Projeto e execução elétrica completa de casas sob medida, do zero, adaptados às necessidades e ao gosto de cada cliente. |
 | Rewiring & Repairs | **Refação de Fiação e Reparos** | Fiação antiga é risco de incêndio e de seguro. Trocamos com segurança total. |
 | Pot Lights, LED & Smart Home | **Iluminação, Pot Lights e Automação** | Acabamento impecável e a iluminação certa para valorizar o seu imóvel. |
 | Generators | **Geradores (Backup de Energia)** | Sua casa nunca para. Gerador com transfer switch automático, instalado na norma. |
 | Safety & Compliance | **Segurança e Conformidade** | GFCI/AFCI, detectores de fumaça e CO, proteção contra surtos. O essencial invisível. |
 | Renovations | **Reformas e Ampliações** | Basement, hot tub, piscina, iluminação externa — fiação pronta para a sua reforma. |
+
+> **Atualização (dados do dono):** EV Charger enriquecido com o ângulo de **energia sustentável** ("sustainable energy solutions and convenience for homeowners"). **Custom Home Solutions** é serviço novo trazido pelo dono ("complete custom homes tailored to clients' unique needs") — entra como card no pilar Residencial.
 
 #### PILAR 2 — COMERCIAL
 
@@ -289,40 +292,58 @@ Comprou um imóvel com pendência elétrica? Obra anterior reprovada? A gente as
 
 ## BLOCO 4 — Por que a JFLM + Prova Social + Processo
 
-### 8. WHY JFLM (bate as 5 objeções de frente)
+### 8. WHY JFLM (projetos de grande porte como herói + reforço enxuto)
 
-> Objetivo: responder, uma a uma, as 5 objeções da persona — antes que o cliente precise perguntar. Cada bloco = uma objeção neutralizada. Esta seção converte o "tô na dúvida" em "é com eles".
+> **Reescrita (decisão do consultor):** as seções 8 (Why, 5 cards de objeção) e 8-B (Trusted on Major Projects) foram **FUNDIDAS em uma só**. Motivo: os 5 cards originais (orçamento claro, 24/7, GTA, permit/ESA, downtime) eram redundantes — essas objeções já são neutralizadas em Solution, ESA, Process e FAQ. Em vez de repetir selos, esta seção passa a responder só *"por que NÓS e não o concorrente"*: o diferencial RARO (projetos de grande porte) vira o herói, e a assinatura "24/7 real" + escala viram uma tira de reforço enxuta (não cards).
+>
+> ⚠️ **Fraseologia segura:** NÃO afirmar "parceiros" nem "clientes". Falar em **experiência em projetos PARA** essas empresas/setores (evita implicação de marca + reflete a verdade).
+> ⚠️ **Logos:** **ícones de setor genéricos** por ora. Nomes reais (Microsoft Data Center, Rogers, Hyundai/GMC/Toyota/Auto Park) reservados em comentário `[[PARTNER-LOGOS]]` no código, para entrarem quando os logos oficiais forem liberados.
 
 **Título da seção:**
 ## Por Que Confiar a Sua Elétrica à JFLM
 
 **Subtítulo:**
-As perguntas que você faria antes de contratar — respondidas com clareza.
+Não somos só mais um eletricista. Veja o nível de engenharia por trás de cada serviço.
 
-| # | Bloco (responde à objeção) | Headline | Texto |
-|---|---|---|---|
-| 1 | "Preço justo ou superfaturado?" | **Orçamento Claro, Sem Surpresa** | Você recebe um orçamento transparente antes de qualquer trabalho. Sem taxa oculta, sem conta inflada no final. O preço de um Master Electrician é o preço de fazer certo uma vez só. |
-| 2 | "24/7 é real ou cai na caixa postal?" | **24/7 de Verdade** | Emergência não tem hora. Quando você liga, a gente atende — madrugada, fim de semana, feriado. Não é promessa de marketing, é como trabalhamos. |
-| 3 | "Atende minha região? Cobra deslocamento absurdo?" | **Atendemos Toda a GTA** | Da sua casa ao seu galpão, cobrimos a Greater Toronto Area inteira. Você sabe desde o início se há qualquer custo de deslocamento — sem sustos. |
-| 4 | "Cuidam da documentação e licenças?" | **Permit e Inspeção por Nossa Conta** | Cuidamos da notificação à ESA e da inspeção quando exigidas. Você fica com o trabalho feito na norma e a documentação que protege o seu imóvel e o seu seguro. |
-| 5 | "Quanto tempo fico sem energia?" | **Planejamos para o Mínimo de Interrupção** | Avaliamos antes e te dizemos exatamente o que esperar. Trabalhamos para devolver a sua energia o quanto antes — com tudo testado e seguro. |
+**HERÓI — Projetos de grande porte (frase de abertura):**
+Nosso Master Electrician fundador acumula experiência em projetos para empresas renomadas em tecnologia, telecomunicações e o setor automotivo — o mesmo padrão que agora está à disposição da sua propriedade.
 
-**Bloco de credenciais (reforço, faixa abaixo):**
-Master Electrician (ME #6011198) · Contratante licenciado ECRA/ESA #7016448 · Totalmente segurado · 25 anos de experiência · +1.500 serviços realizados
+**3 cards de setor (ícone + texto provisório):**
+
+| Ícone de setor | Texto provisório (visível agora) | Vira (logo oficial — Nível A) |
+|---|---|---|
+| 🖥️ Data center | **Data Centers e Tecnologia** — projetos inovadores de gestão de dados e sustentabilidade | logo Microsoft Data Center |
+| 📡 Telecom | **Telecomunicações** — soluções avançadas para infraestrutura de telecom | logo Rogers |
+| 🚗 Automotivo | **Concessionárias de Grande Porte** — serviços de ponta para grandes redes automotivas | logos Hyundai · GMC · Toyota · Auto Park |
+
+**TIRA DE REFORÇO (2 itens inline, NÃO cards):**
+- 🎧 **24/7 de verdade** — quando você liga, a gente atende. Não é marketing.
+- ⚡ **+1.500 trabalhos · 25 anos** em toda a GTA.
+
+**Microcopy de fechamento:**
+A experiência de quem não tem margem para erro — agora na sua casa, empresa ou indústria.
 
 **CTA da seção:**
 - `Solicitar Orçamento Grátis`
 
-> **Notas para o designer (Why JFLM):**
-> - 5 blocos com ícone, em grid (2–3 col desktop, 1 col mobile). Cada um com headline em Archivo + texto curto.
-> - Faixa de credenciais com fundo `#0D0D0D` e números em destaque — de novo, a licença fazendo o papel do "rosto".
+**Cortados nesta fusão (a info continua viva em outras seções):**
+- Orçamento Claro → Solution + FAQ q7 + Process s2
+- Atendemos toda a GTA → Trust Bar + FAQ q3 + Contato + Footer
+- Permit e Inspeção → Solution + seção ESA + Process s3 + FAQ q4
+- Mínimo de Interrupção → Process s4 + FAQ q6
+- Credenciais (card) → Solution c2 + Hero badge + Trust Bar + Sobre + Footer
+
+> **Notas para o designer (Why JFLM fundida):**
+> - Posição: entre Solution/Serviços (bloco anterior) e Social Proof (9). Âncora `#why` mantida no menu.
+> - Hierarquia: o bloco de projetos é o HERÓI (3 cards centrados com ícone de setor). A tira de reforço (24/7 + escala) é fininha, com 2 ícones inline e borda em cima/embaixo — coadjuvante, não compete com o herói.
+> - Quando os logos oficiais chegarem: trocar ícones por logos em escala de cinza.
 > - Sem nome/foto do founder.
 
 ---
 
 ### 9. SOCIAL PROOF (prova social — depoimentos + projetos)
 
-> 🔴 Conteúdo a substituir antes do go-live. Depoimentos abaixo são **FICTÍCIOS** (placeholder de layout). NÃO PUBLICAR como reais — trocar por depoimentos verdadeiros. Ver nota ética no COMPANY-PROFILE (seção 10) e checklist final.
+> 🟡 **Decisão atualizada (consultor):** manter os depoimentos fictícios **VISÍVEIS** por enquanto — o dono enviará depoimentos reais em breve, que vão substituir estes. (A trava `data-i18n-hidden` que ocultava a seção será removida no código.) Quando os reais chegarem: trocar o texto 1:1. Continua valendo: não inventar novos fictícios além destes de layout, e priorizar a troca pelos reais o quanto antes.
 
 **Título da seção:**
 ## O Que Dizem Quem Já Contratou a JFLM
@@ -569,9 +590,10 @@ A dona pediu explicitamente 5 keywords que NÃO podem faltar no site. Como o sit
 ## ✅ FASE 4 COMPLETA — Checklist de coleta + revisão antes do go-live
 
 ### Conteúdo a coletar (🔴 bloqueia o go-live com qualidade)
-- [ ] **Depoimentos REAIS** (3–5) com nome + cidade. Se não vierem, **REMOVER a seção 9** (não publicar fictício).
+- [ ] **Depoimentos REAIS** (3–5) com nome + cidade — o dono enviará em breve. Por ora, fictícios ficam visíveis (decisão atualizada) e serão trocados 1:1.
 - [ ] **Fotos reais dos trabalhos** (antes/depois de painéis, instalações). Substituir todo stock. `[[PROJECT-PHOTOS]]`
-- [ ] **Confirmação do Jason** sobre projetos de grande porte — definir Nível A / B / C. `[[CLIENTS-PROJECTS]]`
+- [x] **Confirmação do dono** sobre projetos de grande porte — **Nível A liberado** (Microsoft Data Center, Rogers, concessionárias Hyundai/GMC/Toyota/Auto Park). `[[CLIENTS-PROJECTS]]`
+- [ ] **Logos oficiais** das empresas para a seção 8-B (Trusted on Major Projects). Por ora: ícones de setor genéricos + fraseologia "experiência em projetos para…" (sem afirmar parceria). `[[PARTNER-LOGOS]]`
 
 ### Revisão técnica/legal antes do deploy
 - [ ] Trocar TODA copy para inglês canadense no código (PT é só botão alternativo).
